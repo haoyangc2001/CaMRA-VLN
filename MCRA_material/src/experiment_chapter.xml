@@ -1,0 +1,105 @@
+<h1 seq="auto" seq-level="auto">实验验证与结果分析</h1>
+<callout emoji="📌" background-color="light-blue" border-color="blue">
+  <p><b>本章回答四个问题：</b>HD-MCRA 是否改善了安全到达、累计成本和预算可行性之间的综合权衡；策略是否真正利用剩余预算做出不同决策；层级控制以及成本、安全保守裕量是否各自必要；仿真中得到的策略能否迁移到真实四足机器人。</p>
+  <p>实验验证的是扩展后的 HD-MCRA。它在预算条件高层策略之外，还包含冻结的低层速度跟踪器、成本裕量 <latex>\alpha</latex> 和安全裕量 <latex>\delta</latex>。因此，本章的结果不能直接表述为当前补充材料代码已经完整复现了论文中的四足机器人实验。</p>
+</callout>
+
+<h2 seq="auto" seq-level="auto">实验目标与统一设置</h2>
+<p><b>实验先固定比较条件，再观察方法差异。</b> 论文在三个难度逐渐增加的障碍场景中进行导航实验：中等障碍场景、狭窄通道场景和密集障碍场景。所有方法使用相同的高层观测、相同的 commanded-velocity 动作接口、相同的冻结低层跟踪器以及相同的训练和测试地图。这样可以把差异主要归因于高层策略和约束处理方式，而不是观测或低层控制接口不同。</p>
+<table>
+  <colgroup><col/><col/><col/></colgroup>
+  <thead><tr><th background-color="light-gray">实验要素</th><th background-color="light-gray">论文设置</th><th background-color="light-gray">比较意义</th></tr></thead>
+  <tbody>
+    <tr><td><b>场景难度</b></td><td>中等障碍、狭窄通道、密集障碍</td><td>观察方法从容易到困难时的性能变化。</td></tr>
+    <tr><td><b>高层观测</b></td><td>局部 LiDAR 障碍信息、相对目标信息和机器人状态</td><td>保证策略接收的信息范围一致。</td></tr>
+    <tr><td><b>动作接口</b></td><td>高层 commanded base velocity</td><td>避免不同方法通过关节级动作获得额外自由度。</td></tr>
+    <tr><td><b>低层控制</b></td><td>同一个冻结的速度跟踪器</td><td>把比较集中在导航决策，而不是步态控制。</td></tr>
+    <tr><td><b>对比方法</b></td><td>RA、RC-PPO、Reward-shaped PPO、CPPO</td><td>覆盖可达性方法、最低成本方法、奖励塑形方法和约束策略优化方法。</td></tr>
+  </tbody>
+</table>
+<p><b>基线配置。</b> Reward-shaped PPO 和 CPPO 都设置了低权重与高权重两种配置，分别记为 <latex>\beta_L</latex> 和 <latex>\beta_H</latex>。这种设置用于展示加权奖励或约束权重变化带来的典型折中：更重视安全时可能牺牲效率和到达率，更重视成本时又可能增加碰撞或预算违反。</p>
+<callout emoji="💡" background-color="light-yellow" border-color="yellow">
+  <p><b>图示安排：</b>本节可放置一张实验设置示意图。图中左侧表示三类障碍场景，中央表示统一的高层观测与速度动作接口，右侧表示冻结低层跟踪器和最终关节控制。该图只用于说明比较条件，不应与方法架构图重复。</p>
+</callout>
+
+<h2 seq="auto" seq-level="auto">评价指标与可行性判据</h2>
+<p><b>实验同时评价任务结果、运行安全、累计成本和预算约束。</b> 只看成功率会忽略碰撞和成本，只看成本又可能鼓励机器人停留或放弃到达。因此需要把多个指标放在同一张结果表中解释。</p>
+<table>
+  <colgroup><col/><col/><col/></colgroup>
+  <thead><tr><th background-color="light-gray">指标</th><th background-color="light-gray">表达式或定义</th><th background-color="light-gray">直观含义</th></tr></thead>
+  <tbody>
+    <tr><td><b>成功率 SR</b></td><td><latex>\mathrm{SR}=\frac{N_{\mathrm{safe\ success}}}{N_{\mathrm{trial}}}\times100\%</latex></td><td>在整个过程未碰撞且最终进入目标区域的试验比例。</td></tr>
+    <tr><td><b>碰撞率 CR</b></td><td><latex>\mathrm{CR}=\frac{N_{\mathrm{collision}}}{N_{\mathrm{trial}}}\times100\%</latex></td><td>发生碰撞或进入危险区域的试验比例。</td></tr>
+    <tr><td><b>平均成本 Cost</b></td><td><latex>\overline{J}=\frac{1}{N}\sum_i\sum_{t=0}^{T_i-1}c_{i,t}</latex></td><td>每条导航轨迹累计执行成本的平均值。</td></tr>
+    <tr><td><b>预算违反率 BVR</b></td><td><latex>\mathrm{BVR}=\frac{N_{J_i&gt;z_{0,i}}}{N_{\mathrm{trial}}}\times100\%</latex></td><td>累计成本超过对应初始预算的试验比例。</td></tr>
+    <tr><td><b>最小间距 MC</b></td><td><latex>\mathrm{MC}_i=\min_t d(x_{i,t},F)</latex></td><td>轨迹与障碍物之间最接近的距离，越大表示安全余量越充足。</td></tr>
+  </tbody>
+</table>
+<p>论文明确报告了上述指标及其方向：SR 和 MC 越大越好，CR、Cost 和 BVR 越小越好。论文没有进一步说明平均成本是否包含失败轨迹、MC 是先逐轨迹取最小再求平均还是采用其他聚合方式，因此技术文档应保留这一统计口径边界，不把未披露的细节写成确定事实。</p>
+<p><b>经验最小可行预算。</b> 为了把“预算足够”转化为可比较的判据，论文定义</p>
+<p align="center"><latex>z_0^*=\min\left\{z_0\;\middle|\;\mathrm{SR}\ge60\%,\;\mathrm{CR}\le20\%,\;\mathrm{BVR}\le15\%\right\}.</latex></p>
+<p>这个定义表示：在完整测试集上，同时满足成功率、碰撞率和预算违反率阈值时，所需的最小初始预算。由于预算只在预先给定的离散网格上扫描，结果是经验阈值，不等同于连续预算空间中的精确最优解。</p>
+
+<h2 seq="auto" seq-level="auto">基线对比与综合性能</h2>
+<p><b>总体结论：HD-MCRA 的优势是综合权衡最均衡，而不是每一项指标都绝对最优。</b> 论文 Table 1 汇总了三个场景的平均结果。</p>
+<table>
+  <colgroup><col/><col/><col/><col/><col/><col/></colgroup>
+  <thead><tr><th background-color="light-gray">方法</th><th background-color="light-gray">SR (%) ↑</th><th background-color="light-gray">CR (%) ↓</th><th background-color="light-gray">Cost ↓</th><th background-color="light-gray">BVR (%) ↓</th><th background-color="light-gray">MC (m) ↑</th></tr></thead>
+  <tbody>
+    <tr><td><b>HD-MCRA</b></td><td><b>73.3</b></td><td>15.0</td><td><b>88.3</b></td><td><b>9.0</b></td><td>0.31</td></tr>
+    <tr><td>RA</td><td>60.0</td><td><b>13.0</b></td><td>104.0</td><td>20.0</td><td>0.34</td></tr>
+    <tr><td>RC-PPO</td><td>70.7</td><td>15.7</td><td>91.7</td><td>14.0</td><td>0.30</td></tr>
+    <tr><td>PPO <latex>\beta_L</latex></td><td>67.7</td><td>23.0</td><td>99.7</td><td>20.7</td><td>0.20</td></tr>
+    <tr><td>PPO <latex>\beta_H</latex></td><td>42.3</td><td>29.0</td><td>117.0</td><td>27.0</td><td>0.16</td></tr>
+    <tr><td>CPPO <latex>\beta_L</latex></td><td>37.7</td><td>12.3</td><td>124.7</td><td>22.3</td><td><b>0.36</b></td></tr>
+    <tr><td>CPPO <latex>\beta_H</latex></td><td>69.7</td><td>18.3</td><td>105.7</td><td>17.0</td><td>0.26</td></tr>
+  </tbody>
+</table>
+<p>从任务完成看，HD-MCRA 的平均成功率为 <latex>73.3\%</latex>，高于 RA 的 <latex>60.0\%</latex> 和 RC-PPO 的 <latex>70.7\%</latex>。从效率看，HD-MCRA 的平均成本为 <latex>88.3</latex>，低于 RA 的 <latex>104.0</latex> 和 RC-PPO 的 <latex>91.7</latex>。从预算可行性看，HD-MCRA 的 BVR 为 <latex>9.0\%</latex>，是表中最低值。</p>
+<p>安全指标需要谨慎解释。RA 的碰撞率为 <latex>13.0\%</latex>，CPPO <latex>\beta_L</latex> 的最小间距为 <latex>0.36\,\mathrm m</latex>，都优于 HD-MCRA 的对应单项结果。因而实验支持的是“在较高成功率、较低成本和较低预算违反率下保持较好安全水平”，而不是“安全性在所有指标上都达到最优”。</p>
+<p><b>图示安排：</b>Figure 2a 应拆成四个小图或四个并列区域，分别展示三个场景下的 SR、CR、Average Cost 和 MC。正文先描述随场景难度增加的总体趋势，再解释 HD-MCRA 与各类基线的权衡关系。</p>
+
+<h2 seq="auto" seq-level="auto">预算响应与最小可行预算</h2>
+<p><b>预算扫描验证的是策略是否会根据剩余预算改变导航行为。</b> 论文将归一化初始预算设置为</p>
+<p align="center"><latex>\frac{z_0}{z_{\mathrm{ref}}}\in\{0.80,0.85,0.90,0.96,1.00,1.05,1.12,1.20\},</latex></p>
+<p>其中 <latex>z_{\mathrm{ref}}</latex> 是与场景相关的参考可行预算。Figure 2b 显示，RA 基本不随预算变化，说明它没有真正把预算作为决策条件；RC-PPO 和 HD-MCRA 则表现出更明显的预算响应。预算较紧时，HD-MCRA 仍保持相对稳定的成功率和较低的预算违反率。</p>
+<table>
+  <colgroup><col/><col/><col/><col/><col/></colgroup>
+  <thead><tr><th background-color="light-gray">方法</th><th background-color="light-gray"><latex>z_0^*/z_{\mathrm{ref}}</latex> ↓</th><th background-color="light-gray">SR@<latex>z_0^*</latex> (%) ↑</th><th background-color="light-gray">CR@<latex>z_0^*</latex> (%) ↓</th><th background-color="light-gray">BVR@<latex>z_0^*</latex> (%) ↓</th></tr></thead>
+  <tbody>
+    <tr><td><b>HD-MCRA</b></td><td><b>0.90</b></td><td><b>66.8</b></td><td>17.6</td><td>14.7</td></tr>
+    <tr><td>RC-PPO</td><td>0.96</td><td>62.9</td><td>18.8</td><td>14.9</td></tr>
+    <tr><td>RA</td><td>1.12</td><td>60.5</td><td><b>13.7</b></td><td>14.4</td></tr>
+  </tbody>
+</table>
+<p>HD-MCRA 的经验最小可行预算为 <latex>0.90z_{\mathrm{ref}}</latex>，低于 RC-PPO 的 <latex>0.96z_{\mathrm{ref}}</latex> 和 RA 的 <latex>1.12z_{\mathrm{ref}}</latex>。这说明预算条件策略与保守裕量结合后，能够在更紧的预算下达到预先规定的任务标准。</p>
+<p>这里有一个容易误解的地方：预算增加后 BVR 下降，并不单独证明策略变得更安全，因为更大的预算本身就放宽了违反判据。真正有意义的证据是同时观察 SR、CR、BVR 和 Cost 的曲线，并比较不同方法达到统一可行阈值所需的预算。</p>
+
+<h2 seq="auto" seq-level="auto">层级结构与保守裕量消融</h2>
+<p><b>消融实验把整体增益拆分为三个来源：层级控制接口、成本裕量和安全裕量。</b> 论文在独立评估批次上比较完整 HD-MCRA 与移除不同模块的变体。</p>
+<table>
+  <colgroup><col/><col/><col/><col/><col/><col/></colgroup>
+  <thead><tr><th background-color="light-gray">变体</th><th background-color="light-gray">SR (%) ↑</th><th background-color="light-gray">CR (%) ↓</th><th background-color="light-gray">Cost ↓</th><th background-color="light-gray">BVR (%) ↓</th><th background-color="light-gray">MC (m) ↑</th></tr></thead>
+  <tbody>
+    <tr><td>移除层级结构</td><td>47.9</td><td>38.8</td><td>116.7</td><td>31.5</td><td>0.11</td></tr>
+    <tr><td>移除 <latex>\alpha</latex></td><td>67.2</td><td>19.8</td><td>80.6</td><td>22.4</td><td>0.29</td></tr>
+    <tr><td>移除 <latex>\delta</latex></td><td>64.8</td><td>26.3</td><td>77.2</td><td>13.8</td><td>0.19</td></tr>
+    <tr><td>同时移除 <latex>\alpha,\delta</latex></td><td>62.9</td><td>29.4</td><td>87.6</td><td>25.8</td><td>0.16</td></tr>
+    <tr><td><b>HD-MCRA（完整）</b></td><td><b>70.8</b></td><td><b>18.6</b></td><td><b>71.3</b></td><td><b>11.2</b></td><td><b>0.32</b></td></tr>
+  </tbody>
+</table>
+<p>移除层级结构造成最大幅度的整体退化：成功率降至 <latex>47.9\%</latex>，碰撞率升至 <latex>38.8\%</latex>，最小间距降至 <latex>0.11\,\mathrm m</latex>。这说明冻结的低层跟踪器不仅降低动作维度，也为高层导航提供了更稳定的闭环接口。</p>
+<p>移除 <latex>\alpha</latex> 后，BVR 从 <latex>11.2\%</latex> 上升到 <latex>22.4\%</latex>，说明成本裕量主要抵抗执行成本超支。移除 <latex>\delta</latex> 后，CR 从 <latex>18.6\%</latex> 上升到 <latex>26.3\%</latex>，MC 从 <latex>0.32\,\mathrm m</latex> 降到 <latex>0.19\,\mathrm m</latex>，说明安全裕量主要抵抗轨迹偏差和障碍物几何误差。两个裕量同时移除时，所有关键指标进一步恶化，体现出二者的互补关系。</p>
+<callout emoji="⚠️" background-color="light-yellow" border-color="yellow">
+  <p><b>消融结果的比较边界：</b>论文明确说明 Table 3 使用独立评估批次，因此只能用于表内比较。不能把 Table 3 中完整 HD-MCRA 的数值直接当作 Table 1 的重复实验，也不能用两张表的绝对差异估计统计显著性。</p>
+</callout>
+
+<h2 seq="auto" seq-level="auto">真实机器人部署与实验边界</h2>
+<p><b>真实实验验证了“能否运行”和“是否会选择可行的短路线”，但还不足以形成严格的泛化保证。</b> 学到的 HD-MCRA 策略部署在 Unitree Go2 四足机器人上，场景包含椅子、窄通道和移动障碍物。</p>
+<p>第一组场景的起点到目标距离约为 <latex>15\,\mathrm m</latex>，机器人完成了 30 次自主导航中的 26 次，成功率约为 <latex>86.7\%</latex>，并在代表性序列中保持稳定运动、避开目标区域附近的移动障碍物。</p>
+<p>第二组场景把椅子密集布置在较宽的走廊中，使最短路线穿过比其他绕行路线更窄的通道。机器人选择了这条较短的可行路线并避免碰撞，说明策略确实会在局部障碍约束下考虑导航效率，而不是固定选择更宽但更长的路线。</p>
+<p><b>证据边界。</b> 论文没有给出第二组场景的完整试验次数，也没有报告真实部署中的置信区间、失败类型统计、传感器遮挡分布和不同硬件条件下的重复结果。因此真实实验应表述为“在给定室内场景中完成了初步验证”，不能表述为已经证明了对所有真实环境的鲁棒性。</p>
+<p>论文还明确指出，<latex>\alpha</latex> 和 <latex>\delta</latex> 来自经验分位数，而不是严格的随机 MCRA 保证。当真实执行分布明显偏离域随机化训练分布时，裕量可能不足；LiDAR 对椅子腿等细长结构、部分遮挡和很小间距的几何辨识也可能有限。</p>
+<callout emoji="✅" background-color="light-green" border-color="green">
+  <p><b>本章收束：</b>仿真实验支持 HD-MCRA 在成功率、成本和预算可行性上的综合优势；预算扫描支持策略对预算变量具有响应能力；消融实验解释了层级结构、<latex>\alpha</latex> 和 <latex>\delta</latex> 的不同作用；真实机器人实验展示了从仿真策略到室内四足导航的可行迁移。上述结论都限定在论文报告的场景、测试集和经验裕量范围内。</p>
+</callout>

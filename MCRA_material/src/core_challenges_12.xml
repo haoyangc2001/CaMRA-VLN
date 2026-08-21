@@ -1,0 +1,5 @@
+<callout emoji="📌" background-color="light-blue" border-color="blue"><p><b>核心矛盾：</b>更短的路线通常意味着更低的执行成本，但可能更接近障碍物；更保守的绕行路线通常更安全，却会增加运动距离、控制能量和时间成本。</p></callout>
+<p>这意味着问题不能被简化为“找到一条最短路径”。如果只最小化累计成本，策略可能主动选择贴着障碍物通过的路线；如果一味扩大安全裕量，又可能付出不必要的绕行代价。真正要寻找的是：在所有安全到达的路线中，成本最小的那一条。</p>
+<p><b>直观例子。</b> 假设机器人从起点前往目标，中间有一处障碍物。路线 A 直接穿过障碍物附近，距离较短、动作次数较少，但安全余量很小；路线 B 绕开障碍物，距离和控制消耗更大，但能够保持安全到达。</p>
+<table><colgroup><col width="150"/><col width="220"/><col width="220"/><col width="180"/></colgroup><thead><tr><th background-color="light-gray"><p>候选路线</p></th><th background-color="light-gray"><p>执行成本</p></th><th background-color="light-gray"><p>安全性</p></th><th background-color="light-gray"><p>决策结果</p></th></tr></thead><tbody><tr><td><p><b>路线 A：贴近障碍物</b></p></td><td><p>较低</p></td><td><p>可能碰撞，因而不可行</p></td><td><p>不能仅因成本低而选择</p></td></tr><tr><td><p><b>路线 B：安全绕行</b></p></td><td><p>较高</p></td><td><p>能够安全到达</p></td><td><p>在可行方案中继续比较成本</p></td></tr></tbody></table>
+<p><b>因此，核心难点不是同时把安全和成本“平均优化”，而是处理两者的优先级：</b>先排除会碰撞或无法到达目标的策略，再在剩余的可行策略中寻找累计成本最低者。这也是后续可达性价值评估、成本价值评估以及最小可行预算搜索需要共同解决的问题。</p>

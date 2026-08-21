@@ -1,0 +1,20 @@
+<callout emoji="📌" background-color="light-blue" border-color="blue">
+  <p><b>现实场景：</b>四足机器人在室内巡检、搜索救援或复杂障碍环境中，需要从起点自主运动到目标位置。机器人不能只追求直线距离最短，还必须在运动全过程中避开碰撞、不可通行区域和其他安全风险。</p>
+  <p><b>核心矛盾：</b>更短的路线通常意味着更低的执行成本，但可能更接近障碍物；更保守的绕行路线通常更安全，却会增加运动距离、控制能量和时间成本。</p>
+  <p><b>任务要求：</b>先保证机器人安全到达目标，再在所有满足安全到达的策略中选择累计执行成本最低的策略。</p>
+</callout>
+<p><b>从现实任务到数学模型。</b> 将机器人在第 <latex>t</latex> 个决策时刻的状态记为 <latex>x_t</latex>，控制动作记为 <latex>u_t</latex>，策略记为 <latex>\pi</latex>。对于基础的确定性离散动力学，最低成本可达规避问题直接写成</p>
+<p align="center"><latex>\begin{aligned}\min_{\pi,\,T}\quad &amp;J_T^\pi(x_0)=\sum_{t=0}^{T-1}c\!\left(x_t,\pi(x_t)\right)\\\text{s.t.}\quad &amp;x_{t+1}=f\!\left(x_t,\pi(x_t)\right),\quad t=0,\ldots,T-1,\\&amp;x_T\in G,\\&amp;x_t\notin F,\quad \forall t=0,\ldots,T.\end{aligned}</latex></p>
+<p>这条公式先给出问题的完整骨架，后面依次解释状态与动作、目标集与危险集、终止时刻以及累计成本。这样读者可以先看到“要优化什么、必须满足什么”，再理解每个符号的具体含义。</p>
+<p><b>状态、动作与动力学。</b> <latex>x_t\in\mathcal X</latex> 表示第 <latex>t</latex> 步的机器人状态，<latex>u_t=\pi(x_t)\in\mathcal U</latex> 表示策略根据当前状态选择的控制动作。函数 <latex>f</latex> 描述执行动作后状态如何变化：</p>
+<p align="center"><latex>x_{t+1}=f(x_t,u_t).</latex></p>
+<p>在四足机器人场景中，状态可以包含位置、姿态、速度、局部障碍信息和目标相对位置；动作可以是速度指令或更底层的控制输入。理论基础先采用确定性动力学，后续增广状态学习和工程实现再处理闭环执行误差与随机性。</p>
+<p><b>目标集与危险集。</b> 用目标函数 <latex>g</latex> 和危险函数 <latex>h</latex> 定义两个关键区域：</p>
+<p align="center"><latex>G=\{x\in\mathcal X\mid g(x)\le0\},\qquad F=\{x\in\mathcal X\mid h(x)&gt;0\}.</latex></p>
+<p><latex>g(x)\le0</latex> 表示机器人已经进入目标区域；<latex>h(x)&gt;0</latex> 表示机器人进入危险区域，例如发生碰撞、越过安全边界或进入不可通行区域。</p>
+<p><b>终止时刻。</b> <latex>T</latex> 表示机器人首次进入目标集的时刻，可写为</p>
+<p align="center"><latex>T=\inf\{t\ge0\mid x_t\in G\}.</latex></p>
+<p>将 <latex>T</latex> 解释为首次到达时刻，可以避免机器人已经到达目标后继续运动，或者通过等待改变成本统计口径的问题。</p>
+<p><b>累计成本。</b> 单步成本 <latex>c(x_t,u_t)</latex> 描述第 <latex>t</latex> 步控制行为带来的执行代价，可以对应控制能量、运动距离、动作平滑性、时间消耗或这些因素的组合。从初始状态到首次到达目标的累计成本为</p>
+<p align="center"><latex>J_T^\pi(x_0)=\sum_{t=0}^{T-1}c\!\left(x_t,\pi(x_t)\right).</latex></p>
+<p><b>问题的优先级。</b> 完整模型不是在所有轨迹中直接寻找成本最小者，而是先要求轨迹满足 <latex>x_T\in G</latex> 和 <latex>x_t\notin F</latex>，再比较满足这些约束的策略的 <latex>J_T^\pi(x_0)</latex>。因此，到达和安全决定“是否可行”，累计成本决定“可行方案中哪一个更优”。</p>

@@ -1,0 +1,9 @@
+<callout emoji="📌" background-color="light-blue" border-color="blue"><p><b>能同时处理到达、安全和成本，并不意味着真正解决了最低成本 Reach-Avoid 问题。</b></p><p>判断一种方法是否与原问题等价，关键要看它是否保留了相同的可行策略集合，并且仍然按照累计执行成本从这些可行策略中选择最优者。</p></callout>
+<p><b><span background-color="light-blue">等价性判断标准</span></b> 先把满足安全到达条件的策略记为</p>
+<p align="center"><latex>\Pi_{\mathrm{RA}}(x_0)=\left\{\pi\ \middle|\ \exists T^\pi:\ x_{T^\pi}^\pi\in G,\;x_t^\pi\notin F,\ \forall t\le T^\pi\right\}.</latex></p>
+<p>其中，<latex>T^\pi</latex> 表示策略 <latex>\pi</latex> 从初始状态出发首次进入目标集的时刻。最低成本 Reach-Avoid 问题要求</p>
+<p align="center"><latex>\pi^*\in\arg\min_{\pi\in\Pi_{\mathrm{RA}}(x_0)}J_{T^\pi}^\pi(x_0).</latex></p>
+<p>因此，等价方法必须同时满足两个条件：一是不能改变哪些策略属于安全可行策略；二是不能改变可行策略之间按照累计成本进行比较的顺序。只保留其中一部分，求解的就不再是同一个问题。</p>
+<table><colgroup><col width="150"/><col width="270"/><col width="320"/></colgroup><thead><tr><th background-color="light-gray"><p>方法</p></th><th background-color="light-gray"><p>实际求解对象</p></th><th background-color="light-gray"><p>与原问题不等价之处</p></th></tr></thead><tbody><tr><td><p><b>Reward Shaping</b></p></td><td><p>最大化由目标奖励、安全惩罚和成本惩罚组成的加权标量回报。</p></td><td><p>到达与安全的硬约束被软化为有限权重。权重会改变可行与不可行策略的优先级，也可能改变可行策略之间的成本排序。</p></td></tr><tr><td><p><b>CMDP</b></p></td><td><p>在预先给定的成本阈值和安全阈值下优化主要回报。</p></td><td><p>求解的是某个固定阈值下的约束问题，而不是寻找最低可行成本；常见的期望约束也不等同于要求每条执行轨迹在到达前始终安全。</p></td></tr><tr><td><p><b>Reach-Avoid</b></p></td><td><p>判断策略能否在避开危险的前提下到达目标。</p></td><td><p>保留了安全到达的可行性判据，但值函数中没有累计成本，因而无法比较不同可行策略的执行成本。</p></td></tr></tbody></table>
+<p><b>统一结论。</b> 三种方法的问题并不只是实验性能可能不够好，而是它们求解的数学问题与原问题不同。Reward Shaping 和常见 CMDP 会改变原问题的可行集合或策略优先级；Reach-Avoid 保留了安全到达条件，却只完成了可行性判断，没有完成可行策略中的成本最小化。</p>
+<p>因此，在上述常见形式下，三种方法都不能保证得到最低成本 Reach-Avoid 原问题的最优解：前两类方法改变了问题结构，后一类方法只解决了原问题的一部分。</p>
