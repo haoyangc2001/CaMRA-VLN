@@ -1,0 +1,1 @@
+// 空的 background.js，用于 Chrome 插件 service worker 

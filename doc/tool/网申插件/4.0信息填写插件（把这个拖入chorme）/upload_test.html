@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件上传功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section h3 {
+            color: #333;
+            border-bottom: 2px solid #409eff;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        label {
+            min-width: 120px;
+            font-weight: bold;
+            color: #666;
+        }
+        input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 200px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #409eff;
+            box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+        }
+        .result {
+            background: #f0f9ff;
+            border: 1px solid #b3d8f7;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .error {
+            background: #fff2f0;
+            border: 1px solid #ffccc7;
+            color: #cf1322;
+        }
+        .success {
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+            color: #389e0d;
+        }
+    </style>
+</head>
+<body>
+    <h1>文件上传功能测试</h1>
+    <p>这个页面测试Chrome插件的文件上传功能是否正常工作。</p>
+
+    <div class="test-section">
+        <h3>1. 测试步骤</h3>
+        <div class="result">
+            <strong>测试步骤:</strong><br>
+            1. 确保Chrome插件已安装并启用<br>
+            2. 页面右下角应该出现蓝色悬浮按钮<br>
+            3. 点击蓝色悬浮按钮，应该弹出文件上传窗口<br>
+            4. 选择Excel或CSV文件进行上传<br>
+            5. 观察上传结果
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>2. 测试文件格式</h3>
+        <div class="result">
+            <strong>支持的格式:</strong><br>
+            • Excel文件 (.xlsx)<br>
+            • CSV文件 (.csv)<br>
+            <br>
+            <strong>文件格式要求:</strong><br>
+            • 三列格式：一级分类,字段名,字段值<br>
+            • 第一行为表头（可选）<br>
+            • 支持中文内容
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>3. 示例数据</h3>
+        <div class="result">
+            <strong>示例Excel/CSV内容:</strong><br>
+            <pre>
+基本信息,姓名,张三
+基本信息,年龄,25
+基本信息,邮箱,zhangsan@example.com
+工作经历,公司名称,ABC公司
+工作经历,职位,软件工程师
+工作经历,入职时间,2025-09-01
+教育经历,学校名称,清华大学
+教育经历,专业,计算机科学
+教育经历,毕业时间,2025-06-30
+            </pre>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>4. 预期结果</h3>
+        <div class="result success">
+            <strong>成功情况:</strong><br>
+            • 蓝色悬浮按钮正常显示<br>
+            • 点击按钮弹出上传窗口<br>
+            • 文件选择器正常工作<br>
+            • 上传成功后显示成功消息<br>
+            • 数据正确解析并保存
+        </div>
+        
+        <div class="result error">
+            <strong>失败情况:</strong><br>
+            • 蓝色悬浮按钮不显示<br>
+            • 点击按钮无反应<br>
+            • 文件选择器无法打开<br>
+            • 上传后显示错误消息<br>
+            • 数据解析失败
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>5. 调试信息</h3>
+        <div class="result">
+            <strong>检查控制台:</strong><br>
+            1. 打开浏览器开发者工具 (F12)<br>
+            2. 查看Console标签页<br>
+            3. 观察是否有错误信息<br>
+            4. 查看网络请求是否正常<br>
+            5. 检查插件是否正确加载
+        </div>
+        
+        <div class="result">
+            <strong>常见问题:</strong><br>
+            • 插件未启用 - 检查Chrome扩展管理页面<br>
+            • 文件格式错误 - 确保使用正确的Excel/CSV格式<br>
+            • 权限问题 - 确保插件有文件访问权限<br>
+            • 网络问题 - 检查网络连接
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>6. 手动测试</h3>
+        <div class="form-group">
+            <label>测试文件输入:</label>
+            <input type="file" accept=".xlsx,.csv" id="testFileInput">
+            <span style="font-size: 12px; color: #999;">这个输入框用于测试文件选择功能</span>
+        </div>
+        
+        <div id="testResult" style="display: none;"></div>
+    </div>
+
+    <script>
+        // 测试文件输入功能
+        document.getElementById('testFileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const resultDiv = document.getElementById('testResult');
+            
+            if (file) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <strong>文件选择成功:</strong><br>
+                    文件名: ${file.name}<br>
+                    文件大小: ${(file.size / 1024).toFixed(2)} KB<br>
+                    文件类型: ${file.type}<br>
+                    最后修改: ${new Date(file.lastModified).toLocaleString()}
+                `;
+            } else {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '<strong>未选择文件</strong>';
+            }
+        });
+
+        console.log('文件上传测试页面已加载');
+        console.log('请检查页面右下角是否有蓝色悬浮按钮');
+        
+        // 检查插件是否加载
+        setTimeout(() => {
+            const buttonContainer = document.querySelector('.resume-button-container');
+            if (buttonContainer) {
+                console.log('✅ 插件已加载，按钮容器存在');
+            } else {
+                console.log('❌ 插件未加载，按钮容器不存在');
+            }
+        }, 1000);
+    </script>
+</body>
+</html> 

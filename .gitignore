@@ -1,0 +1,14 @@
+# Repository-wide generated files and local runtime state.
+**/.git/
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.vscode/
+**/logs/
+**/wandb/
+**/runs/
+**/checkpoints/
+**/*.pt
+**/*.pth
+**/*.ckpt
+.DS_Store

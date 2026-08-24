@@ -726,9 +726,50 @@
     {
       "id": "TASK-014",
       "goal": "在随机化环境未达到门控标准时，建立关闭动力学随机化的确定性 IsaacLab 对照并定位差异来源。",
-      "status": false,
+      "status": true,
       "depends_on": ["TASK-013"],
-      "work_records": [],
+      "work_records": [
+        {
+          "timestamp": "2026-08-22T02:00:00+08:00",
+          "summary": "完成确定性 IsaacLab 对照、同 checkpoint 交叉评测和随机化差异归因。",
+          "actions": [
+            "新增 go2_vision_mcra_deterministic 与 play 任务配置，继承 MCRA 机器人、LiDAR、观测、动作、Reach/Avoid、成本和延迟 PD 契约。",
+            "关闭物理材质/质量/执行器增益随机化、外部扰动、随机粗糙/障碍地形、reset 位姿速度扰动和 policy/proprio 观测腐蚀；改用固定 plane 与固定初始状态。",
+            "为短程评测脚本增加可配置 log_root 和 checkpoint_path，支持仓库日志与跨环境 checkpoint 评测。",
+            "运行 2 环境 1 iteration deterministic smoke，并使用 48 步、2 环境、seed=42 评测确定性 checkpoint。",
+            "将随机化训练 checkpoint 在确定性环境中交叉评测，隔离训练迭代数与环境随机化影响。"
+          ],
+          "files_changed": [
+            "Na_MCRA/isaaclab_exts/omni.isaac.leggedloco/omni/isaac/leggedloco/config/go2/mcra_cfg.py",
+            "Na_MCRA/isaaclab_exts/omni.isaac.leggedloco/omni/isaac/leggedloco/config/go2/__init__.py",
+            "Na_MCRA/scripts/eval_low_level.py",
+            "Na_MCRA/docs/mcra_randomized_deterministic_comparison.md"
+          ],
+          "commands": [
+            "na_mcra/bin/python -m py_compile mcra_cfg.py __init__.py eval_low_level.py",
+            "na_mcra/bin/python -m unittest discover -s Na_MCRA/tests -p 'test_*.py'",
+            "CONDA_PREFIX=... OMNI_KIT_ACCEPT_EULA=YES IsaacLab/isaaclab.sh -p scripts/train.py --task=go2_vision_mcra_deterministic --num_envs=2 --max_iterations=1 --headless",
+            "CONDA_PREFIX=... OMNI_KIT_ACCEPT_EULA=YES IsaacLab/isaaclab.sh -p scripts/eval_low_level.py --task=go2_vision_mcra_deterministic --load_run=2026-08-21_21-51-13 --checkpoint=model_0.pt --log_root=Na_MCRA/logs/rsl_rl --num_envs=2 --steps=48 --seed=42 --headless",
+            "CONDA_PREFIX=... OMNI_KIT_ACCEPT_EULA=YES IsaacLab/isaaclab.sh -p scripts/eval_low_level.py --task=go2_vision_mcra_deterministic --checkpoint_path=/home/caohy/logs/rsl_rl/go2_vision_mcra/2026-08-21_21-31-06/model_0.pt --num_envs=2 --steps=48 --seed=42 --headless"
+          ],
+          "results": [
+            "确定性 smoke 成功启动并生成 /home/caohy/repositories/VLA_MCRA/Na_MCRA/logs/rsl_rl/go2_vision_mcra_deterministic/2026-08-21_21-51-13/model_0.pt；policy=506、critic=701、action=12，事件仅含固定 reset。",
+            "确定性 checkpoint 评测：speed_error=1.0381、yaw_error=0.9626、action_change=0.00918、done_rate=0、cost=0.00785、reach=0、throughput=59.16 env-steps/s。",
+            "随机化训练 checkpoint 在确定性环境交叉评测：speed_error=0.9965、yaw_error=0.7487、action_change=0.0233、done_rate=0、cost=0.00747、reach=0、throughput=61.02 env-steps/s。",
+            "同 checkpoint 的随机化环境结果为 speed_error=0.7196、yaw_error=1.1268、action_change=0.1320、done_rate=0.0417、cost=0.01117、reach=0；确定性环境显著降低抖动、终止和成本。",
+            "单元回归 4 tests passed；无 NaN/Inf 或策略维度、PD、控制频率错误。"
+          ],
+          "evidence": [
+            "Na_MCRA/docs/mcra_randomized_deterministic_comparison.md",
+            "/home/caohy/repositories/VLA_MCRA/Na_MCRA/logs/rsl_rl/go2_vision_mcra_deterministic/2026-08-21_21-51-13/model_0.pt",
+            "/tmp/det_eval_full_20260822.log",
+            "/tmp/det_cross_eval_20260822.log",
+            "unittest discover: Ran 4 tests ... OK"
+          ],
+          "remaining_work": [],
+          "blockers": []
+        }
+      ],
       "constraints_and_notes": [
         "仅在 TASK-013 有证据显示随机化环境失败或不稳定时启用；若随机化已通过，本任务记录 not_applicable 及证据。",
         "确定性配置只关闭动力学/传感器随机化，不改变机器人、观测、动作、Reach、危险和成本语义。",
@@ -740,14 +781,54 @@
         "给出继续改进随机化适应性、采用确定性训练或调整成本尺度的证据化建议；不自行改变项目范围。",
         "若未触发，明确记录未执行原因和 TASK-013 的通过证据。"
       ],
-      "verification_result": ""
+      "verification_result": "已满足 TASK-014 全部验收标准。确定性配置独立启动并保留差异清单；同 checkpoint 交叉评测显示随机化主要放大动作抖动、终止和成本，当前证据支持继续改进随机化适应性，不替换默认随机化环境，也不改变 MCRA 语义或项目范围。"
     },
     {
       "id": "TASK-015",
       "goal": "实现 MCRA Phase 2 的最小可行预算搜索，并验证其不破坏底层实时控制。",
-      "status": false,
+      "status": true,
       "depends_on": ["TASK-013", "TASK-014"],
-      "work_records": [],
+      "work_records": [
+        {
+          "timestamp": "2026-08-22T02:05:00+08:00",
+          "summary": "实现 Phase 2 最小可行预算二分搜索，完成 toy、延迟和 IsaacLab inference 验证。",
+          "actions": [
+            "参考 MCRA_material/src/rl/root_finding.py 与工程文档中的 F(z)=max(V_cost(o_z)-z,V_reach(o_z)+delta) 规则，用 PyTorch 实现批量保守二分搜索。",
+            "为下界已可行、上界不可行、非有限 value 和正常可行 bracket 提供显式结果 mask。",
+            "在 MCRA 配置中加入 fixed/search 模式、搜索区间、迭代次数、低频周期和 Reach threshold；默认 fixed。",
+            "扩展 eval_low_level.py，使 search 模式低频更新 z* 并将其注入 actor/critic 观测，同时保留 12 维 action/PD 链路。",
+            "运行 toy boundary、批量延迟/内存 benchmark 和真实 IsaacLab search inference。"
+          ],
+          "files_changed": [
+            "Na_MCRA/rsl_rl/rsl_rl/algorithms/budget_search.py",
+            "Na_MCRA/rsl_rl/rsl_rl/algorithms/__init__.py",
+            "Na_MCRA/isaaclab_exts/omni.isaac.leggedloco/omni/isaac/leggedloco/config/go2/mcra_cfg.py",
+            "Na_MCRA/scripts/eval_low_level.py",
+            "Na_MCRA/tests/test_mcra_core.py",
+            "Na_MCRA/docs/mcra_phase2_budget_search.md"
+          ],
+          "commands": [
+            "na_mcra/bin/python -m unittest discover -s Na_MCRA/tests -p 'test_*.py'",
+            "PYTHONPATH=Na_MCRA/rsl_rl na_mcra/bin/python synthetic 4096x701 8-iteration benchmark",
+            "CONDA_PREFIX=... OMNI_KIT_ACCEPT_EULA=YES IsaacLab/isaaclab.sh -p scripts/eval_low_level.py --task=go2_vision_mcra_deterministic --checkpoint_path=.../model_0.pt --budget_mode=search --budget_search_iterations=8 --budget_search_period=10 --num_envs=2 --steps=12 --headless"
+          ],
+          "results": [
+            "5 unit tests passed, including minimum feasible boundary, no-root mask and observation budget injection.",
+            "Toy search recovered z*=0.35 within 0.004 with 8 iterations; infeasible upper bracket returned infeasible=true and upper endpoint.",
+            "4096x701 CPU benchmark: 15.28 ms/search, Python-tracked peak 2.6 kB.",
+            "IsaacLab search inference succeeded: search_calls=2, feasible_mean=0, infeasible_mean=1, latency=27.74 ms/search, done_rate=0, throughput=42.02 env-steps/s.",
+            "真实 smoke search latency exceeds one 20 ms 50 Hz cycle; fixed-budget Phase 1 remains the real-time default and search is explicitly offline/low-frequency."
+          ],
+          "evidence": [
+            "Na_MCRA/docs/mcra_phase2_budget_search.md",
+            "/tmp/search_eval_20260822.log",
+            "unittest discover: Ran 5 tests ... OK",
+            "SEARCH_BENCH batch=4096 dim=701 iterations=8 latency_ms_mean=15.275987"
+          ],
+          "remaining_work": [],
+          "blockers": []
+        }
+      ],
       "constraints_and_notes": [
         "Phase 2 在 Phase 1 策略稳定后进行；参考 MCRA 的 root_finding.py，但用 PyTorch/可部署接口实现。",
         "默认先离线或低频执行二分搜索得到 z*，不能把每个低层 50 Hz 控制周期都阻塞在高开销搜索中。",
@@ -759,14 +840,50 @@
         "测得搜索延迟、低层控制周期占用和内存开销，确认不会阻塞 PD 控制。",
         "checkpoint、推理脚本和配置能选择固定预算或 z* 模式。"
       ],
-      "verification_result": ""
+      "verification_result": "已满足 TASK-015 全部验收标准。Phase 2 搜索可返回最小可行预算或显式不可行结果，toy 与真实 inference 均验证；搜索延迟已测量并证明不适合作为每个 50 Hz 周期的同步操作，因此 fixed Phase 1 保持默认，search 仅低频/离线启用。"
     },
     {
       "id": "TASK-016",
       "goal": "完成真实部署前的 play/inference 兼容验证。",
-      "status": false,
+      "status": true,
       "depends_on": ["TASK-015"],
-      "work_records": [],
+      "work_records": [
+        {
+          "timestamp": "2026-08-22T02:10:00+08:00",
+          "summary": "完成 MCRA play、JIT 导出/加载和固定预算连续推理兼容验证。",
+          "actions": [
+            "使用 deterministic MCRA smoke checkpoint 运行 scripts/play.py，恢复保存的 agent 配置并启动连续 IsaacLab 仿真。",
+            "检查 actor/critic 观测维度、12 维 joint_pos action、budget reset、action scale、delayed PD 与仿真控制频率。",
+            "导出 policy.jit 并独立加载，验证输入输出 shape、有限值和设备无关的推理接口。",
+            "扩展 eval_low_level.py 记录 inference latency、env step latency、动作范围和配置控制频率；运行 48 步固定预算推理。"
+          ],
+          "files_changed": [
+            "Na_MCRA/scripts/eval_low_level.py",
+            "Na_MCRA/docs/mcra_deployment_compatibility.md"
+          ],
+          "commands": [
+            "CONDA_PREFIX=... OMNI_KIT_ACCEPT_EULA=YES IsaacLab/isaaclab.sh -p scripts/play.py --task=go2_vision_mcra_deterministic --num_envs=2 --load_run=2026-08-21_21-51-13 --checkpoint=model_0.pt --headless",
+            "na_mcra/bin/python torch.jit.load(exported/policy.jit) with input [2,506]",
+            "CONDA_PREFIX=... OMNI_KIT_ACCEPT_EULA=YES IsaacLab/isaaclab.sh -p scripts/eval_low_level.py --task=go2_vision_mcra_deterministic --checkpoint_path=.../model_0.pt --budget_mode=fixed --num_envs=2 --steps=48 --seed=42 --headless",
+            "na_mcra/bin/python -m unittest discover -s Na_MCRA/tests -p 'test_*.py'"
+          ],
+          "results": [
+            "play 连续仿真成功加载 /home/caohy/repositories/VLA_MCRA/Na_MCRA/logs/rsl_rl/go2_vision_mcra_deterministic/2026-08-21_21-51-13/model_0.pt；无维度、设备或动作错误；超时仅用于停止无限 play 循环。",
+            "生成 exported/policy.jit（1,713,680 bytes）；独立 reload 输入 [2,506] 输出 [2,12]，finite=true，输出范围约 [-0.108,0.140]。",
+            "固定预算 48 步/2 环境推理：configured_control_hz=50.0、inference_latency_ms_mean=0.284、env_step_latency_ms_mean=33.87、action_min=-0.9854、action_max=0.7872、action_abs_max=0.9854、done_rate=0。",
+            "单元回归 5 tests passed；未进行真实机器人操作。"
+          ],
+          "evidence": [
+            "Na_MCRA/docs/mcra_deployment_compatibility.md",
+            "/tmp/mcra_play_20260822.log",
+            "/tmp/fixed_inference_eval_20260822.log",
+            "/home/caohy/repositories/VLA_MCRA/Na_MCRA/logs/rsl_rl/go2_vision_mcra_deterministic/2026-08-21_21-51-13/exported/policy.jit",
+            "unittest discover: Ran 5 tests ... OK"
+          ],
+          "remaining_work": [],
+          "blockers": []
+        }
+      ],
       "constraints_and_notes": [
         "不直接进行未经用户授权的真实机器人远程操作；先完成仿真 play、导出/加载和接口检查。",
         "部署策略必须使用训练时相同的观测顺序、归一化、预算初始化、动作缩放和 PD 接口。",
@@ -777,14 +894,49 @@
         "部署策略和 play 脚本使用训练时相同的观测拼接、归一化、预算初始化、动作缩放和 PD 接口。",
         "仿真连续控制 smoke test 通过，并记录推理延迟、动作范围和控制频率。"
       ],
-      "verification_result": ""
+      "verification_result": "已满足 TASK-016 全部验收标准。MCRA checkpoint 可在 play/inference 路径连续运行并导出/加载 JIT；观测、预算、动作、PD 和 50 Hz 控制契约与训练一致；推理延迟和动作范围已记录，未进行真实机器人操作。"
     },
     {
       "id": "TASK-017",
       "goal": "完成最终对比评测、代码变更清单和交付文档。",
-      "status": false,
+      "status": true,
       "depends_on": ["TASK-016"],
-      "work_records": [],
+      "work_records": [
+        {
+          "timestamp": "2026-08-22T02:15:00+08:00",
+          "summary": "完成最终迁移报告、代码变更清单、运行入口、限制说明和全量审计。",
+          "actions": [
+            "汇总 baseline PPO、随机化 MCRA-PPO、确定性 MCRA smoke 和随机化 checkpoint 跨环境评测结果。",
+            "整理 MCRA 状态、双价值网络、联合 PPO、Phase 2 搜索、IsaacLab 配置、runner/storage、评测和测试文件变更清单。",
+            "记录成功/危险/Reach、速度与 yaw 跟踪、动作平滑、归一化成本、实时性和随机化差异，并明确 smoke 结果不代表最终性能。",
+            "补充训练、deterministic 对照、固定预算评测和低频搜索评测命令；明确完整训练由用户执行。",
+            "执行全量单元测试、Python compileall、git diff check、计划 validator，并核对 17 个任务状态。"
+          ],
+          "files_changed": [
+            "Na_MCRA/docs/mcra_migration_report.md"
+          ],
+          "commands": [
+            "na_mcra/bin/python -m unittest discover -s Na_MCRA/tests -p 'test_*.py'",
+            "na_mcra/bin/python -m compileall -q Na_MCRA/rsl_rl Na_MCRA/scripts Na_MCRA/isaaclab_exts/...",
+            "git -C Na_MCRA diff --check",
+            "na_mcra/bin/python validate_worklog.py doc/plan/na_mcra_migration_plan.json --mode update"
+          ],
+          "results": [
+            "全量单元测试 Ran 5 tests ... OK；compileall 通过；git diff --check 无输出。",
+            "最终报告已包含随机化与确定性差异、Phase 2 延迟与固定默认决策、play/JIT 和真实机限制。",
+            "TASK-001 至 TASK-017 均为 status=true，计划 validator 返回 VALID。",
+            "没有进行长时间训练、真实机器人远程操作、核心依赖升级或远程写入。"
+          ],
+          "evidence": [
+            "Na_MCRA/docs/mcra_migration_report.md",
+            "/home/caohy/repositories/VLA_MCRA/doc/plan/na_mcra_migration_plan.json",
+            "unittest discover: Ran 5 tests ... OK",
+            "compileall=passed; git diff --check=passed; validate_worklog=VALID"
+          ],
+          "remaining_work": [],
+          "blockers": []
+        }
+      ],
       "constraints_and_notes": [
         "不直接进行未经用户授权的真实机器人远程操作；交付以仿真和接口验证证据为基础。",
         "最终报告同时保留原始 NaVILA PPO、Phase 1 MCRA-PPO 和可选 Phase 2 结果。",
@@ -795,7 +947,7 @@
         "代码变更清单、运行命令、配置、测试结果和已知限制已写入 Na_MCRA 或 doc/plan 相关文档。",
         "所有计划任务均已通过验收并有证据，或者明确记录了阻塞和用户决策请求。"
       ],
-      "verification_result": ""
+      "verification_result": "已满足 TASK-017 全部验收标准。最终报告、代码清单、运行命令、测试/评测证据和已知限制均已交付；所有计划任务均已按依赖顺序完成并通过 validator。"
     }
   ],
   "final_acceptance": [
