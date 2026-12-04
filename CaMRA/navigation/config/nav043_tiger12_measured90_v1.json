@@ -1,0 +1,28 @@
+{
+  "status": "APPROVED",
+  "authorization": "Proceed with NAV-043, three registered integration maps, measured-work feedback, up to 90 seconds each.",
+  "root": "/pub/data/caohy/work/camra_navigation/nav043_tiger12_measured90_v1",
+  "max_calls_per_map": 20000,
+  "max_gpu_seconds": 10800,
+  "asset_root": "/pub/data/caohy/unitree_model",
+  "gpus": {
+    "L1_empty": {
+      "physical_gpu_index": 0,
+      "physical_gpu_uuid": "GPU-1d7d27bd-886f-125b-83d8-607339dcb9d4"
+    },
+    "L2_single_detour": {
+      "physical_gpu_index": 1,
+      "physical_gpu_uuid": "GPU-86c14d5e-f75a-182e-db8e-72bc75acaba8"
+    },
+    "L3_multi_path": {
+      "physical_gpu_index": 2,
+      "physical_gpu_uuid": "GPU-0b165b08-9911-316d-dcad-c0736772242a"
+    }
+  },
+  "sources": {
+    "CaMRA/navigation/scripts/run_nav043_measured90.py": "9a7ede0846bed5aff39a6b41f1550e90b00b08891d98d1e6a2cf0b1fd7cb95ca",
+    "CaMRA/navigation/scripts/nav043_measured_budget.py": "7df714a42d112ae70ce341f72584df13fb5d12aa270da49f4defca97a961ccd5",
+    "CaMRA/navigation/scripts/nav043_measured_simulation.py": "7c43157efad329ac4ba48e13cdd67c1c7c23ae56df639d733d624ca90bfa10b8",
+    "CaMRA/navigation/scripts/run_nav043_tiger12_pair_l40.py": "da2cd31dee6d04c29188fb45eed22fcb75f0e2099274e3fac32bcf424e82f36d"
+  }
+}

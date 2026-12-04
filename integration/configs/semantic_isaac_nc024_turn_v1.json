@@ -1,0 +1,23 @@
+{
+  "schema": "semantic-isaac-v1",
+  "task_id": "NC-024-turn",
+  "map_id": "l1_empty-s5002",
+  "geometry_sha256": "96e2699f0d437ef4d7a2a07431bb28e8b554c24d9143a83b008e76c89d253c9f",
+  "deadline_s": 30,
+  "start_xy_m": [
+    -7.55,
+    -0.25
+  ],
+  "start_yaw_rad": -1.2217304763960306,
+  "endpoint": {
+    "x_m": -5.875,
+    "y_m": -0.25,
+    "yaw_rad": 0
+  },
+  "instruction": "Turn left until you see the red marker. Walk toward it, then stop half a meter before it.",
+  "red_marker_xyz_m": [
+    -5.25,
+    -0.25,
+    0.55
+  ]
+}

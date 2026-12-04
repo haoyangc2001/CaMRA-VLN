@@ -1,0 +1,74 @@
+{
+  "schema": "camra-navigation-gate-G6-v1",
+  "gate": "G6",
+  "task": "NAV-050",
+  "review_date": "2026-11-23",
+  "verdict": "NOT_PASSED",
+  "review_complete": true,
+  "scope": "Read-only assessment of the frozen upper navigation pair, fixed Go2 v2 controller and Isaac execution in NAV-045 and NAV-047. No additional trials.",
+  "sources_sha256": {
+    "reports/independent_metrics_audit.json": "75419173c3c4cbd6e840e0e3518faa30e539a89ae566d505a62ac6f09002f7d1",
+    "reports/gate_G3_alignment_v2.json": "71b449b3316a90c90a8b589095a2d699794d87e76da9f29e6fd0fd40ab2c0961",
+    "reports/gate_G4.json": "d6ec45e615da8e4032a9724d25a088045f73a25c38f60d8f2a1f421698178ff9",
+    "reports/gate_G5.json": "6d11f4410e7f9cb0f51969867f6a0eb8397dc562321ad56570ced5ccc5963211",
+    "reports/nav064_terminal_tail_acceptance_v1.json": "783af5c02e6b306876972d77cd1eac1e1be5cfb74166b7a179de35e17622cfef",
+    "reports/nav065_budget_decision_readiness_v2.json": "0c0143927c1aa42c368adc039aab3c531023ac064ab40f4b78bd14171f5c7526",
+    "reports/nav066_efficiency_limitation_acceptance_v1.json": "c87d263eacb94741638d29e56fcd0679d0910dacdfacb373cb76776f77382505",
+    "reports/nav067_engineering_acceptance_v1.json": "54da0a72821f31dffe8dd5c6c4f314430ece66fb048a6adcde3a7a570d46a530",
+    "config/experiment_prereg_v1.json": "2ab864a45277d853102124024a5817ad95f2fa85b27be424fe8c035310f28d78"
+  },
+  "assessments": [
+    {
+      "item": "algorithm_alignment",
+      "verdict": "PASS",
+      "evidence": ["reports/gate_G3_alignment_v2.json"],
+      "impact": "Numerical alignment gate passed for the registered implementation.",
+      "remaining": []
+    },
+    {
+      "item": "engineering_integration",
+      "verdict": "PASS_IN_SCOPE",
+      "evidence": ["reports/nav067_engineering_acceptance_v1.json", "reports/independent_metrics_audit.json"],
+      "impact": "The frozen pipeline executed and its measured-work debits and event counts were independently checked.",
+      "remaining": []
+    },
+    {
+      "item": "nominal_learning",
+      "verdict": "PASS_DEVELOPMENT_ONLY",
+      "evidence": ["reports/nav064_terminal_tail_acceptance_v1.json", "reports/gate_G4.json", "config/experiment_prereg_v1.json"],
+      "impact": "NAV-064 reached 18/18 safe and within budget per method at the primary development budget. The original G4 remains FAIL_WITH_STABILITY.",
+      "remaining": ["The provisional final_nominal criterion is unevaluated by the closed-loop records. Development and Isaac outcomes are distinct evidence."]
+    },
+    {
+      "item": "deployment_gate_G4",
+      "verdict": "PASS_NOT_ESTABLISHED",
+      "evidence": ["reports/gate_G4.json", "reports/nav065_budget_decision_readiness_v2.json", "reports/nav066_efficiency_limitation_acceptance_v1.json"],
+      "impact": "NAV-065 documents provisional research readiness. NAV-066 reports FAIL_BUDGET_EFFICIENCY, with full 8/9 and uncalibrated 9/9 for the efficiency criterion. The user accepted the specific limitation for proceeding with the pair.",
+      "remaining": ["The plan requires updated G4 evidence for closure. A passing G4 report for the final pair was not established by the reviewed evidence."]
+    },
+    {
+      "item": "evaluation_release_G5",
+      "verdict": "PASS_NAV045_RESEARCH_RELEASE",
+      "evidence": ["reports/gate_G5.json"],
+      "impact": "The release covers the 24 fixed-candidate clean slots. NAV-047 perturbation evidence comes from the separately registered comparison.",
+      "remaining": []
+    },
+    {
+      "item": "closed_loop_observed_usability",
+      "verdict": "PASS_OBSERVED_ARRIVAL",
+      "evidence": ["reports/independent_metrics_audit.json"],
+      "impact": "24/24 clean and 120/120 perturbed slots arrived without collision, fall or out-of-bounds. Budget overrun is reported separately.",
+      "remaining": ["The observation covers the registered cases and fixed policies."]
+    },
+    {
+      "item": "method_effect",
+      "verdict": "BUFFER_ADVANTAGE_AND_MIXED_WORK",
+      "evidence": ["reports/independent_metrics_audit.json"],
+      "impact": "The full candidate stayed outside the common buffer more often in all four comparisons. Mean measured work was lower on clean maps and higher on perturbed maps. Selected allocations also differed by method.",
+      "remaining": ["Separate effects of alpha and delta and variability across training seeds are unidentified in this comparison."]
+    }
+  ],
+  "closure_blockers": [
+    "Passing updated G4 deployment evidence required by NAV-050 is not established. NAV-066's case-specific accepted limitation and the limited G5 release do not grant G6 acceptance."
+  ]
+}

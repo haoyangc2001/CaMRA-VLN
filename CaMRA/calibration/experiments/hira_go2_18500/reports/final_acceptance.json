@@ -1,0 +1,895 @@
+{
+ "task": "HIRA-040",
+ "kind": "final_acceptance",
+ "created_at": "2026-11-09T18:23:02+08:00",
+ "required_gates": {
+  "plan_structure": true,
+  "task_evidence": true,
+  "gates": true,
+  "collection": true,
+  "no_overwrite": true,
+  "manifest": true
+ },
+ "verdict": {
+  "all_required_passed": true,
+  "failed": []
+ },
+ "plan_structure": {
+  "n_tasks": 40,
+  "n_done": 40,
+  "problems": [],
+  "ok": true
+ },
+ "task_evidence": {
+  "rows": [
+   {
+    "id": "HIRA-001",
+    "phase": "接手与环境",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T15:33:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-002",
+    "phase": "接手与环境",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T15:42:00+08:00",
+    "n_declared_paths": 0,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-003",
+    "phase": "接手与环境",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T15:52:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-004",
+    "phase": "接手与环境",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T16:02:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-005",
+    "phase": "接手与环境",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T16:10:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-006",
+    "phase": "接手与环境",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T16:15:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-007",
+    "phase": "接手与环境",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T16:26:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-008",
+    "phase": "来源契约与验收",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T16:40:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-009",
+    "phase": "来源契约与验收",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T16:58:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-010",
+    "phase": "隔离实现",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T17:05:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-011",
+    "phase": "隔离实现",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T17:20:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-012",
+    "phase": "隔离实现",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T17:40:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-013",
+    "phase": "隔离实现",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T17:55:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-014",
+    "phase": "隔离实现",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T18:10:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-015",
+    "phase": "数值验证",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T18:40:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-016",
+    "phase": "数值验证",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T19:15:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-017",
+    "phase": "闭环接入验证",
+    "status": true,
+    "n_records": 2,
+    "last_record": "2026-11-05T22:05:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-018",
+    "phase": "闭环接入验证",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T22:10:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-019",
+    "phase": "闭环接入验证",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T22:50:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-020",
+    "phase": "接入门禁G1",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T23:05:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-021",
+    "phase": "校准链路接入",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-05T23:40:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-022",
+    "phase": "校准链路接入",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T06:35:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [
+     {
+      "declared": "reports/pilot_end_to_end.json",
+      "actual": "/home/caohy/repositories/Paper/CaMRA/calibration/experiments/hira_go2_18500/reports/pilot_validation.json"
+     }
+    ],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-023",
+    "phase": "校准协议",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T08:05:00+08:00",
+    "n_declared_paths": 3,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-024",
+    "phase": "校准协议",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T09:55:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-025",
+    "phase": "独立功率基线",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T13:16:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-026",
+    "phase": "独立功率基线",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T13:20:00+08:00",
+    "n_declared_paths": 3,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-027",
+    "phase": "几何与消费接口",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T15:05:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-028",
+    "phase": "几何与消费接口",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T15:20:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-029",
+    "phase": "正式数据门禁G2",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-06T14:55:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-030",
+    "phase": "校准",
+    "status": true,
+    "n_records": 2,
+    "last_record": "2026-11-07T08:05:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-031",
+    "phase": "校准",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T08:40:00+08:00",
+    "n_declared_paths": 3,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-032",
+    "phase": "独立检验",
+    "status": true,
+    "n_records": 2,
+    "last_record": "2026-11-07T09:12:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-033",
+    "phase": "独立检验",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T09:18:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-034",
+    "phase": "近障检验",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T10:05:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-035",
+    "phase": "近障检验",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T10:22:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-036",
+    "phase": "独立审计",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T10:42:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-037",
+    "phase": "结果比较",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T10:48:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-038",
+    "phase": "可复现交付",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T11:30:00+08:00",
+    "n_declared_paths": 3,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-039",
+    "phase": "文档与交接",
+    "status": true,
+    "n_records": 1,
+    "last_record": "2026-11-07T11:45:00+08:00",
+    "n_declared_paths": 2,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   },
+   {
+    "id": "HIRA-040",
+    "phase": "最终验收",
+    "status": true,
+    "n_records": 4,
+    "last_record": "2026-11-09T17:40:00+08:00",
+    "n_declared_paths": 1,
+    "n_missing_paths": 0,
+    "missing": [],
+    "aliased": [],
+    "has_verification": true
+   }
+  ],
+  "missing_total": 0,
+  "ok": true
+ },
+ "gate_checks": {
+  "rows": [
+   {
+    "task": "HIRA-013",
+    "report": "observation_adapter_tests.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "观测 13/13",
+    "report_sha256": "fc35b98d279e691cb0f68aa470714a022364d927c0fa5721f328449a266e1888"
+   },
+   {
+    "task": "HIRA-014",
+    "report": "action_pd_tests.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "动作/PD 10/10",
+    "report_sha256": "d3cdee630cc2bc95d99383f42749ef6f363c6f7b13e3ffd2c154bad199e48ed3"
+   },
+   {
+    "task": "HIRA-016",
+    "report": "timing_command_reset.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "三时钟 11/11",
+    "report_sha256": "50d2ffff18f8485862023e8e164ffed394b9738fd4b234b6afbc3c32f674dbb3"
+   },
+   {
+    "task": "HIRA-019",
+    "report": "hira_energy_meter_validation.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "能量计量 17/17",
+    "report_sha256": "9d9d76b233408818d84addaf6db328bbdd1c6976d6ce4c47e16926ed0cbaf834"
+   },
+   {
+    "task": "HIRA-020",
+    "report": "integration_gate.json",
+    "field": "verdict.g1_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "G1 16/16",
+    "report_sha256": "8b2ad5dbbee112185faca5f0071f84326cbef83a1fca5cf79d3fbbcba2eb493a"
+   },
+   {
+    "task": "HIRA-021",
+    "report": "collector_integration_tests.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "采集链路 21/21",
+    "report_sha256": "3c095892c3863bb99d47b772fc7412c0b101c61ce20a23c39282e7a465008bc4"
+   },
+   {
+    "task": "HIRA-022",
+    "report": "pilot_validation.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "pilot 10/10",
+    "report_sha256": "bf2f5480a79bf4894e94fce46c06bbb64811f53cbf3ed9cf9a3826763d20272a"
+   },
+   {
+    "task": "HIRA-025",
+    "report": "baseline_collection_integrity.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "基线 400 条 10/10",
+    "report_sha256": "29de66f05842d867b0a3df4b625e0be1b6f1188157f89ad4e0d85421b2a035b7"
+   },
+   {
+    "task": "HIRA-026",
+    "report": "power_model_validate.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "功率模型验证",
+    "report_sha256": "b7e5db3d3ff95d7aa3957ad2516af8545984522503a3586a593fbf67489dc8ed"
+   },
+   {
+    "task": "HIRA-027",
+    "report": "footprint_validation.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "足迹",
+    "report_sha256": "96218a8f4ea70fb73114b73b064693e18ebb499ef4c36fbfbe2dc9070f5f30c5"
+   },
+   {
+    "task": "HIRA-028",
+    "report": "step_cost_interface_tests.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "步成本接口",
+    "report_sha256": "159fbed351941e7fe8dad3497fed009b36a99dd334bfa4f94b9a911e65cafa6b"
+   },
+   {
+    "task": "HIRA-030",
+    "report": "calibration_collection_integrity.json",
+    "field": "verdict.failed",
+    "expected": [
+     "C06-cell-full-rate"
+    ],
+    "actual": [
+     "C06-cell-full-rate"
+    ],
+    "ok": true,
+    "note": "已裁定：800 条 7/8，C06 两格缺口不补采",
+    "report_sha256": "06fd36df0eae17d4da994f041a240b053858f4d24a7730ff50179edbc3d39c91"
+   },
+   {
+    "task": "HIRA-031",
+    "report": "margin_calibration.json",
+    "field": "verdict.all_passed",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "α/δ 冻结 10/10+10/10",
+    "report_sha256": "b835edd0f7b6c327932b28aff21ae8ad3b20d594b203d761c0c412f46fd87b0d"
+   },
+   {
+    "task": "HIRA-032",
+    "report": "heldout_collection_integrity.json",
+    "field": "verdict.failed",
+    "expected": [
+     "C06-cell-full-rate"
+    ],
+    "actual": [
+     "C06-cell-full-rate"
+    ],
+    "ok": true,
+    "note": "已裁定：400 条 9/10，三格缺口保留主分母",
+    "report_sha256": "2800dd2cb6e186c9774da14c90197dad7426aec6b18ca13d7734a63d2847014a"
+   },
+   {
+    "task": "HIRA-033",
+    "report": "heldout_coverage.json",
+    "field": "full_sample.verdict.status",
+    "expected": "insufficient_cells",
+    "actual": "insufficient_cells",
+    "ok": true,
+    "note": "已裁定：3 格资格不足，两套分母并列",
+    "report_sha256": "2a2190ab86e1fd3aa6e7d2350a263c9a3b3d5ccb9a1e59e5b7109fa4919ecd73"
+   },
+   {
+    "task": "HIRA-034",
+    "report": "near_obstacle_collection_integrity.json",
+    "field": "verdict.failed",
+    "expected": [
+     "N07-cell-full-rate"
+    ],
+    "actual": [
+     "N07-cell-full-rate"
+    ],
+    "ok": true,
+    "note": "已裁定：200 条 10/11，两格缺口保留主分母",
+    "report_sha256": "b8edbe9cc771b0be73cd0a335ac28d273a5eec9d9e1614ad97f30712cefcda49"
+   },
+   {
+    "task": "HIRA-035",
+    "report": "near_obstacle_evaluation.json",
+    "field": "full_sample.verdict.reporting_complete",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "近障评估如实上报（δ 条件 0/200 为负结果）",
+    "report_sha256": "070458e18259d12c8d6ffd3cb079ed3cf742769c97813dd4ff1b1ef8ba3f45c7"
+   },
+   {
+    "task": "HIRA-036",
+    "report": "full_independent_audit.json",
+    "field": "verdict.audit_ok",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "独立审计 12/12",
+    "report_sha256": "7ce6f66163ff714d5377569d86aabd7626dbc312f56f1448a47d19f88d7a53e9"
+   },
+   {
+    "task": "HIRA-038",
+    "report": "delivery_reload_verification.json",
+    "field": "verdict.reload_ok",
+    "expected": true,
+    "actual": true,
+    "ok": true,
+    "note": "独立目录重载 20/20",
+    "report_sha256": "87a3ccccc3ce6a843a9e84c21bd23a752dd171e7c546d853be2847d6f820db06"
+   }
+  ],
+  "ok": true,
+  "n_gates": 19,
+  "n_ok": 19
+ },
+ "collection": {
+  "official": [
+   {
+    "run": "pilot_20261106_protocolv1",
+    "expected": 20,
+    "found": 20,
+    "attempts": 20,
+    "ok": true
+   },
+   {
+    "run": "baseline_20261106_fit",
+    "expected": 240,
+    "found": 240,
+    "attempts": 240,
+    "ok": true
+   },
+   {
+    "run": "baseline_20261106_dev",
+    "expected": 80,
+    "found": 80,
+    "attempts": 80,
+    "ok": true
+   },
+   {
+    "run": "baseline_20261106_validate",
+    "expected": 80,
+    "found": 80,
+    "attempts": 80,
+    "ok": true
+   },
+   {
+    "run": "calibration_20261106",
+    "expected": 800,
+    "found": 800,
+    "attempts": 800,
+    "ok": true
+   },
+   {
+    "run": "heldout_20261106",
+    "expected": 400,
+    "found": 400,
+    "attempts": 400,
+    "ok": true
+   },
+   {
+    "run": "near_obstacle_20261107",
+    "expected": 200,
+    "found": 200,
+    "attempts": 200,
+    "ok": true
+   }
+  ],
+  "quota_expected": 1820,
+  "quota_found": 1820,
+  "non_quota": {
+   "pilot_20261105T223428": 20,
+   "near_smoke_0919": 40
+  },
+  "non_quota_expected": {
+   "pilot_20261105T223428": 20,
+   "near_smoke_0919": 40
+  },
+  "non_quota_elsewhere": {
+   "delivery_reload_20261107": {
+    "root": "/pub/data/caohy/work/hira/delivery_check_20261107_final/runs",
+    "found": 40,
+    "expected": 40
+   }
+  },
+  "multi_attempt": [],
+  "n_multi_attempt": 0,
+  "ok": true
+ },
+ "no_overwrite": {
+  "manuscripts": {
+   "status_clean": true,
+   "worktree_scan": "ok",
+   "staged": [],
+   "commits_since_acceptance": [],
+   "last_commit": "ed9fcb1 2026-10-31T01:11:32+08:00 chore: group manuscript assets for code development",
+   "ok": true
+  },
+  "v2_frozen": {
+   "data_lock_v1.json": "ok",
+   "margins_v1.json": "ok",
+   "power_model_v1.json": "ok",
+   "footprint_v1.json": "ok"
+  },
+  "v2_lock_to_margins_chain": true,
+  "hira_submodule": {
+   "status_line": "6a05af55521e5f6668c50e9f90cf7049b3e35cd9 HiRA (heads/master)",
+   "commit_ok": true,
+   "worktree_clean": true,
+   "dirty_entries": []
+  },
+  "v2_plan_clean": true,
+  "ok": true
+ },
+ "degraded_checks": [],
+ "delivery_manifest": {
+  "path": "/home/caohy/repositories/Paper/CaMRA/calibration/experiments/hira_go2_18500/delivery/bundle_manifest_hira_v1.json",
+  "sha256": "c09b17b2551203ee04b39d79b9beaf78f647687bbf7c45caaaf84969bf778a7b",
+  "n_files": 231,
+  "n_raw_trials": 1880,
+  "git_commit": "13868ff9c498",
+  "git_dirty": false,
+  "selfcheck": [
+   231,
+   0
+  ],
+  "verify": "files ok=231 raw_trials ok=1880 bad=0",
+  "verify_rc": 0,
+  "ok": true
+ },
+ "conclusions": {
+  "alpha": 0.35156762163783695,
+  "delta": 9.032231244495946,
+  "margins_n_official": 771,
+  "heldout_coverage": {
+   "cost": 0.9098143236074271,
+   "position": 0.896551724137931,
+   "joint": 0.8169761273209549
+  },
+  "heldout_reported_below": {
+   "joint": true,
+   "cost": false,
+   "position": true
+  },
+  "near_delta_condition_satisfying": 0,
+  "near_overlap": 151,
+  "near_n": 200,
+  "v2_comparison_recomputed": false,
+  "v2_comparison_evidence_level": "report_level_only"
+ },
+ "adjudicated_exceptions": [
+  {
+   "task": "HIRA-030",
+   "what": "C06 两格完整率 0.825 / 0.875 < 0.9",
+   "ruling": "不补采、不改配额、失败保留主分母，不入格级结论"
+  },
+  {
+   "task": "HIRA-032",
+   "what": "C06 三格 0.650 / 0.750 / 0.850 < 0.9",
+   "ruling": "沿用 030 先例；HIRA-033 并列两套分母"
+  },
+  {
+   "task": "HIRA-034",
+   "what": "N07 两格 0.600 < 0.9",
+   "ruling": "沿用 030 先例；HIRA-035 并列两套分母"
+  },
+  {
+   "task": "HIRA-035",
+   "what": "δ 条件 0/200、位置覆盖 98.40% 与重叠 75.5% 并存",
+   "ruling": "如实上报为负结果；禁止改分位缩小 δ 或重设计地图"
+  },
+  {
+   "task": "HIRA-038",
+   "what": "run_split 无输出目录绑定校验",
+   "ruling": "改由交付入口 run_delivery.py 前置拦截；下沉需 v3 锁，待裁定"
+  }
+ ],
+ "limits": {
+  "engineering_vs_science": "工程接入通过不等于随机安全理论或导航性能证明",
+  "v2_comparison": "v2 逐 trial 数据不在本机，只能报告级对比（recomputed=false）",
+  "coverage_scope": "单一固定控制器与冻结裕度；区间只反映抽样不确定性",
+  "no_navigation": "本轮未启动上层导航训练/评估"
+ },
+ "next_entry": {
+  "上层导航消费": "α=0.351568 扣预算、δ=9.032231 m 膨胀危险集；近障任务在该场地下不可评估",
+  "复现": "docs/reproduction.md + delivery/bundle_manifest_hira_v1.json",
+  "稿件": "reports/manuscript_sync_differences.md（作者本人执行）"
+ }
+}

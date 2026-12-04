@@ -1,0 +1,169 @@
+{
+  "schema": "camra-training-loop-prereg-v1",
+  "version": "r6.0.0",
+  "owner": "NAV-064",
+  "created_at": "2026-11-13T13:05:00+08:00",
+  "status": "frozen_before_round_6",
+  "round": 6,
+  "task": "用已验收的目标信号修正（w=50）跑一轮训练，检验『成本信号进入策略梯度』能否带来预算内到达与 SR 改善。本轮只冻结预登记，未启动任何训练。",
+  "authorization": {
+    "needed": false,
+    "why": "训练循环协议 max_rounds=4；第 5 轮是用户 2026-11-13 单独授权的加轮。第 6 轮需新的当次授权（6 run × 约 1.3 h 墙钟）",
+    "user_decision_2026_11_13": "批准建议 ①+② 的实现与文档，未授权新训练轮次",
+    "granted_by": "用户 2026-11-13 15:00 回复『可以 按照要求推进』",
+    "granted_at": "2026-11-13T15:00:00+08:00"
+  },
+  "binding": {
+    "loop_protocol": {
+      "path": "config/training_loop_protocol_v1_1.json",
+      "sha256": "34d4bd6ecb56ad4f8ebfd9326f617934f6621d07e56ea6a057e296c840bd8231"
+    },
+    "round_5_prereg": {
+      "path": "config/training_loop_prereg_r5.json",
+      "sha256": "f2993dce6b78860343d6f0cf1cdda0892494b46dfd0ea7f043ba34538089699e"
+    },
+    "round_5_report": {
+      "path": "reports/training_round_r5.json",
+      "sha256": "5f615fd2cc23bcb2fae568d4f91717bcb6f807e418acaf79bd9336d0cff1b59c"
+    },
+    "objective_signal_fix_prereg": {
+      "path": "config/objective_signal_fix_prereg_v1.json",
+      "sha256": "acfc342633296d18a9a9dc5a3dd56387eb88a890a8678f3e93debfba6ee1ef2a"
+    },
+    "objective_signal_fix_report": {
+      "path": "reports/objective_signal_fix.json",
+      "sha256": "6eacfe0a167f37ee69b85563e8ac2a3a9a2825d88c126611afe41816f9959a19"
+    },
+    "amend3": {
+      "path": "config/rcppo_alignment_contract_v1.amend3.json",
+      "sha256": "77ef3023321213dd1c9cfaa54c70b67b513a5b87f4e1f23cd8d7f7aec68dc124"
+    },
+    "gate_g3": {
+      "path": "reports/gate_G3_alignment_v2.json",
+      "sha256": "4ffae314353abd72b96050228cf70f2824263da6717daca1c6ca90a4ea967aa6"
+    },
+    "value_objective": {
+      "path": "config/value_objective_contract_v1.json",
+      "sha256": "d6c4648cac3f1d671a5bebea5d8a8571e5416e06590ac2840c4fe87954dbcd3a"
+    }
+  },
+  "launch_preconditions": [
+    "reports/objective_signal_fix.json 为 PASS 7/7",
+    "reports/gate_G3_alignment_v2.json 为 PASS",
+    "全部既有测试脚本全绿",
+    "用户当次授权加轮（本文件 status 改为 frozen_before_round_6 后由执行者记录授权来源）"
+  ],
+  "hypothesis": "五轮『预算内到达』全为 0 的根因是每步成本从未进入策略梯度；w=50 已让 corr(每步成本,优势) 从 ≈0 升到 +0.18~+0.49 且到达信号不退化。若假设成立，第 6 轮应首次出现非零的预算内到达，或至少超支幅度显著收窄。",
+  "falsification": "若第 6 轮预算内到达仍全为 0 且超支幅度未收窄，则假设被否：瓶颈不在策略梯度信号，需回到 C·y 平坦代价/δ 的语义层（原选项 C）。",
+  "method": {
+    "variants": [
+      "uncalibrated",
+      "full"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "runs": 6
+  },
+  "environment": {
+    "t_max_s": 30.0,
+    "r_goal_m": 0.5
+  },
+  "budget": {
+    "sampling": {
+      "kind": "uniform",
+      "k_low": 0.6,
+      "k_high": 1.3
+    }
+  },
+  "algorithm": {
+    "lr_policy": 0.0003,
+    "lr_critic": 0.001,
+    "epochs_per_window": 10,
+    "minibatch_size": 512,
+    "ent_coef": 0.01,
+    "log_std_learnable_range": [
+      -5.0,
+      1.0
+    ],
+    "warm_start": {
+      "nav064_r5_uncalibrated_s0": "/pub/data/caohy/work/camra_navigation/nav064_r5_uncalibrated_s0/state.pt",
+      "nav064_r5_uncalibrated_s1": "/pub/data/caohy/work/camra_navigation/nav064_r5_uncalibrated_s1/state.pt",
+      "nav064_r5_uncalibrated_s2": "/pub/data/caohy/work/camra_navigation/nav064_r5_uncalibrated_s2/state.pt",
+      "nav064_r5_full_s0": "/pub/data/caohy/work/camra_navigation/nav064_r5_full_s0/state.pt",
+      "nav064_r5_full_s1": "/pub/data/caohy/work/camra_navigation/nav064_r5_full_s1/state.pt",
+      "nav064_r5_full_s2": "/pub/data/caohy/work/camra_navigation/nav064_r5_full_s2/state.pt"
+    },
+    "warm_start_log_std": "reset_to_contract_init_0"
+  },
+  "window_semantics": {
+    "lockstep_width": 18,
+    "calls_per_update": 227,
+    "env_steps_per_update": 4086,
+    "max_updates": 600,
+    "max_total_env_steps_per_run": 2451600
+  },
+  "checkpoints": {
+    "save_every_updates": 50,
+    "final_checkpoint": "最后一个更新"
+  },
+  "round_acceptance": {
+    "closing_tier_source": "development 6 图 × 3 种子，确定性均值动作，k=1.0",
+    "dev_success_rate_median": 0.1,
+    "per_method": "两方法都必须 >= 0.10（SR 条件）；『预算内到达』诊断继续记录，正式判定归 NAV-066",
+    "budget_response_on_dev": {
+      "grid_k": [
+        0.7,
+        0.85,
+        1.0,
+        1.15,
+        1.3
+      ],
+      "purpose": "诊断：预算内到达是否出现"
+    },
+    "primary_questions_this_round": [
+      "『到达且 z_end>=0』是否首次出现非零（主判据）",
+      "k 网格上的超支幅度是否比第 5 轮收窄",
+      "两方法 dev SR 中位数是否 >= 0.10",
+      "6 个 run 是否全部完整跑完 600 更新"
+    ],
+    "ideal_tier": {
+      "sr": 0.9,
+      "collision_rate": 0.0,
+      "blocking": false
+    }
+  },
+  "resource": {
+    "per_round_wall_clock_cap_h": 3.0,
+    "total_wall_clock_cap_h": 12.0,
+    "max_rounds": 4,
+    "runs_this_round": 6,
+    "used_so_far": {
+      "rounds": 5,
+      "calendar_hours": 7.0
+    },
+    "runs_used_total": 30
+  },
+  "data_access": {
+    "train": "训练取样（18 图）",
+    "development": "唯一判定来源",
+    "budget_selection": "本循环禁止使用",
+    "final_*": "封存",
+    "audit": "收尾给出实际加载路径清单（含热启动来源与 amend2 生效点）与 split hash"
+  },
+  "stops": {
+    "met": "立刻停止，进入 NAV-065 候选冻结",
+    "rounds_exhausted": "本轮为授权加轮，无论结果如何 NAV-064 收尾",
+    "wall_clock": "立刻停止当前 run，不延长",
+    "infrastructure": "换 run id 重跑，与原 attempt 一并报告",
+    "semantic_doubt": "若钳位后 full 仍全面停滞，说明问题在 C·y/δ 语义层，按 uncertainty_policy 停止询问"
+  },
+  "reporting": "reports/training_round_r6.json + 台账更新；报告须列出 w=50 与第 5 轮 w=0 的逐项对比",
+  "objective_signal_fix": {
+    "joint_cost_weight": 50.0,
+    "joint_min_recursion": false
+  },
+  "amendment_note": "授权后重冻结：原预登记把 objective_signal_fix 放在 algorithm 内，而 scripts/train_formal.py:339 从顶层 prereg.get('objective_signal_fix') 读取，直接启动会退回 w=0（整轮失效）。本次统一提到顶层、algorithm 内移除，不改任何数值、判据、地图、种子、预算或热启动来源；重算 sha256。"
+}

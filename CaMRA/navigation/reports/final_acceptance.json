@@ -1,0 +1,110 @@
+{
+  "schema": "camra-navigation-final-acceptance-v1",
+  "task": "NAV-054",
+  "review_date": "2026-11-23",
+  "verdict": "PASS_CLOSED_LOOP_SCOPE",
+  "plan": {
+    "path": "doc/plan/20261109_camra_navigation_implementation.json",
+    "version": "1.5.5",
+    "completed": 67,
+    "total": 67
+  },
+  "git": {
+    "host": "tiger12.ios.ac.cn",
+    "checkout": "/pub/data/caohy/repositories/Paper",
+    "branch": "main",
+    "opening_head": "5f2b2215a61bbb4bcb6c1e9dfc65959d2e730998",
+    "local_origin_main_at_opening": "3bbbd6ef7530505100cb11dd32f76bbfefd91a09",
+    "tracked_tree_clean_at_opening": true,
+    "existing_untracked": "NAV-051 仿真原件保留在本地，HiRA 仅核对 gitlink。",
+    "commit_or_push": false
+  },
+  "delivery": {
+    "manifest": "CaMRA/navigation/delivery/navigation_bundle_manifest_v1.json",
+    "reproduction": "CaMRA/navigation/docs/reproduction.md",
+    "clean_originals": "/pub/data/caohy/work/camra_navigation/nav045_tiger12_clean_v1",
+    "perturbed_originals": "/pub/data/caohy/work/camra_navigation/nav047_tiger12_perturbed_v1",
+    "reproduction_originals": "CaMRA/navigation/delivery/nav051_reproduction_v1/attempt-001"
+  },
+  "recorded_counts": {
+    "scope": "终点尾项版及当前交付相关批次。早期探索轮次不计入本表，预算选择与名义网格回合不作加总。",
+    "terminal_tail_training": {"runs": 6, "updates_per_run": 300, "episodes": 32400, "samples": 11136866},
+    "terminal_tail_development_episodes": 108,
+    "primary_development_budget": {"full_feasible": 18, "uncalibrated_feasible": 18, "trials_per_method": 18},
+    "budget_selection": {"decisions": 18, "nominal_grid_episodes": 90, "full_selected_feasible": 9, "uncalibrated_selected_feasible": 9, "full_efficiency_passed": 8, "uncalibrated_efficiency_passed": 9},
+    "clean_formal": {"arrived_without_collision": 24, "total": 24},
+    "perturbed_formal": {"arrived_without_collision": 120, "total": 120},
+    "physical_reproduction": {"episodes": 1, "arrived_without_collision": 1, "time_difference_s": -0.020, "work_difference_J": -0.465466},
+    "NAV-054_new_training_or_simulation_episodes": 0
+  },
+  "gates": {
+    "G0": {"verdict": "PASS", "report": "gate_G0.json"},
+    "G1": {"verdict": "PASS", "report": "gate_G1.json"},
+    "G2": {"verdict": "PASS", "report": "gate_G2.json"},
+    "G2A": {"verdict": "PASS", "report": "gate_G2A.json", "scope": "训练前 pilot"},
+    "G3": {"verdict": "PASS", "report": "gate_G3_alignment_v2.json", "historical": "gate_G3.json: PASS_WITH_CONDITIONS。新版报告绑定自身历史输入，终点尾项另有放行及训练证据。"},
+    "G4": {"verdict": "BLOCKED", "report": "gate_G4.json", "historical": "FAIL_WITH_STABILITY", "current": "NAV-065 记录有限研究就绪，本地无 gate_G4_alignment_v2.json。"},
+    "G5": {"verdict": "PASS_NAV045_RESEARCH_RELEASE", "report": "gate_G5.json", "scope": "仅 24 个 final_clean 槽。扰动另作登记。"},
+    "G6": {"verdict": "PASS_CLOSED_LOOP_SCOPE", "report": "gate_G6_closed_loop_v2.json", "historical": "gate_G6.json: NOT_PASSED"}
+  },
+  "evidence_paths": "gates 和 criteria 内的报告文件名相对 CaMRA/navigation/reports。",
+  "criteria": [
+    {"item": 1, "status": "BLOCKED", "finding": "67 项 ID、顺序和依赖通过结构校验。66 项已有工作记录和结论，受影响门禁仍有缺口。", "evidence": ["gate_G4.json", "scope_and_provenance_audit.json"]},
+    {"item": 2, "status": "PARTIAL", "finding": "当前正式物理批次和固定复现可追溯。部分 tiger11 训练与选择原件在本地缺失。", "evidence": ["scope_and_provenance_audit.json"]},
+    {"item": 3, "status": "PASS_IN_SCOPE", "finding": "固定 v2 和资产散列、锁与受保护文件范围已核。HiRA 本地以 gitlink 核对。", "evidence": ["scope_and_provenance_audit.json", "v2_resources.json"]},
+    {"item": 4, "status": "PASS_IN_SCOPE", "finding": "登记场景统一几何、通路、速度及时限检查具备证据，克隆隔离通过受控复验。", "evidence": ["map_feasibility.json", "scene_mapping_check.json", "nav067_engineering_acceptance_v1.json", "nav044_clean_reference_preparation_v1.json"]},
+    {"item": 5, "status": "PASS_IN_SCOPE", "finding": "名义数学、样本边界和 RC-PPO 迁移目标有对照及反例。终点尾项适配由独立门禁记录。", "evidence": ["nominal_math_validation.json", "gate_G3_alignment_v2.json", "gate_terminal_tail_v1_attempt2.json"]},
+    {"item": 6, "status": "PASS_IN_SCOPE", "finding": "实际命令、50 Hz 低层、200 Hz 子步、复位与实耗账本具备验证。", "evidence": ["gate_G2.json", "nav067_engineering_acceptance_v1.json", "independent_metrics_audit.json"]},
+    {"item": 7, "status": "PARTIAL", "finding": "两方法按同一协议训练，候选冻结后独立选预算，正式仿真使用登记划分。预登记 final_nominal 尚无评估结果。", "evidence": ["nav064_terminal_tail_acceptance_v1.json", "scope_and_provenance_audit.json", "gate_G6.json"]},
+    {"item": 8, "status": "PASS_IN_SCOPE", "finding": "搜索边界与失败分支有验证，实际候选使用冻结双价值网络。名义代价和实测机械功分列，效率原判定失败另存。", "evidence": ["nav065_budget_decision_readiness_v2.json", "nav066_budget_decision_validation_v2.json", "independent_metrics_audit.json"]},
+    {"item": 9, "status": "PASS_IN_SCOPE", "finding": "144 个正式槽位及统计分母可追溯。冻结策略无碰撞到达，扰动注入和复位另有记录。", "evidence": ["perturbation_effectiveness.json", "independent_metrics_audit.json", "gate_G6_closed_loop_v2.json"]},
+    {"item": 10, "status": "PASS_IN_SCOPE", "finding": "本地独立目录固定回合已复跑，任务 54 再次核验冻结来源及保存轨迹。", "evidence": ["scope_and_provenance_audit.json"]},
+    {"item": 11, "status": "PASS_IN_SCOPE", "finding": "计划经过旧版 update 校验，未决项写入交接。当前只留本地修改。", "evidence": ["scope_and_provenance_audit.json"]},
+    {"item": 12, "status": "PASS_IN_SCOPE", "finding": "八类对齐问题及 12 项回修矩阵均有任务和决定，G4 和适用性限制仍显式登记。", "evidence": ["scope_and_provenance_audit.json", "gate_G3_alignment_v2.json", "gate_G5.json"]},
+    {"item": 13, "status": "PASS_IN_APPROVED_SCOPE", "finding": "训练前 G2A 与实际候选复查已有登记。按用户裁定，NAV-048 的长期和扰动裕度覆盖审计延期。", "evidence": ["gate_G2A.json", "gate_G3.json", "nav043_tiger12_measured90_review_v1.json", "gate_G6_closed_loop_v2.json"]},
+    {"item": 14, "status": "PASS_IN_SCOPE", "finding": "统一起步预算与各自选预算分列，双价值目标和逐物理步机械功各有证据，分母可复算。", "evidence": ["gate_G3_alignment_v2.json", "independent_metrics_audit.json"]},
+    {"item": 15, "status": "BLOCKED", "finding": "旧分支失败和新链重验均有记录。原件尚缺且新版 G4 未放行，完整回修审计仍有缺口。", "evidence": ["scope_and_provenance_audit.json", "nav064_terminal_tail_acceptance_v1.json", "nav067_engineering_acceptance_v1.json", "gate_G6.json"]},
+    {"item": 16, "status": "PASS_IN_SCOPE", "finding": "训练调用、估计器、PPO、价值搜索和物理子步已有新版证据，搜索效率与部署结论仍按各自判定。", "evidence": ["gate_G3_alignment_v2.json", "gate_terminal_tail_v1_attempt2.json", "nav066_budget_decision_validation_v2.json", "nav067_engineering_acceptance_v1.json"]},
+    {"item": 17, "status": "PASS_IN_SCOPE", "finding": "NAV-064 按训练与开发数据关闭。NAV-066 新种子为 9 个实例，两方法各 45 网格回合。旧选择集暴露和同类布局复用已登记。", "evidence": ["nav064_terminal_tail_acceptance_v1.json", "nav066_budget_decision_validation_v2.json", "scope_and_provenance_audit.json"]},
+    {"item": 18, "status": "BLOCKED", "finding": "计划工作记录和交接保留。G4、final_nominal 与历史原件缺口未被旧任务状态或当前 G6 的范围通过覆盖。", "evidence": ["gate_G4.json", "gate_G6.json", "scope_and_provenance_audit.json"]}
+  ],
+  "historical_corrections": {
+    "NAV-064-CORR-20261115-R14-CHAIN": "原 r14 分支阻塞保留。后续反馈回修与终点尾项独立门禁、训练通过，支持当前冻结候选，旧分支重验仍无完整原件。",
+    "NAV-064-CORR-20261115-GAMMA-METADATA": "原 r14 元数据与实际退火不一致的结论保留。现行候选由后续终点尾项协议绑定，完整历史核验仍依赖旧快照。",
+    "NAV-067-C02-startup-source-and-error-capture": "后续工程接线与 C02 受控复验通过。原始失败的异常栈缺口保留。",
+    "NAV-067-C03-rigid-api-and-direct-reset": "后续工程报告已核对复位、200 Hz 事件和 C03 受控轨迹。原失败尝试保留。"
+  },
+  "local_replay": {
+    "socket": "camra-tiger12",
+    "session": "nav-device-setup",
+    "window": "nav054-replay",
+    "pane": "%72",
+    "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+    "script": "CaMRA/navigation/scripts/reproduce_navigation.py",
+    "check_exit": 0,
+    "audit_exit": 0,
+    "device": "CPU"
+  },
+  "original_research_scope": {
+    "plan_version": "1.5.4",
+    "verdict": "BLOCKED",
+    "review_sha256": "94858b82503f730dabbbaccc05004cc3fea31eecc4137c14d2c20888a6fff25c",
+    "scope": "gates、criteria 和 historical_corrections 保留原 8 个门禁及 18 项完整研究验收的核查结果。"
+  },
+  "research_limitations": [
+    "NAV-065 尚无新版 G4 部署通过证据。NAV-066 完整方法 8/9 通过预算效率检查，原科学判定失败，既有局限接受用于有限研究对照。",
+    "预登记的 final_nominal 无结果，训练开发数据和 Isaac 物理结果各有自己的用途。",
+    "NAV-052 中 8 条训练证据、9 条检查点及日志、3 条独立选择运行证据路径仍缺本地原件，另有历史回修快照待核。数值为路径计数。"
+  ],
+  "closure_decision": {
+    "authority": "用户确认按无碰撞到达、实测能耗可查、系统可复现结项。",
+    "criteria": [
+      {"item": "无碰撞到达", "status": "PASS", "result": "24/24 个无扰动回合和 120/120 个扰动回合无碰撞到达。", "evidence": "CaMRA/navigation/reports/gate_G6_closed_loop_v2.json"},
+      {"item": "实测能耗可查", "status": "PASS", "result": "144 个成功回合均有实测正关节机械功和预算差额记录。", "evidence": "CaMRA/navigation/reports/independent_metrics_audit.json"},
+      {"item": "固定回合可复现", "status": "PASS", "result": "原运行与复跑均无碰撞到达。复跑少用 0.020 秒和 0.465466 J，离线复算通过。", "evidence": "CaMRA/navigation/delivery/nav051_reproduction_v1/attempt-001/REVIEW.json"}
+    ],
+    "blockers": [],
+    "new_training_or_simulation_episodes": 0
+  },
+  "conclusion_limit": "当前冻结系统的无碰撞到达与实测机械功交付有证据。能耗结果随条件变化，当前试验每方法只使用一个冻结训练种子，普遍节能仍待同条件算法对照。"
+}

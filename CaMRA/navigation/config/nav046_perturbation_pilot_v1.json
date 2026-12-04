@@ -1,0 +1,667 @@
+{
+  "task": "NAV-046",
+  "purpose": "integration_only",
+  "method": "full",
+  "host": "tiger12.ios.ac.cn",
+  "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+  "output_root": "/pub/data/caohy/work/camra_navigation/nav046_tiger12_perturbation_pilot_v1",
+  "map": {
+    "level": "L2_single_detour",
+    "spec": {
+      "map_id": "l2_single_detour-s9343217",
+      "level": "L2_single_detour",
+      "seed": 9343217,
+      "extent": [
+        -11.0,
+        11.0,
+        -8.2,
+        8.2
+      ],
+      "start": [
+        -7.0,
+        0.4754532474108134
+      ],
+      "start_yaw": -0.04261459004386445,
+      "goal": [
+        7.0,
+        0.3191518180332712
+      ],
+      "islands": [
+        {
+          "x": 0.6,
+          "y": 0.0,
+          "width": 2.0,
+          "depth": 2.0,
+          "yaw": 0.0
+        }
+      ],
+      "design_version": "1.0.2"
+    },
+    "geometry_hash": "075392027767508e37ea4182ac63f00330afa1467316f9fc84b0d79fe0015831",
+    "layout_hash": "e1ad1b807a4ca129adfefdfd6adcf3e677c2fd588d16fdcf60c5406810570e4e",
+    "layout_seen": false,
+    "reference_horizon_s": 45.0,
+    "admission": {
+      "map_id": "l2_single_detour-s9343217",
+      "level": "L2_single_detour",
+      "seed": 9343217,
+      "geometry_hash": "075392027767508e37ea4182ac63f00330afa1467316f9fc84b0d79fe0015831",
+      "extent": [
+        -11.0,
+        11.0,
+        -8.2,
+        8.2
+      ],
+      "free_cells": 9876,
+      "free_fraction": 0.27083504730563557,
+      "resolution_m": 0.1,
+      "grid_connected": true,
+      "start_margin_m": 3.4806322004935186,
+      "goal_margin_m": 2.2806322004935193,
+      "route": {
+        "polyline": [
+          [
+            -7.0,
+            0.5000000000000018
+          ],
+          [
+            -1.5,
+            4.000000000000002
+          ],
+          [
+            -0.09999999999999964,
+            4.200000000000001
+          ],
+          [
+            3.0,
+            4.100000000000001
+          ],
+          [
+            7.0,
+            0.3000000000000007
+          ]
+        ],
+        "length_m": 16.552274141083398,
+        "n_vertices": 5,
+        "total_turn_rad": 1.3264919723992774,
+        "kappa_max_per_m": 0.16881954843548302,
+        "v_cap_mps": 1.0,
+        "v_deadline_mps": 0.36782831424629775,
+        "t_min_s": 16.552274141083398,
+        "t_at_vmax_s": 16.552274141083398,
+        "t_turn_only_s": 1.3264919723992774,
+        "min_nominal_margin_m": 0.0021921987593214176,
+        "min_boundary_margin_m": 0.8806322004935172,
+        "min_physical_clearance_m": 2.733281953672671,
+        "sweep_collisions": 0,
+        "n_samples": 170,
+        "n_commands": 170,
+        "feasible_in_time": true,
+        "predicted_energy_fast_J": 668.6991224473837,
+        "predicted_energy_deadline_J": 409.9166681703491,
+        "physical_status": "not_measured",
+        "reasons": [],
+        "admitted": true
+      },
+      "reasons": [],
+      "admitted": true,
+      "physical_status": "not_measured",
+      "note": "times and energies are nominal predictions from the frozen power model, not measurements; the grid is only a search device"
+    },
+    "routes": [
+      {
+        "gaps": [
+          "x=+1 gap 7.20 m"
+        ],
+        "polyline": [
+          [
+            -7.0,
+            0.4754532474108134
+          ],
+          [
+            -3.5393677995064805,
+            4.6
+          ],
+          [
+            4.73936779950648,
+            4.6
+          ],
+          [
+            7.0,
+            0.3191518180332712
+          ]
+        ],
+        "length_m": 18.50385978567812,
+        "feasible": true,
+        "n_gates": 1
+      },
+      {
+        "gaps": [
+          "x=+1 gap 7.20 m"
+        ],
+        "polyline": [
+          [
+            -7.0,
+            0.4754532474108134
+          ],
+          [
+            -3.5393677995064805,
+            -4.6
+          ],
+          [
+            4.73936779950648,
+            -4.6
+          ],
+          [
+            7.0,
+            0.3191518180332712
+          ]
+        ],
+        "length_m": 19.835449102930443,
+        "feasible": true,
+        "n_gates": 1
+      }
+    ],
+    "scene": {
+      "map_id": "l2_single_detour-s9343217",
+      "level": "L2_single_detour",
+      "seed": 9343217,
+      "env_index": 0,
+      "num_envs": 1,
+      "env_origin_xy": [
+        0.0,
+        0.0
+      ],
+      "map_center_xy": [
+        0.0,
+        0.0
+      ],
+      "robot_spawn_xy": [
+        -7.0,
+        0.4754532474108134
+      ],
+      "robot_spawn_yaw_rad": -0.04261459004386445,
+      "island_boxes": [
+        {
+          "name": "island_0",
+          "center_xy": [
+            0.6,
+            0.0
+          ],
+          "size_xy": [
+            2.0,
+            2.0
+          ],
+          "height_m": 0.5,
+          "z_center_m": 0.25,
+          "yaw_rad": 0.0,
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "wall_boxes": [
+        {
+          "name": "wall_x_min",
+          "center_xy": [
+            -11.5,
+            0.0
+          ],
+          "size_xy": [
+            1.0,
+            18.4
+          ],
+          "height_m": 0.5,
+          "z_center_m": 0.25,
+          "yaw_rad": 0.0,
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wall_x_max",
+          "center_xy": [
+            11.5,
+            0.0
+          ],
+          "size_xy": [
+            1.0,
+            18.4
+          ],
+          "height_m": 0.5,
+          "z_center_m": 0.25,
+          "yaw_rad": 0.0,
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wall_y_min",
+          "center_xy": [
+            0.0,
+            -8.7
+          ],
+          "size_xy": [
+            24.0,
+            1.0
+          ],
+          "height_m": 0.5,
+          "z_center_m": 0.25,
+          "yaw_rad": 0.0,
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wall_y_max",
+          "center_xy": [
+            0.0,
+            8.7
+          ],
+          "size_xy": [
+            24.0,
+            1.0
+          ],
+          "height_m": 0.5,
+          "z_center_m": 0.25,
+          "yaw_rad": 0.0,
+          "quat_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "parking_positions_xy": [
+        [
+          -5.25,
+          15.0
+        ],
+        [
+          -3.75,
+          15.0
+        ],
+        [
+          -2.25,
+          15.0
+        ],
+        [
+          -0.75,
+          15.0
+        ],
+        [
+          0.75,
+          15.0
+        ],
+        [
+          2.25,
+          15.0
+        ],
+        [
+          3.75,
+          15.0
+        ]
+      ],
+      "env_spacing_m": 25.0,
+      "constants": {
+        "wall_thickness_m": 1.0,
+        "obstacle_height_m": 0.5,
+        "env_spacing_margin_m": 1.0,
+        "parking_gap_m": 1.0
+      }
+    },
+    "e_ref_nominal_J": 409.9166681703491,
+    "e_ref_consistent_J": {
+      "full": 487.9987427493013,
+      "uncalibrated": 409.9166681703491
+    },
+    "map_id": "l2_single_detour-s9343217",
+    "reference_nominal_J": 634.3983655740917
+  },
+  "budget_source": "Fixed J selected and executed in NAV-043 on the same map",
+  "models": [
+    {
+      "variant": "uncalibrated",
+      "seed": 2,
+      "run_id": "nav064_terminal_tail_v1_uncalibrated_s2",
+      "checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_guarded_refit_v4/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "checkpoint_sha256": "da13e365ac06f7638657d89e95cece3df93ebc010888df60d4a87e1e9891e24b",
+      "update_idx": 299,
+      "state_dict_sha256": {
+        "policy": "830b2dfcbcf70c1ff6731c4d42d8aac4c93762eccc6acdc84a672ccf94e41606",
+        "critic_cost": "3772a4a69e83ea186bd598c5de4262cec8650eb8e869471d4cbf4000b4e7a499",
+        "critic_reach": "30bd324b0eb73c4acfdcbb25c8e411b90c523b45a0f6c055963e30cccd2838d0"
+      },
+      "action_replay": {
+        "count": 6770,
+        "max_abs_error": 8.940696716308594e-08
+      },
+      "source_checkpoint": "/pub/data/caohy/work/camra_navigation/nav064_terminal_tail_v1_uncalibrated_s2/state.pt",
+      "source_checkpoint_sha256": "d6142c8d97f89a880223bb28318dd35329b14c116e83c20cb1dd2af4e4887785",
+      "refit_updates": 90,
+      "refit_pin": "c971caacec4ce84280028d3256258fb284bb54bddd7a49ebf1824bdf1241cc25",
+      "parent_refit_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_refit_v1/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_refit_checkpoint_sha256": "f5b0b4e6aaa0792eacd649bd99231060549e300ab01189d060728f2fe13f59a3",
+      "additional_refit_updates": 10,
+      "saved_refit_pin": "a6fe42eb12e94fa857af86702a8b617d2a93d02561e763620d887178afc4705f",
+      "parent_boundary_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_saved_refit_v2/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_boundary_checkpoint_sha256": "9ffc0696736737ba582a9be892f27d4804401cfdcecc67e5a24280a596b6e5ba",
+      "boundary_refit_pin": "1071c5699879005e22ba82226d45db45fe8e4c7f18ecee7c685164b425f643f6",
+      "boundary_refit_updates": 0,
+      "parent_guarded_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_boundary_refit_v3/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_guarded_checkpoint_sha256": "34b8bfad74b5c1cf19d3bf575fcf91731a7e1e7bd487c9dc742445ec337782ab",
+      "guarded_refit_updates": 0,
+      "guarded_refit_pin": "0c25e6a3bcabf5cae14a428b4786147521130ced657d2b6220ff065e9fcb2d5c"
+    },
+    {
+      "variant": "full",
+      "seed": 0,
+      "run_id": "nav064_terminal_tail_v1_full_s0",
+      "checkpoint": "/pub/data/caohy/work/camra_navigation/nav064_terminal_tail_v1_full_s0/state.pt",
+      "checkpoint_sha256": "f668111574ac03bb1f39e3e5cef79af645daf30c1fab6ffeda39c5832f204dfa",
+      "update_idx": 299,
+      "state_dict_sha256": {
+        "policy": "f43a4589faef70a34b4511f1eaa0ea7ea64f7e4408c6ad2119f72e0503f83298",
+        "critic_cost": "aeb2bf082df37d3162df96c7440c7478e533d86f5e2784444a18bb6e899b7dd5",
+        "critic_reach": "48e3e2348e4d468cbe5a6942e3fea7dd6b57ef9ba40d221113eec63a7fba2bd6"
+      },
+      "action_replay": {
+        "count": 6793,
+        "max_abs_error": 8.940696716308594e-08
+      }
+    }
+  ],
+  "controller": {
+    "id": "camra_go2_velocity_it2999_v2",
+    "bundle": "/pub/data/caohy/camra_bundles/frozen/camra_go2_velocity_it2999_v2",
+    "bundle_tree_sha256": "d0f0ec3cf0dc56bf7943ff0f7853483123eb82497476b9a5786d5f17a1954d1f",
+    "checkpoint_sha256": "1c8f5aad38c2b763c7bceeda66d9a8f9e95eb463a358d768001868430f95efc9",
+    "policy_entry": "exported/policy.pt (RecursiveScriptModule, 45 -> 12)"
+  },
+  "gpu": {
+    "physical_gpu_index": 1,
+    "physical_gpu_uuid": "GPU-86c14d5e-f75a-182e-db8e-72bc75acaba8"
+  },
+  "asset_root": "/pub/data/caohy/unitree_model",
+  "execution_horizon_s": 90.0,
+  "actor_observation_horizon_s": 45.0,
+  "warmup_s": 1,
+  "environment_seed": 100,
+  "trials": [
+    {
+      "id": "01_clean",
+      "profile": "clean",
+      "seed": 100,
+      "sample": {
+        "profile_id": "clean",
+        "seed": 100,
+        "duration_s": 90.0,
+        "friction": 1.0,
+        "restitution": 0.0,
+        "added_mass_kg": 0.0,
+        "push_events": [],
+        "obs_noise": null,
+        "knobs_changed": []
+      }
+    },
+    {
+      "id": "02_friction_only",
+      "profile": "friction_only",
+      "seed": 100,
+      "sample": {
+        "profile_id": "friction_only",
+        "seed": 100,
+        "duration_s": 90.0,
+        "friction": 0.7442400861037657,
+        "restitution": 0.0,
+        "added_mass_kg": 0.0,
+        "push_events": [],
+        "obs_noise": null,
+        "knobs_changed": [
+          "friction"
+        ]
+      }
+    },
+    {
+      "id": "03_mass_only",
+      "profile": "mass_only",
+      "seed": 100,
+      "sample": {
+        "profile_id": "mass_only",
+        "seed": 100,
+        "duration_s": 90.0,
+        "friction": 1.0,
+        "restitution": 0.0,
+        "added_mass_kg": 0.5277418942190506,
+        "push_events": [],
+        "obs_noise": null,
+        "knobs_changed": [
+          "added_mass"
+        ]
+      }
+    },
+    {
+      "id": "04_push_only",
+      "profile": "push_only",
+      "seed": 100,
+      "sample": {
+        "profile_id": "push_only",
+        "seed": 100,
+        "duration_s": 90.0,
+        "friction": 1.0,
+        "restitution": 0.0,
+        "added_mass_kg": 0.0,
+        "push_events": [
+          [
+            6.897787,
+            0.4439224951276697,
+            -0.23628454542945876
+          ],
+          [
+            14.286011,
+            -0.3589395897910509,
+            0.17544340246959123
+          ],
+          [
+            20.405778,
+            0.4661728959826166,
+            -0.15244130938321487
+          ],
+          [
+            26.595251,
+            -0.2077951274515466,
+            -0.32951772181286154
+          ],
+          [
+            35.545439,
+            0.3567023783343817,
+            0.09859539301532827
+          ],
+          [
+            45.4592,
+            0.4149142035560771,
+            -0.11987098137293284
+          ],
+          [
+            52.962079,
+            0.26369646482105014,
+            -0.4418883446258919
+          ],
+          [
+            62.888282,
+            0.23111958723176118,
+            -0.2902958276579767
+          ],
+          [
+            71.95732,
+            -0.3416157000809107,
+            -0.14597095616896327
+          ],
+          [
+            80.92872,
+            -0.3832803089770985,
+            0.4211698996858728
+          ],
+          [
+            87.26638,
+            0.47949178445869267,
+            -0.09990276455792546
+          ]
+        ],
+        "obs_noise": null,
+        "knobs_changed": [
+          "push_events"
+        ]
+      }
+    },
+    {
+      "id": "05_combined",
+      "profile": "combined",
+      "seed": 100,
+      "sample": {
+        "profile_id": "combined",
+        "seed": 100,
+        "duration_s": 90.0,
+        "friction": 0.6208560893297626,
+        "restitution": 0.0,
+        "added_mass_kg": -0.4733069748157024,
+        "push_events": [
+          [
+            9.400759,
+            0.19021287367487383,
+            -0.3607787305981033
+          ],
+          [
+            15.838026,
+            -0.12458208721193531,
+            -0.47581294412024333
+          ],
+          [
+            22.316332,
+            0.06019846115606431,
+            0.11369823865667439
+          ],
+          [
+            27.341317,
+            0.41565188618743054,
+            0.08857873093126045
+          ],
+          [
+            32.633974,
+            0.4170990716429941,
+            -0.0524933821849356
+          ],
+          [
+            39.391693,
+            0.3401384143268268,
+            -0.2366814162631926
+          ],
+          [
+            47.325134,
+            0.4937126838368411,
+            0.19250211601181144
+          ],
+          [
+            52.351203,
+            0.3711280623555435,
+            -0.3577071365640927
+          ],
+          [
+            58.630644,
+            0.37374059289485684,
+            -0.23580374210284705
+          ],
+          [
+            65.614805,
+            0.23005923098477887,
+            0.2050925133662841
+          ],
+          [
+            74.577984,
+            0.34283164770596386,
+            -0.47610035414656793
+          ],
+          [
+            80.734446,
+            0.24548851312899,
+            -0.14594318696404907
+          ],
+          [
+            88.905343,
+            0.4548409019712396,
+            -0.45562868373519494
+          ]
+        ],
+        "obs_noise": {
+          "base_ang_vel": [
+            -0.2,
+            0.2
+          ],
+          "projected_gravity": [
+            -0.05,
+            0.05
+          ],
+          "joint_pos_rel": [
+            -0.01,
+            0.01
+          ],
+          "joint_vel_rel": [
+            -1.5,
+            1.5
+          ]
+        },
+        "knobs_changed": [
+          "added_mass",
+          "friction",
+          "obs_noise",
+          "push_events"
+        ]
+      }
+    },
+    {
+      "id": "06_clean",
+      "profile": "clean",
+      "seed": 100,
+      "sample": {
+        "profile_id": "clean",
+        "seed": 100,
+        "duration_s": 90.0,
+        "friction": 1.0,
+        "restitution": 0.0,
+        "added_mass_kg": 0.0,
+        "push_events": [],
+        "obs_noise": null,
+        "knobs_changed": []
+      }
+    }
+  ],
+  "limits": {
+    "applications": 1,
+    "episodes": 6,
+    "gpu_seconds": 3600,
+    "explicit_steps": 110000,
+    "W_queries": 0,
+    "training_updates": 0
+  },
+  "sources": {
+    "CaMRA/navigation/scripts/run_nav046_pilot.py": "2d1c2b65bbb82f204ab0607b6ca02e9b572c1c78df570267bb69aa0546e079c4",
+    "CaMRA/navigation/scripts/nav046_perturbed_simulation.py": "838176fc9ab916e59f889528c9d36ce9596cf5eb4b878c2cb2f4a0c7d885439d",
+    "CaMRA/navigation/src/camra_navigation/envs/perturbation_v1.py": "920b03e25147666a58d55b9e83c0f3ce901460fbe37b4d01491497dc52373116",
+    "CaMRA/calibration/config/calibration_protocol_v1.0.2.json": "da76c72e8d0bcda1373a750b7e95778fea11290a9023c63acc7a1a68e97c711e",
+    "CaMRA/navigation/config/navigation_evaluation_lock_v1.json": "a669802c06b97695056fb1aa33056b00bae94a44f1488344fbaf169134284622",
+    "CaMRA/navigation/reports/nav043_tiger12_measured90_review_v1.json": "bb9f3c75d431abe52431eb4553a5f34bfad30d12868b8a80742f082b2356cb95"
+  }
+}

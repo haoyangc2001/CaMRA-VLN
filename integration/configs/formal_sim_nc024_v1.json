@@ -1,0 +1,133 @@
+{
+  "schema": "navila-camra-formal-v1",
+  "task_id": "NC-024",
+  "runtime": {
+    "host": "tiger12.ios.ac.cn",
+    "isaac_python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+    "model_python": "/pub/data/caohy/work/navila_camra_integration/NC-015.Y1ozK6/venv/bin/python",
+    "isaac_device": "cpu",
+    "render_gpu": "GPU-1d7d27bd-886f-125b-83d8-607339dcb9d4",
+    "model_gpu": "GPU-f79c5fa5-9291-c919-9903-8fabff9e949d",
+    "clean_seed": 100,
+    "hz": {
+      "navigation": 10,
+      "control": 50,
+      "physics": 200
+    },
+    "warmup_ticks": 200,
+    "actor_horizon_s": 45,
+    "deadline_s": 30,
+    "max_frame_age_ticks": 400,
+    "request_period_ticks": 200,
+    "minimum_hold_ticks": 200,
+    "position_update_m": 0.2,
+    "heading_update_deg": 15,
+    "reply_timeout_s": 8,
+    "frame_age_wall_s": 8,
+    "model_startup_wall_s": 180,
+    "watchdog_wall_s": 1800,
+    "camera_sample_ticks": 100,
+    "camera_history": 8
+  },
+  "bindings": {
+    "source_base_commit": "6d07443ff4c297b0e22435946a0c3b55733351cf",
+    "navigation_bundle_sha256": "85f3cd240c80a1aafe64ad6e960033c24a69f93b76d083ec37341119eeca6e1a",
+    "navigation_lock_sha256": "a669802c06b97695056fb1aa33056b00bae94a44f1488344fbaf169134284622",
+    "navigation_candidate": "nav064_terminal_tail_v1_full_s0",
+    "locomotion": "camra_go2_velocity_it2999_v2",
+    "asset_root": "/pub/data/caohy/unitree_model",
+    "navila_repository": "a8cheng/navila-llama3-8b-8f",
+    "navila_code": "76b98f233dd0fff05dfcd69435eec6740febff9d",
+    "navila_revision": "b2294e96581454468d6b94f38201f4f965ef48b7",
+    "navila_weights": "/pub/data/caohy/work/navila_camra_integration/NC-015.Y1ozK6/snapshot/b2294e96581454468d6b94f38201f4f965ef48b7",
+    "decode": {
+      "template": "llama_3",
+      "do_sample": false,
+      "max_new_tokens": 32
+    }
+  },
+  "budgets": {
+    "reference_J": 340.38265018324876,
+    "reference_source": "navigation_evaluation_lock_v1.json:maps[l1_empty-s5002].reference_nominal_J",
+    "fixed": {
+      "initial_J": 340.38265018324876
+    },
+    "search": {
+      "query_at": "post_warmup_to_registered_xy_before_first_request",
+      "grid_factors": [
+        0.7,
+        0.85,
+        1,
+        1.15,
+        1.3
+      ],
+      "reserve_steps": 1,
+      "bisection_tol_J": 0.5,
+      "fallback_J": 340.38265018324876
+    },
+    "account": "one_signed_balance_for_episode"
+  },
+  "scoring": {
+    "end_position_m": 0.05,
+    "end_heading_deg": 5,
+    "stop_planar_speed_m_s": 0.05,
+    "stop_yaw_rate_rad_s": 0.1,
+    "stop_consecutive_ticks": 100,
+    "fall_height_below_m": 0.15,
+    "fall_tilt_above_deg": 60,
+    "max_physics_ticks": 6000,
+    "budget_comparison": "spent_J <= initial_budget_J",
+    "blocked_requires_inserted_barrier": true
+  },
+  "execution": {
+    "slots_per_arm": 3,
+    "total_slots": 6,
+    "concurrent_slots": 1,
+    "max_attempts_per_slot": 1,
+    "output_root": "/pub/data/caohy/work/navila_camra_integration/NC-025-formal-v1"
+  },
+  "slots": [
+    {
+      "slot_id": "visible-fixed",
+      "pair_id": "visible",
+      "budget_policy": "fixed",
+      "scene_config": "semantic_isaac_nc024_visible_v1.json",
+      "output": "visible-fixed/attempt-001"
+    },
+    {
+      "slot_id": "visible-search",
+      "pair_id": "visible",
+      "budget_policy": "search",
+      "scene_config": "semantic_isaac_nc024_visible_v1.json",
+      "output": "visible-search/attempt-001"
+    },
+    {
+      "slot_id": "turn-search",
+      "pair_id": "turn",
+      "budget_policy": "search",
+      "scene_config": "semantic_isaac_nc024_turn_v1.json",
+      "output": "turn-search/attempt-001"
+    },
+    {
+      "slot_id": "turn-fixed",
+      "pair_id": "turn",
+      "budget_policy": "fixed",
+      "scene_config": "semantic_isaac_nc024_turn_v1.json",
+      "output": "turn-fixed/attempt-001"
+    },
+    {
+      "slot_id": "blocked-fixed",
+      "pair_id": "blocked",
+      "budget_policy": "fixed",
+      "scene_config": "semantic_isaac_nc024_blocked_v1.json",
+      "output": "blocked-fixed/attempt-001"
+    },
+    {
+      "slot_id": "blocked-search",
+      "pair_id": "blocked",
+      "budget_policy": "search",
+      "scene_config": "semantic_isaac_nc024_blocked_v1.json",
+      "output": "blocked-search/attempt-001"
+    }
+  ]
+}

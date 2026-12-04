@@ -1,0 +1,16 @@
+{
+  "task": "NAV-046",
+  "status": "approved",
+  "approved_at": "2026-11-21T20:55:04+08:00",
+  "authorization": "用户答复：可以，按照要求开始吧。对应原提案的单卡六回合。",
+  "original_proposal_sha256": "e0db8019a7b8bc4c63c5a3657118dabedc75b4016e7d024efe73b5af6cd20abd",
+  "proposal_sha256": "2f70cb2f7a21056cee13e21ba768f56417851676cdd0dfa04a063188c280c1db",
+  "limits": {
+    "applications": 1,
+    "episodes": 6,
+    "gpu_seconds": 3600,
+    "explicit_steps": 110000,
+    "W_queries": 0,
+    "training_updates": 0
+  }
+}

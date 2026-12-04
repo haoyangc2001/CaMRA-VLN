@@ -1,0 +1,27 @@
+{
+  "schema": "camra-nav043-tiger12-pair90-l40-v2",
+  "task": "NAV-043",
+  "status": "APPROVED",
+  "registered_at": "2026-11-21T11:26:44+08:00",
+  "confirmed_by": "用户同意把该批切换到可用GPU并优先并行",
+  "prior_approval_sha256": "04ef7560067a78665c94bbba41177acc18e3ff87ee42a87401488952517862a4",
+  "gpu_seconds": 10800,
+  "asset_root": "/pub/data/caohy/unitree_model",
+  "placement": {
+    "L1_empty": {
+      "physical_gpu_index": 0,
+      "physical_gpu_uuid": "GPU-1d7d27bd-886f-125b-83d8-607339dcb9d4"
+    },
+    "L2_single_detour": {
+      "physical_gpu_index": 1,
+      "physical_gpu_uuid": "GPU-86c14d5e-f75a-182e-db8e-72bc75acaba8"
+    },
+    "L3_multi_path": {
+      "physical_gpu_index": 2,
+      "physical_gpu_uuid": "GPU-0b165b08-9911-316d-dcad-c0736772242a"
+    }
+  },
+  "sources": {
+    "CaMRA/navigation/scripts/run_nav043_tiger12_pair_l40.py": "da2cd31dee6d04c29188fb45eed22fcb75f0e2099274e3fac32bcf424e82f36d"
+  }
+}

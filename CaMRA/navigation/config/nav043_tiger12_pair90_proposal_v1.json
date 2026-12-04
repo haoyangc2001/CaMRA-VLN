@@ -1,0 +1,63 @@
+{
+  "schema": "camra-nav043-tiger12-pair90-proposal-v1",
+  "task": "NAV-043",
+  "status": "PROPOSED",
+  "host": "tiger12.ios.ac.cn",
+  "physical_gpu_index": 3,
+  "physical_gpu_uuid": "GPU-481c399f-c54d-cb73-33d8-87a28e46e927",
+  "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+  "isaaclab_root": "/pub/data/caohy/IsaacLab",
+  "output_root": "/pub/data/caohy/work/camra_navigation/nav043_tiger12_pair90_v1",
+  "map_scope": "integration_pilot extension",
+  "map_seed": 9343217,
+  "map_manifest": {
+    "path": "CaMRA/navigation/reports/nav043_tiger12_pair_cpu_preflight_v1.json",
+    "sha256": "6940949b38819a40eac886466bb0a57fdc3bf10620a616acc68a0d19f6ead865"
+  },
+  "level_order": ["L1_empty", "L2_single_detour", "L3_multi_path"],
+  "method_order": ["uncalibrated", "full"],
+  "models": "NAV-066 selected_candidates with the original actor, cost critic and reach critic",
+  "execution_horizon_s": 90,
+  "actor_observation_horizon_s": 45,
+  "budget_reference_horizon_s": 45,
+  "warmup_s": 1,
+  "rates_hz": {"physics": 200, "low_level": 50, "navigation": 10},
+  "budget": {
+    "mode": "actual_warmup_state_guarded_W",
+    "grid": [0.7, 0.85, 1.0, 1.15, 1.3],
+    "reserve_steps": 1,
+    "queries_per_slot_max": 5,
+    "rejection": "record as a planned slot without a physical or nominal navigation episode",
+    "common_budget_episodes": 0
+  },
+  "limits": {
+    "applications": 3,
+    "environments_per_application": 1,
+    "planned_slots": 6,
+    "physical_navigation_episodes": 6,
+    "nominal_45s_reference_episodes": 6,
+    "nominal_navigation_steps": 2700,
+    "W_queries": 30,
+    "gpus": 1,
+    "gpu_wall_s": 10800,
+    "explicit_physics_calls": 120000,
+    "per_application_physics_calls": 40000,
+    "automatic_retries": 0,
+    "training_updates": 0,
+    "calibration_fits": 0
+  },
+  "reporting": {
+    "engineering": "account for all six slots and independently recompute stored 200Hz events and positive joint work for each executed episode",
+    "physical_outcome": "arrival within 90 s, no raw-footprint collision, fall or physical boundary exit, and positive joint work <= the chosen budget",
+    "method_safety": "report each method's irreversible safety history and report the frozen full-margin footprint predicate for both methods separately",
+    "pilot_target": "full method must satisfy the physical outcome and its irreversible safety history must remain zero on all three planned cases",
+    "secondary": "report rejects, outcomes through 45 s, measured and internal budget utilization and overspend, the matched 45 s nominal comparison and energy and position residuals",
+    "scope": "exploratory pilot; no equal-budget superiority claim or 90s margin validation",
+    "G5_pass": false
+  },
+  "stopping": {
+    "business": "retain failure or rejection and continue with the next planned slot",
+    "infrastructure_or_evidence_failure": "retain partial evidence and stop the batch",
+    "startup": "new tiger12 entry and runtime fingerprint, independent approval, and actual resource preflight required"
+  }
+}

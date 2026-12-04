@@ -1,0 +1,9 @@
+{
+  "schema": "manual-isaac-v1",
+  "task_id": "NC-014",
+  "map_id": "l1_empty-s5001",
+  "geometry_sha256": "7e1f905aaf1c5a3e8c9cb7d86f708644ee114c61aa4393c4938133eaf8a3a2f4",
+  "start_xy_m": [-7.0, 0.0],
+  "deadline_s": 20,
+  "actions": ["Turn right 30 degrees", "Turn left 30 degrees", "Turn right 30 degrees", "Turn left 30 degrees", "Stop"]
+}

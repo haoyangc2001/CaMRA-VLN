@@ -1,0 +1,9 @@
+{
+  "schema": "manual-isaac-v1",
+  "task_id": "NC-013",
+  "map_id": "l2_single_detour-s5001",
+  "geometry_sha256": "81f250edff0aadcf843794aa66442d4e46227da4c1b6d4bac4841587f800ceae",
+  "start_xy_m": [-7.0, 0.16687422867249835],
+  "deadline_s": 100,
+  "actions": [{"position_xy_m": [7.0, 0.12236539520717338]}, "Stop"]
+}

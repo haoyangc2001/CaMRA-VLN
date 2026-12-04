@@ -1,0 +1,1961 @@
+{
+  "task": "NAV-059",
+  "verdict": "FAIL",
+  "execution_chain": "ManagerBasedRLEnv full pipeline (raw.step): implicit PD 25/0.5 from actuator cfg, JointPositionAction, manager observations, resampling disabled; 200 Hz energy via patched sim.step (v2 TrialRecorder order, NavEnergyRecorder)",
+  "preregistration": {
+    "speeds_mps": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "levels": [
+      "L1_empty",
+      "L2_single_detour",
+      "L3_multi_path"
+    ],
+    "map_seed": 101,
+    "episode_seeds": [
+      101,
+      202,
+      303
+    ],
+    "episodes_total": 51,
+    "episode_seconds": 30.0,
+    "tolerance": {
+      "lateral_m": 0.05,
+      "yaw_rate_rad_s": 0.05,
+      "note": "首次运行前冻结"
+    },
+    "usability_criterion": "每档速度 >= 90% 回合无跌倒且跟踪达标；不达标记录为 v2 低速局限，不重训、不禁用低速",
+    "fall_rule": {
+      "height_m": 0.15,
+      "tilt_deg": 60.0,
+      "source": "HiRA 口径（校准一致）"
+    },
+    "wall_clock_cap_hours": 2.0
+  },
+  "analytic": {
+    "v_star_mps": 0.3098590438258315,
+    "j_per_m_at_v_star": 24.269767935609604,
+    "coefficients": {
+      "bias_w": 3.0284321184264877,
+      "abs_vx_w_per_mps": 4.722608162350005,
+      "vx2_w_per_mps2": 31.5420191257139
+    },
+    "per_speed": [
+      {
+        "speed_mps": 0.05,
+        "power_w": 3.343417574358273,
+        "power_w_powermodel": 3.343417574358273,
+        "j_per_m": 66.86835148716546,
+        "j_30s": 100.3025272307482
+      },
+      {
+        "speed_mps": 0.1,
+        "power_w": 3.816113125918627,
+        "power_w_powermodel": 3.816113125918627,
+        "j_per_m": 38.16113125918627,
+        "j_30s": 114.48339377755882
+      },
+      {
+        "speed_mps": 0.15,
+        "power_w": 4.4465187731075515,
+        "power_w_powermodel": 4.4465187731075515,
+        "j_per_m": 29.64345848738368,
+        "j_30s": 133.39556319322654
+      },
+      {
+        "speed_mps": 0.2,
+        "power_w": 5.234634515925045,
+        "power_w_powermodel": 5.234634515925046,
+        "j_per_m": 26.173172579625223,
+        "j_30s": 157.03903547775133
+      },
+      {
+        "speed_mps": 0.3,
+        "power_w": 7.28399628844574,
+        "power_w_powermodel": 7.28399628844574,
+        "j_per_m": 24.27998762815247,
+        "j_30s": 218.51988865337222
+      }
+    ],
+    "note": "解析最优只针对冻结模型匀速直线 P(v)/v；不含有限时限、转弯/启停，不能称实测最优。0.30987 不在预登记速度清单内，仅作预测对照行。"
+  },
+  "reconciliation": {
+    "steps": 6000,
+    "calls_in_window": 6000,
+    "warmup_calls": 200
+  },
+  "wall_clock": {
+    "hours_used": 0.4417383188671536,
+    "cap_hours": 2.0,
+    "pilot_mode": false
+  },
+  "attempts": [
+    {
+      "env": 0,
+      "speed_mps": 0.05,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 30.738576010147078,
+      "substeps_recorded": 6000,
+      "progress_m": -0.05532357481972882,
+      "lateral_max_m": 0.08308217628618597,
+      "yawrate_err_max_rad_s": 0.21595562994480133,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 1,
+      "speed_mps": 0.05,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 15.182205459462175,
+      "substeps_recorded": 6000,
+      "progress_m": -0.0069797232821545456,
+      "lateral_max_m": 0.0259132025469555,
+      "yawrate_err_max_rad_s": 0.0886683389544487,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 2,
+      "speed_mps": 0.05,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 15.16978207540098,
+      "substeps_recorded": 6000,
+      "progress_m": -0.012632424412986544,
+      "lateral_max_m": 0.021040804604733176,
+      "yawrate_err_max_rad_s": 0.11978235095739365,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 3,
+      "speed_mps": 0.05,
+      "level": "L2_single_detour",
+      "seed": 101,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10918602591823101,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 20.899931637288923,
+      "substeps_recorded": 6000,
+      "progress_m": -0.031642691292257975,
+      "lateral_max_m": 0.04201174995273317,
+      "yawrate_err_max_rad_s": 0.16748450696468353,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 4,
+      "speed_mps": 0.05,
+      "level": "L2_single_detour",
+      "seed": 202,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.05196165165375233,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 14.57964254480538,
+      "substeps_recorded": 6000,
+      "progress_m": 0.03301741042778118,
+      "lateral_max_m": 0.02472731607918678,
+      "yawrate_err_max_rad_s": 0.14240284264087677,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 441.5743801802797,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 5,
+      "speed_mps": 0.05,
+      "level": "L2_single_detour",
+      "seed": 303,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10481983667682171,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 10.965660538782194,
+      "substeps_recorded": 6000,
+      "progress_m": -0.005905477516793544,
+      "lateral_max_m": 0.02609471159556573,
+      "yawrate_err_max_rad_s": 0.12434681504964828,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 6,
+      "speed_mps": 0.05,
+      "level": "L3_multi_path",
+      "seed": 101,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1615714918826575,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 24.997411552832492,
+      "substeps_recorded": 6000,
+      "progress_m": 0.0075656737305011875,
+      "lateral_max_m": 0.07044019620452308,
+      "yawrate_err_max_rad_s": 0.19166319072246552,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 7,
+      "speed_mps": 0.05,
+      "level": "L3_multi_path",
+      "seed": 202,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1043471176181788,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 12.594322684481797,
+      "substeps_recorded": 6000,
+      "progress_m": -0.006465494256860357,
+      "lateral_max_m": 0.016216638768760262,
+      "yawrate_err_max_rad_s": 0.1071292981505394,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 8,
+      "speed_mps": 0.05,
+      "level": "L3_multi_path",
+      "seed": 303,
+      "cmd": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.15720530264124818,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 13.735144675641044,
+      "substeps_recorded": 6000,
+      "progress_m": -0.015505344819620652,
+      "lateral_max_m": 0.04229247693469912,
+      "yawrate_err_max_rad_s": 0.1741577684879303,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.05",
+      "batch_wallclock_s": 318.1
+    },
+    {
+      "env": 0,
+      "speed_mps": 0.1,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 32.77199469389468,
+      "substeps_recorded": 6000,
+      "progress_m": 0.12235549522784196,
+      "lateral_max_m": 0.06478489479825325,
+      "yawrate_err_max_rad_s": 0.1656126081943512,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 267.8424424899669,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 1,
+      "speed_mps": 0.1,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 16.148641050782828,
+      "substeps_recorded": 6000,
+      "progress_m": 0.08012843859394922,
+      "lateral_max_m": 0.040061907674184674,
+      "yawrate_err_max_rad_s": 0.16390836238861084,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 201.53445311240932,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 2,
+      "speed_mps": 0.1,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 12.194737846927387,
+      "substeps_recorded": 6000,
+      "progress_m": -0.01356207155703303,
+      "lateral_max_m": 0.040177993131974066,
+      "yawrate_err_max_rad_s": 0.1327328383922577,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 3,
+      "speed_mps": 0.1,
+      "level": "L2_single_detour",
+      "seed": 101,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10918602591823101,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 14.405070645800752,
+      "substeps_recorded": 6000,
+      "progress_m": -0.015326664661502893,
+      "lateral_max_m": 0.032117008919626544,
+      "yawrate_err_max_rad_s": 0.10911417007446289,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 4,
+      "speed_mps": 0.1,
+      "level": "L2_single_detour",
+      "seed": 202,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.05196165165375233,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 9.481502260744138,
+      "substeps_recorded": 6000,
+      "progress_m": -0.004282040244951909,
+      "lateral_max_m": 0.03443592774023016,
+      "yawrate_err_max_rad_s": 0.07148052752017975,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 5,
+      "speed_mps": 0.1,
+      "level": "L2_single_detour",
+      "seed": 303,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10481983667682171,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 17.495254450741506,
+      "substeps_recorded": 6000,
+      "progress_m": -0.011344212481493827,
+      "lateral_max_m": 0.06333001260089383,
+      "yawrate_err_max_rad_s": 0.10305732488632202,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": true,
+      "j_per_m": null,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 6,
+      "speed_mps": 0.1,
+      "level": "L3_multi_path",
+      "seed": 101,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1615714918826575,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 10.03445735979015,
+      "substeps_recorded": 6000,
+      "progress_m": 0.05745199464759345,
+      "lateral_max_m": 0.024491535180539703,
+      "yawrate_err_max_rad_s": 0.0911947563290596,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 174.65811972831952,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 7,
+      "speed_mps": 0.1,
+      "level": "L3_multi_path",
+      "seed": 202,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1043471176181788,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 19.83627937871631,
+      "substeps_recorded": 6000,
+      "progress_m": 0.026704093463851962,
+      "lateral_max_m": 0.036339749839199034,
+      "yawrate_err_max_rad_s": 0.16342437267303467,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 742.8179281040834,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 8,
+      "speed_mps": 0.1,
+      "level": "L3_multi_path",
+      "seed": 303,
+      "cmd": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.15720530264124818,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 15.398359988290148,
+      "substeps_recorded": 6000,
+      "progress_m": 0.029068274811823322,
+      "lateral_max_m": 0.02790086641358175,
+      "yawrate_err_max_rad_s": 0.16872012615203857,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 529.7307834046956,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.1",
+      "batch_wallclock_s": 238.7
+    },
+    {
+      "env": 0,
+      "speed_mps": 0.15,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 25.55099635541092,
+      "substeps_recorded": 6000,
+      "progress_m": 0.08889475481288303,
+      "lateral_max_m": 0.04005411127352465,
+      "yawrate_err_max_rad_s": 0.12731093168258667,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 287.42974103695883,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 1,
+      "speed_mps": 0.15,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 15.323913428952409,
+      "substeps_recorded": 6000,
+      "progress_m": 0.07439370279477239,
+      "lateral_max_m": 0.029463745608973402,
+      "yawrate_err_max_rad_s": 0.19392962753772736,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 205.98401280315372,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 2,
+      "speed_mps": 0.15,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 21.60457302617905,
+      "substeps_recorded": 6000,
+      "progress_m": 0.07424452528675611,
+      "lateral_max_m": 0.04234096017788663,
+      "yawrate_err_max_rad_s": 0.12755143642425537,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 290.99213635935143,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 3,
+      "speed_mps": 0.15,
+      "level": "L2_single_detour",
+      "seed": 101,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10918602591823101,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 22.453346152894042,
+      "substeps_recorded": 6000,
+      "progress_m": 0.1253851842171775,
+      "lateral_max_m": 0.04062157265778066,
+      "yawrate_err_max_rad_s": 0.2225717306137085,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 179.07495445397274,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 4,
+      "speed_mps": 0.15,
+      "level": "L2_single_detour",
+      "seed": 202,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.05196165165375233,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 26.415581904383984,
+      "substeps_recorded": 6000,
+      "progress_m": 0.15249853173198955,
+      "lateral_max_m": 0.07109256512547295,
+      "yawrate_err_max_rad_s": 0.244944766163826,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 173.21859826695498,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 5,
+      "speed_mps": 0.15,
+      "level": "L2_single_detour",
+      "seed": 303,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10481983667682171,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 24.229893143095918,
+      "substeps_recorded": 6000,
+      "progress_m": 0.19804948940456046,
+      "lateral_max_m": 0.05352439286609003,
+      "yawrate_err_max_rad_s": 0.15634214878082275,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 122.34261858459494,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 6,
+      "speed_mps": 0.15,
+      "level": "L3_multi_path",
+      "seed": 101,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1615714918826575,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 24.498927879232006,
+      "substeps_recorded": 6000,
+      "progress_m": 0.09577943471778766,
+      "lateral_max_m": 0.02296445636007549,
+      "yawrate_err_max_rad_s": 0.1523769050836563,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 255.78484516449325,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 7,
+      "speed_mps": 0.15,
+      "level": "L3_multi_path",
+      "seed": 202,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1043471176181788,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 15.586529533820395,
+      "substeps_recorded": 6000,
+      "progress_m": 0.05072753845062771,
+      "lateral_max_m": 0.03670628750017599,
+      "yawrate_err_max_rad_s": 0.22376587986946106,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 307.2597253854632,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 8,
+      "speed_mps": 0.15,
+      "level": "L3_multi_path",
+      "seed": 303,
+      "cmd": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.15720530264124818,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 24.380918697841,
+      "substeps_recorded": 6000,
+      "progress_m": 0.22887483122398236,
+      "lateral_max_m": 0.07502851664862864,
+      "yawrate_err_max_rad_s": 0.2546483874320984,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 106.5251192866255,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.15",
+      "batch_wallclock_s": 183.7
+    },
+    {
+      "env": 0,
+      "speed_mps": 0.2,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 100.32592458642591,
+      "substeps_recorded": 6000,
+      "progress_m": 0.7167871482227598,
+      "lateral_max_m": 0.09351372980889949,
+      "yawrate_err_max_rad_s": 0.20519882440567017,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 139.96613197541188,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 1,
+      "speed_mps": 0.2,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 105.71669520047932,
+      "substeps_recorded": 6000,
+      "progress_m": 1.7955982732012195,
+      "lateral_max_m": 0.1771761090141842,
+      "yawrate_err_max_rad_s": 0.1671813428401947,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 58.87547163431273,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 2,
+      "speed_mps": 0.2,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 128.26373892249663,
+      "substeps_recorded": 6000,
+      "progress_m": 1.7862212439951284,
+      "lateral_max_m": 0.22661572892248344,
+      "yawrate_err_max_rad_s": 0.16710375249385834,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 71.80730794334146,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 3,
+      "speed_mps": 0.2,
+      "level": "L2_single_detour",
+      "seed": 101,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10918602591823101,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 84.0212258686843,
+      "substeps_recorded": 6000,
+      "progress_m": 1.0548445156494481,
+      "lateral_max_m": 0.14278464611445368,
+      "yawrate_err_max_rad_s": 0.2241184562444687,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 79.65271148701379,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 4,
+      "speed_mps": 0.2,
+      "level": "L2_single_detour",
+      "seed": 202,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.05196165165375233,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 102.00863860637435,
+      "substeps_recorded": 6000,
+      "progress_m": 1.5730018889684736,
+      "lateral_max_m": 0.3725381862897057,
+      "yawrate_err_max_rad_s": 0.15844979882240295,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 64.8496605895804,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 5,
+      "speed_mps": 0.2,
+      "level": "L2_single_detour",
+      "seed": 303,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10481983667682171,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 117.18872409721796,
+      "substeps_recorded": 6000,
+      "progress_m": 1.384251100748176,
+      "lateral_max_m": 0.20650265690335173,
+      "yawrate_err_max_rad_s": 0.2725502550601959,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 84.6585738915999,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 6,
+      "speed_mps": 0.2,
+      "level": "L3_multi_path",
+      "seed": 101,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1615714918826575,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 105.31724216696786,
+      "substeps_recorded": 6000,
+      "progress_m": 1.0674211727883682,
+      "lateral_max_m": 0.3465733538641907,
+      "yawrate_err_max_rad_s": 0.18140581250190735,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 98.66512380661624,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 7,
+      "speed_mps": 0.2,
+      "level": "L3_multi_path",
+      "seed": 202,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1043471176181788,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 104.70340449936644,
+      "substeps_recorded": 6000,
+      "progress_m": 1.4562540832788473,
+      "lateral_max_m": 0.1530563963273921,
+      "yawrate_err_max_rad_s": 0.1796094924211502,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 71.89913195890938,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 8,
+      "speed_mps": 0.2,
+      "level": "L3_multi_path",
+      "seed": 303,
+      "cmd": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.15720530264124818,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 127.65323318948862,
+      "substeps_recorded": 6000,
+      "progress_m": 2.0685275213918364,
+      "lateral_max_m": 0.42350176854916266,
+      "yawrate_err_max_rad_s": 0.1673298180103302,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 61.712127041749696,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.2",
+      "batch_wallclock_s": 250.6
+    },
+    {
+      "env": 0,
+      "speed_mps": 0.3,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 326.44631258914006,
+      "substeps_recorded": 6000,
+      "progress_m": 6.828364451843972,
+      "lateral_max_m": 0.5906943840011203,
+      "yawrate_err_max_rad_s": 0.1605597287416458,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 47.80739441946228,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 1,
+      "speed_mps": 0.3,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 218.72414861517947,
+      "substeps_recorded": 6000,
+      "progress_m": 6.460257087206524,
+      "lateral_max_m": 2.6593082907859915,
+      "yawrate_err_max_rad_s": 0.2787712812423706,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 33.85687994496793,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 2,
+      "speed_mps": 0.3,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 255.00448750558854,
+      "substeps_recorded": 6000,
+      "progress_m": 6.399837637363548,
+      "lateral_max_m": 2.189793582976084,
+      "yawrate_err_max_rad_s": 0.2566077709197998,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 39.845462018726955,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 3,
+      "speed_mps": 0.3,
+      "level": "L2_single_detour",
+      "seed": 101,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10918602591823101,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 234.38010142278847,
+      "substeps_recorded": 6000,
+      "progress_m": 5.234683127356041,
+      "lateral_max_m": 1.706430461076656,
+      "yawrate_err_max_rad_s": 0.15451981127262115,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 44.7744583044457,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 4,
+      "speed_mps": 0.3,
+      "level": "L2_single_detour",
+      "seed": 202,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.05196165165375233,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 223.67294799901674,
+      "substeps_recorded": 6000,
+      "progress_m": 4.754653835336224,
+      "lateral_max_m": 2.634843388799399,
+      "yawrate_err_max_rad_s": 0.3148888647556305,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 47.04295112647244,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 5,
+      "speed_mps": 0.3,
+      "level": "L2_single_detour",
+      "seed": 303,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.10481983667682171,
+      "start": [
+        -7.0,
+        0.3279216874018357
+      ],
+      "total_j": 275.74498595295796,
+      "substeps_recorded": 6000,
+      "progress_m": 6.5156731903283704,
+      "lateral_max_m": 1.497712395746236,
+      "yawrate_err_max_rad_s": 0.14133745431900024,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 42.32026037804717,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 6,
+      "speed_mps": 0.3,
+      "level": "L3_multi_path",
+      "seed": 101,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1615714918826575,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 252.48225483433094,
+      "substeps_recorded": 6000,
+      "progress_m": 4.4795405822004595,
+      "lateral_max_m": 2.122334752021062,
+      "yawrate_err_max_rad_s": 0.2701851725578308,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 56.363426159721385,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 7,
+      "speed_mps": 0.3,
+      "level": "L3_multi_path",
+      "seed": 202,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.1043471176181788,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 228.5748692214209,
+      "substeps_recorded": 6000,
+      "progress_m": 4.217356596832298,
+      "lateral_max_m": 2.4826598038955545,
+      "yawrate_err_max_rad_s": 0.34710007905960083,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 54.19861090074905,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 8,
+      "speed_mps": 0.3,
+      "level": "L3_multi_path",
+      "seed": 303,
+      "cmd": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "diag": false,
+      "yaw0_rad": -0.15720530264124818,
+      "start": [
+        -7.0,
+        0.18540062671622548
+      ],
+      "total_j": 216.9587219480148,
+      "substeps_recorded": 6000,
+      "progress_m": 4.556087062212577,
+      "lateral_max_m": 2.3668858746279304,
+      "yawrate_err_max_rad_s": 0.14085783064365387,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": 47.61952943073325,
+      "tracking_ok": false,
+      "usable": false,
+      "tier": "speed_0.3",
+      "batch_wallclock_s": 250.4
+    },
+    {
+      "env": 0,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.3,
+        0.1,
+        0.2
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 347.2958607733171,
+      "substeps_recorded": 6000,
+      "progress_m": 0.6450494077479445,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.1973532888107002,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 1,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.3,
+        0.1,
+        0.2
+      ],
+      "diag": true,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 238.14993399404756,
+      "substeps_recorded": 6000,
+      "progress_m": 1.5381249363793559,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.20008750614506426,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 2,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.3,
+        0.1,
+        0.2
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 269.37973430116864,
+      "substeps_recorded": 6000,
+      "progress_m": 1.399805197455869,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.1990560646983795,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 3,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 14.950005009478382,
+      "substeps_recorded": 6000,
+      "progress_m": 0.06088102372845307,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.2092917174100876,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 4,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "diag": true,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 17.037504143880426,
+      "substeps_recorded": 6000,
+      "progress_m": 0.024811603509671595,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.23693100214004517,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 5,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 21.261337124996825,
+      "substeps_recorded": 6000,
+      "progress_m": 0.013331985555580884,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.2885489076375961,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    }
+  ],
+  "per_speed_summary": {
+    "0.05": {
+      "episodes": 9,
+      "fell": 0,
+      "stagnated": 8,
+      "tracking_ok": 0,
+      "usable": 0,
+      "usable_ratio": 0.0,
+      "j_per_m_measured": [
+        441.5743801802797
+      ],
+      "progress_m": [
+        -0.0553,
+        -0.007,
+        -0.0126,
+        -0.0316,
+        0.033,
+        -0.0059,
+        0.0076,
+        -0.0065,
+        -0.0155
+      ],
+      "verdict": "not_executable_under_preregistered_rule"
+    },
+    "0.1": {
+      "episodes": 9,
+      "fell": 0,
+      "stagnated": 4,
+      "tracking_ok": 0,
+      "usable": 0,
+      "usable_ratio": 0.0,
+      "j_per_m_measured": [
+        267.8424424899669,
+        201.53445311240932,
+        174.65811972831952,
+        742.8179281040834,
+        529.7307834046956
+      ],
+      "progress_m": [
+        0.1224,
+        0.0801,
+        -0.0136,
+        -0.0153,
+        -0.0043,
+        -0.0113,
+        0.0575,
+        0.0267,
+        0.0291
+      ],
+      "verdict": "not_executable_under_preregistered_rule"
+    },
+    "0.15": {
+      "episodes": 9,
+      "fell": 0,
+      "stagnated": 0,
+      "tracking_ok": 0,
+      "usable": 0,
+      "usable_ratio": 0.0,
+      "j_per_m_measured": [
+        287.42974103695883,
+        205.98401280315372,
+        290.99213635935143,
+        179.07495445397274,
+        173.21859826695498,
+        122.34261858459494,
+        255.78484516449325,
+        307.2597253854632,
+        106.5251192866255
+      ],
+      "progress_m": [
+        0.0889,
+        0.0744,
+        0.0742,
+        0.1254,
+        0.1525,
+        0.198,
+        0.0958,
+        0.0507,
+        0.2289
+      ],
+      "verdict": "not_executable_under_preregistered_rule"
+    },
+    "0.2": {
+      "episodes": 9,
+      "fell": 0,
+      "stagnated": 0,
+      "tracking_ok": 0,
+      "usable": 0,
+      "usable_ratio": 0.0,
+      "j_per_m_measured": [
+        139.96613197541188,
+        58.87547163431273,
+        71.80730794334146,
+        79.65271148701379,
+        64.8496605895804,
+        84.6585738915999,
+        98.66512380661624,
+        71.89913195890938,
+        61.712127041749696
+      ],
+      "progress_m": [
+        0.7168,
+        1.7956,
+        1.7862,
+        1.0548,
+        1.573,
+        1.3843,
+        1.0674,
+        1.4563,
+        2.0685
+      ],
+      "verdict": "not_executable_under_preregistered_rule"
+    },
+    "0.3": {
+      "episodes": 9,
+      "fell": 0,
+      "stagnated": 0,
+      "tracking_ok": 0,
+      "usable": 0,
+      "usable_ratio": 0.0,
+      "j_per_m_measured": [
+        47.80739441946228,
+        33.85687994496793,
+        39.845462018726955,
+        44.7744583044457,
+        47.04295112647244,
+        42.32026037804717,
+        56.363426159721385,
+        54.19861090074905,
+        47.61952943073325
+      ],
+      "progress_m": [
+        6.8284,
+        6.4603,
+        6.3998,
+        5.2347,
+        4.7547,
+        6.5157,
+        4.4795,
+        4.2174,
+        4.5561
+      ],
+      "verdict": "not_executable_under_preregistered_rule"
+    }
+  },
+  "diagnostic_combos": [
+    {
+      "env": 0,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.3,
+        0.1,
+        0.2
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 347.2958607733171,
+      "substeps_recorded": 6000,
+      "progress_m": 0.6450494077479445,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.1973532888107002,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 1,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.3,
+        0.1,
+        0.2
+      ],
+      "diag": true,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 238.14993399404756,
+      "substeps_recorded": 6000,
+      "progress_m": 1.5381249363793559,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.20008750614506426,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 2,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.3,
+        0.1,
+        0.2
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 269.37973430116864,
+      "substeps_recorded": 6000,
+      "progress_m": 1.399805197455869,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.1990560646983795,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 3,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 101,
+      "cmd": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1311485966842919,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 14.950005009478382,
+      "substeps_recorded": 6000,
+      "progress_m": 0.06088102372845307,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.2092917174100876,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 4,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 202,
+      "cmd": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "diag": true,
+      "yaw0_rad": -0.07392422241981324,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 17.037504143880426,
+      "substeps_recorded": 6000,
+      "progress_m": 0.024811603509671595,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.23693100214004517,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    },
+    {
+      "env": 5,
+      "speed_mps": null,
+      "level": "L1_empty",
+      "seed": 303,
+      "cmd": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "diag": true,
+      "yaw0_rad": -0.1267824074428826,
+      "start": [
+        -7.0,
+        -0.15946674921247916
+      ],
+      "total_j": 21.261337124996825,
+      "substeps_recorded": 6000,
+      "progress_m": 0.013331985555580884,
+      "lateral_max_m": null,
+      "yawrate_err_max_rad_s": 0.2885489076375961,
+      "fell": false,
+      "fall_at_ctrl_step": null,
+      "stagnated": false,
+      "j_per_m": null,
+      "tracking_ok": null,
+      "usable": false,
+      "tier": "diag_combos",
+      "batch_wallclock_s": 348.7
+    }
+  ],
+  "conclusion": {
+    "nearest_tier_to_analytic_optimum": 0.3,
+    "analytic_optimum_mps": 0.3098590438258315,
+    "nearest_tier_usable_ratio": 0.0,
+    "statement": "名义省能速度 v*=0.30986 m/s 的最近预登记档位 0.3 m/s 未达到预登记可用性判据——记录为 v2 低速局限，需用户裁定（禁用低速/加滤波/改时限/重训），不得以模型预测代替执行证据。"
+  }
+}

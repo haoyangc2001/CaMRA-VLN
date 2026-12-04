@@ -1,0 +1,192 @@
+{
+  "schema": "camra-rcppo-alignment-report-v1",
+  "task": "NAV-063",
+  "git_head_at_run": "aae8fb3",
+  "plan_version": "1.3.1",
+  "reference_repository": "RC-PPO/（只读）",
+  "verdict": "aligned_with_documented_deviations",
+  "reference_hashes": {
+    "gae": "02bd0adfa8b13bdb76410e84a5c77a2dbbb9f4d76490824600639341ea3dc87d",
+    "ec": "b5987a2227d589bda530c509394caa57935a42b43bff624dcbbc386da7b20752",
+    "utils": "5f9eac80dc0d4b6660eb6a2655ce9e717fc32468414f8a4c4eca82c7847a2d90"
+  },
+  "current_hashes": {
+    "targets": "fe87886de30ba0c381e38be0604c2db8d1306cb3e61715782ddb433bb356ae0e",
+    "storage": "4940d8c1f9fa5b615c8f1c0019bfb5d1a4bcd51d754e832083d25c3250e15df3",
+    "ppo": "ce3b510af80501a09bae661e2945a862dfe56e3c41f040486bd84b91cddeb4f7",
+    "nominal": "b9080625b000d9bd11c22abcc21a46374412077c8d1158e1323d79d3b6c41e51",
+    "observation": "abde9c838a67aa0f2ae31508900167fd86a18296d76341053fc4d5a9347f0812",
+    "train_nominal": "ddb7274a262a8e4fd816b98add6c16847f630bf2a597b7f9cf8c0cd5f7912c9a",
+    "train_formal": "1fd7f00174b5a45b8e11aed94a71bb0fae8f21629d2c772c011d15f9759662c8",
+    "freeze": "8e1457c497cbe6462ca639ff8ab8bbf0ac5c38b0e63937bd9b496f1f71ab0759",
+    "search": "9277418b2d4669a8e1f8a8faac3b8f8b251ea787872829561bfcc97b993b14af",
+    "value_contract": "d6c4648cac3f1d671a5bebea5d8a8571e5416e06590ac2840c4fe87954dbcd3a",
+    "alignment_contract": "9ba5925bc74eb86155e96b5a2ce9319bdda7ff1a0ed487d67cb14c9f881e0bf3",
+    "amendment": "c6c29017041a245a03643e5e598c48eef42cce2d17748576a3f6b44b2b9463e2",
+    "prereg": "7693cf1f8fd4d2c9ba9768b268ce1f30f6855a0f1526ff73b86718ecce62a822"
+  },
+  "estimator_definition": {
+    "shared_stop": "τ*(t)=argmin_{τ≥t} W(t,τ)，done[t]=1[τ*(t)=t]，失败回合强制 τ*=T",
+    "cost": "V_c 目标(t)=Σ_{s=t}^{τ*(t)-1} c_s + 1[τ*=T]·V_c(x_T)；failure 的末步=FAIL_PENALTY",
+    "reach": "V_h 目标(t)=λ-return(V_h^{DP})，V_h^{DP} 为 min 型 Bellman 值（γ_h 退火）",
+    "joint": "V_total=max(V_h, V_c−z_t)；policy 目标=λ-return(g_train)，g_train,τ=max(h_τ,−z_τ)+w·c_τ，w 默认 0/训练预登记 50，γ=1",
+    "lambda": 0.95,
+    "gamma": {
+      "cost": 1.0,
+      "reach": 0.999,
+      "joint": 1.0
+    }
+  },
+  "deviations": [
+    {
+      "id": "D1",
+      "topic": "联合 λ-return 的 γ",
+      "ours": 1.0,
+      "reference": 0.999,
+      "quantified": "30 步常值 g 上 ΔG=0.014762",
+      "why": "契约 γ_c=1 且 W 未折扣；改 0.999 会让 100 J 成本在 10 步后少算约 1 J",
+      "accepted_by": "NAV-061 契约 gamma_cost=1.0 + 本任务"
+    },
+    {
+      "id": "D2",
+      "topic": "失败回合强制停止在 T",
+      "ours": "τ*=T（所有 t）",
+      "reference": "argmin 可能选更早的 τ",
+      "quantified": "预算宽松失败样本上，不强制时前序联合目标不含 1.0 惩罚",
+      "why": "契约要求失败惩罚传播到全部前序目标",
+      "accepted_by": "NAV-063（本报告 failure_penalty_propagates）"
+    },
+    {
+      "id": "D3",
+      "topic": "reach 目标的尾部",
+      "ours": "实测 h_T=max(g_norm(x_T), C·y_T)",
+      "reference": "环境给的 reach_append 末项",
+      "quantified": "同式；差别只在参考不区分 y（无独立 y）",
+      "why": "不可逆安全历史（M4）",
+      "accepted_by": "NAV-061 契约 safety_history"
+    },
+    {
+      "id": "D4",
+      "topic": "联合估计器的递推形态（NAV-064 补登记）",
+      "ours": "g_train 上的普通 λ-return（γ_c=1，λ=0.95）减 V_total",
+      "reference": "g_append=max(reach,−energy) 上的 calculate_gae_reach4（min 型 Bellman + 归一化 GAE 系数）",
+      "quantified": "严格参考形态按 run 聚合：r5_uncal corr(h,adv) +0.9464→−0.9347；r1c_uncal +0.3862→−0.7435；r5_full 0.0000→+0.4408（3 run 中 2 个翻负）",
+      "why": "本仓库 h=max(g_norm,C·y) 的 max(·,0) 抹掉了参考 reach 到达时 −300 的负奖励锚点，min 递推失去传播对象并反转梯度方向；joint_min_return() 已实装但默认关闭，训练器拒绝启用",
+      "accepted_by": "config/rcppo_alignment_contract_v1.amend3.json（用户 2026-11-13 批准 ②）"
+    },
+    {
+      "id": "D5",
+      "topic": "策略即时代价里的逐步成本项（NAV-064 修正 ①）",
+      "ours": "g_train = max(h,−z) + 50·c（终端不加）",
+      "reference": "g_append = max(reach,−energy)，每步成本通过 energy 递减间接进入",
+      "quantified": "w=50 时 corr(成本,优势) 中位数 r5_full 0.000→+0.544、r5_uncal +0.079→+0.170、r1c_uncal +0.033→+0.345；r5_uncal 到达信号 0.944→0.942",
+      "why": "参考 reach×100、energy −400~800 同量级；本仓库 c≈0.009 而 h∈[0,1]，差约 100 倍需显式补偿。属契约 objective（最小累计机械功）的落地，非语义改写",
+      "accepted_by": "config/objective_signal_fix_prereg_v1.json（先冻结）"
+    },
+    {
+      "id": "D6",
+      "topic": "动作分布的可选有界形式（NAV-064 修正 B）",
+      "ours": "action_bounded=True 时 SquashedNormal（tanh + 雅可比修正）；默认 False 用原对角高斯",
+      "reference": "对角高斯 + 有界裁剪映射",
+      "quantified": "新初始化权重顶格率 31.7%→0%、log_prob 数值积分 1.0014；已发散的 r6 权重上 B 无效（98.7%~99.3%），故第 7 轮须重置策略头",
+      "why": "契约 known_defect 要求给出可学信号；映射层注释把有界化划归网络层。映射保持仿射、低速段精确可达",
+      "accepted_by": "config/rcppo_alignment_contract_v1.amend4.json（用户 2026-11-13 批准 B）"
+    },
+    {
+      "id": "D7",
+      "topic": "预算基准的可选一致口径（NAV-064 修正 A）",
+      "ours": "budget_accounting=consistent 时 z0=k*E_ref*(1+alpha(variant))；默认 nominal",
+      "reference": "RC-PPO 的 a.u. 预算，无名义/实扣口径之分",
+      "quantified": "full 的 k=1.0 预算 363→432 J，与参考路线扣费 432 J 恰在 W=0 边界；uncalibrated 的 alpha=0，A 无影响",
+      "why": "同一预算量须用同一把尺子；修后参考路线恰在边界，不是阈值放宽。冻结 E_ref 报告未改写",
+      "accepted_by": "config/budget_action_fix_prereg_v1.json v1.1.0（先冻结）"
+    }
+  ],
+  "matrix": [
+    {
+      "topic": "样本时序 t/t+1",
+      "reference": "RC-PPO/rl/gae.py 的三套 GAE 都在 x_t 处取 z_t 与 y_t；采样器按 step 记录 reward/energy/reach",
+      "current": "src/camra_navigation/algorithm/storage.py:97 raw_fields（schema v2，无后缀=t、*_next=t+1）",
+      "units_dims_signs": "c_t 无量纲(=J/Z_REF)；z_t 有符号；y_t∈{0,1}；全部标量/41 维观测",
+      "difference": "NAV-062 修完：旧实现用步后量组装 h_t 并重复补 h[-1]",
+      "fix_evidence": "tests/test_training_semantics.py（24 项，含两步手算与单侧变异）"
+    },
+    {
+      "topic": "安全历史 y",
+      "reference": "无独立 y；avoid 由 reach 值承担（刻意偏离的基础）",
+      "current": "src/camra_navigation/algorithm/targets.py:416 h=max(g_norm, C·y)，C=1.0，y 单调不可逆",
+      "units_dims_signs": "h≥0 无量纲；g_norm 目标内为 −0.001，被 max(·,0) 抹平（契约 max_zero_caveat）",
+      "difference": "刻意偏离（保留）：落地到达不清零 y，danger_then_arrival 用反例钉住",
+      "fix_evidence": "tests/test_rcppo_alignment.py::danger_then_arrival_infeasible"
+    },
+    {
+      "topic": "预算 z",
+      "reference": "energy 直接进观测；is_terminal 只看时间",
+      "current": "src/camra_navigation/observation.py:382 z_ratio=clip(z_J/Z_REF, ±1.5)；目标用未裁剪 z_norm",
+      "units_dims_signs": "z_J 焦耳、有符号；z_norm=z_J/Z_REF 无量纲；z_ratio 仅编码",
+      "difference": "obs-v3 放宽裁剪上限；预算耗尽不终止（NAV-062）",
+      "fix_evidence": "tests/test_training_semantics.py::negative_budget_keeps_stepping"
+    },
+    {
+      "topic": "共同停止",
+      "reference": "RC-PPO/rl/gae.py:334 calculate_indexs3 → indexs + done；done 供三套估计器共用",
+      "current": "src/camra_navigation/algorithm/targets.py:100 select_stop（逐时刻 argmin，首个最小值）+ storage 的 done_ext",
+      "units_dims_signs": "W=max(h_τ, spent(t,τ)+[τ=T]V_c−z_t)；γ_c=1 时 W(t,τ)=g_τ=max(h_τ,−z_τ)",
+      "difference": "等价实现（逐时刻重取 vs 反向扫描）；γ_c=1 下 τ*(t) 单调不减，λ-return 的递推成立",
+      "fix_evidence": "tests/test_rcppo_alignment.py::shared_stop_overrides_each_critic_own_endpoint, post_stop_cost_does_not_pollute"
+    },
+    {
+      "topic": "三套估计器",
+      "reference": "calculate_gae2（成本）/ calculate_gae_reach4（reach）/ calculate_gae_reach4 on g（联合）——同一 done",
+      "current": "src/camra_navigation/algorithm/targets.py:212 lambda_return + 193 cost_to_stop；storage.compute_objectives 一次调用三处",
+      "units_dims_signs": "成本目标=到 τ* 的 Σc（+[τ*=T]V_c）；reach 目标=min 型 DP 值上的 λ-return；联合=G(g)",
+      "difference": "原实现：整回合 suffix / 未掩码 min / W_sel−V_total 一次性差（M6）。已改为共享 τ* 的 λ 平滑三估计器",
+      "fix_evidence": "tests/test_rcppo_alignment.py::production_uses_three_estimators_with_one_mask（调用计数 + done 相等）, tau_equals_T_and_bootstrap（手算）"
+    },
+    {
+      "topic": "联合 λ-return 的 γ",
+      "reference": "config GAMMA_REACH_INIT=0.999 用于 g 的 GAE",
+      "current": "storage.ObjectiveConfig.gamma_joint=γ_c=1.0（见 config/value_objective_contract_v1.json gamma_cost_rationale）",
+      "units_dims_signs": "30 步、g≡1 时两种口径的差 ΔG=0.014762（相对 0.049%/步）",
+      "difference": "有意偏离：契约目标是未折扣 J，W 也定义在未折扣量上；用 0.999 等于给后发生的成本打折",
+      "fix_evidence": "tests/test_rcppo_alignment.py::gamma_cost_undiscounted, discounted_cost_would_differ"
+    },
+    {
+      "topic": "终端与失败尾项",
+      "reference": "done 掩码截断 + last_val 单次 bootstrap；失败由 reach=1 承担",
+      "current": "src/camra_navigation/algorithm/storage.py:75 TERMINAL_KIND + 失败回合强制 τ*=T",
+      "units_dims_signs": "failure→FAIL_PENALTY=1.0；success→无 bootstrap；truncation→+V_c(x_T)",
+      "difference": "参考只做 argmin，不强制失败回合停在 T；契约要求失败惩罚传播到前序目标，故强制",
+      "fix_evidence": "tests/test_rcppo_alignment.py::failure_penalty_propagates（逐步手算 λ-return）"
+    },
+    {
+      "topic": "动作概率",
+      "reference": "对角高斯 + 可学习 log_std；上游裁剪",
+      "current": "src/camra_navigation/algorithm/ppo.py:98 log_prob 在 raw 空间；applied=clip(a)·COMMAND_MAX",
+      "units_dims_signs": "A>0 = 更贵（代数结论，契约措辞待升版）",
+      "difference": "与参考一致；顶格残余风险已量化（NAV-062 报告）",
+      "fix_evidence": "tests/test_rcppo_alignment.py::clip_branches_four_cells"
+    },
+    {
+      "topic": "PPO 更新",
+      "reference": "RC-PPO/rl/EFPPO_utils.py:35 _ecefppo_update（max 形式，最小化）",
+      "current": "src/camra_navigation/algorithm/ppo.py:98 policy_loss + MinimizationUpdater（old_log_prob 固定、多 epoch/minibatch）",
+      "units_dims_signs": "loss=mean(max(ratio·A, clip(ratio)·A)) − ent_coef·H；梯度裁剪 2.5",
+      "difference": "一致（含熵符号与裁剪四格）",
+      "fix_evidence": "tests/test_rcppo_alignment.py::positive_advantage_penalises_higher_probability, entropy_sign_is_negative, multi_epoch_fixed_old_log_prob"
+    },
+    {
+      "topic": "搜索 value（部署预算）",
+      "reference": "value-based：预算搜索用 V_total=max(V_h, V_c−z) 判据",
+      "current": "src/camra_navigation/budget/search.py:136 search_min_budget(score,...) 接口就绪；NAV-041 的标签扫描已登记为旧证据",
+      "units_dims_signs": "score 由调用方注入；z 用 J，w 用未裁剪比值",
+      "difference": "接口一致；接双 critic 的判据归 NAV-066，本项只保证 V_total 的定义与估计器同源",
+      "fix_evidence": "tests/test_budget_search.py（17/17，未改语义）+ 本报告的 V_total 行"
+    }
+  ],
+  "open_gaps": [
+    "M12（生产调用链完整性）：本项用真实训练产物 + critic 重拟合入口证明，但预算搜索端到端仍归 NAV-066",
+    "与参考的逐位等价未证明也不要求：D1/D2 是有意偏离，差异量已量化",
+    "物理侧（200 Hz 子步）的同一口径复验归 NAV-067"
+  ]
+}

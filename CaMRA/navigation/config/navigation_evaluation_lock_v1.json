@@ -1,0 +1,1529 @@
+{
+  "schema": "camra-nav045-clean-lock-v1",
+  "task": "NAV-045",
+  "purpose": "fixed_candidate_research_comparison",
+  "host": "tiger12.ios.ac.cn",
+  "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+  "output_root": "/pub/data/caohy/work/camra_navigation/nav045_tiger12_clean_v1",
+  "sources": {
+    "CaMRA/calibration/sim/profiles_sim.py": "a0604b1b93153ce5dde212963d916f909f8f9e47739507264649afa31ecd3d29",
+    "CaMRA/calibration/src/camra_calibration/__init__.py": "97732d4e73992d8f98fde2fe9b3c27b6ca89c42b49aac46423b1f511195dee48",
+    "CaMRA/calibration/src/camra_calibration/__main__.py": "e0930aeba5a3e2e2d94ca6c5fac4f72c0c4eb2be9bba283becf98e909091471c",
+    "CaMRA/calibration/src/camra_calibration/cli.py": "a9c56550dacde3dd6759146fa36ac2b26c4ed7e1fe4f0e6ab5f93f0a9992b283",
+    "CaMRA/calibration/src/camra_calibration/commands.py": "17d9614317ec4c9e59592ddc94c4f82722f7809a1c91f506e4f438594fe352ad",
+    "CaMRA/calibration/src/camra_calibration/config.py": "852a3c7efc9bef03f0d5399cd89ed9f6d967865c89b94e1e7b82baf8869f89d7",
+    "CaMRA/calibration/src/camra_calibration/coverage.py": "519dcd51b9c73022fd1651b2f9705572967c8520fb4ce731423f5e17bf42b7f1",
+    "CaMRA/calibration/src/camra_calibration/energy.py": "376ac0ec407994db720176a175c7e0a0ef6639056a3ef284012185acd9a6d0ce",
+    "CaMRA/calibration/src/camra_calibration/footprint.py": "732808b4768a7405371ff9c8e5ec48feea2d1ce49e407008b0e8240282e1ae49",
+    "CaMRA/calibration/src/camra_calibration/geometry.py": "847b4dfed13d36a7b8bb7cc974bdad5e004eb313a03db400372ae10995e26c49",
+    "CaMRA/calibration/src/camra_calibration/inspect.py": "66b8da0b4b3bdfca3382b55107207c90644d2b01282c3987622f3a0eead0033d",
+    "CaMRA/calibration/src/camra_calibration/lock.py": "2517b8bf769d05b8140e40a0ed93b397f0395f12c9f2dd559455cd392729290a",
+    "CaMRA/calibration/src/camra_calibration/manifest.py": "73296120c16eabc076397f0814a3f18bbb78f47870b126b2983c1af1180e6d5c",
+    "CaMRA/calibration/src/camra_calibration/margins.py": "9b2183e37e0f97cff18cd528254dbdf09d4467099e4a2bb672382a83057fcb1b",
+    "CaMRA/calibration/src/camra_calibration/near_obstacle.py": "f3912abccd60a4e4803dbfdb01580e3a5b5675e133e9596b28066c3dd1eff5fc",
+    "CaMRA/calibration/src/camra_calibration/nominal.py": "a620a49ae8673fbc28fbddfe2ec6108a60880772f1894bd34640336f464cb6e4",
+    "CaMRA/calibration/src/camra_calibration/obstacles.py": "e9b979e2bbd76bfaadf35b60e603299075b1a0547131d503089ca1b8d88cbe11",
+    "CaMRA/calibration/src/camra_calibration/pairing.py": "f536fa494db036d8d134321e0d099f5d7a1c589fd7678c24d5f71cabdc969321",
+    "CaMRA/calibration/src/camra_calibration/power.py": "e7fe335977af297711573d4246455ac8ee7e6b233af1ca9d90e2d2e81c7670cb",
+    "CaMRA/calibration/src/camra_calibration/profiles.py": "faef4a7ce0b6f6bdad18513daa70f3dcf549a88c03f0f696787030b0d22f6b1e",
+    "CaMRA/calibration/src/camra_calibration/protocol.py": "b36b09fa7a24c4a13b5c203705e2d4b9cd37036a9580bf25da4ab9f54840bd92",
+    "CaMRA/calibration/src/camra_calibration/step_cost.py": "e0e4141248cee6b4ea2022340662478cce0ac00114c4f640f30b691d89ab9a06",
+    "CaMRA/calibration/src/camra_calibration/store.py": "2ef2baa3471e514250816b186c5417831d92e2cc382ea5d220d1dd44403c8077",
+    "CaMRA/calibration/src/camra_calibration/timeline.py": "624a208f49186e82d15be37803b03cf51838b08a27fda653096cbe50869a17f7",
+    "CaMRA/calibration/src/camra_calibration/trials.py": "42630b24794ceec0f68ad39618afa3cd6d3590bdbdaa7712a4ae2aa2288c56ee",
+    "CaMRA/navigation/config/nav043_tiger12_measured90_v1.json": "86b497db87df2868ac8d80650b57932cbba4ba5430d99642fffe951740be86e4",
+    "CaMRA/navigation/config/nav066_decision_prereg_v2.json": "6e783599f76e68cc483bfc9f4d3e7649e4b312f48335a5c7c578f974ab9d126c",
+    "CaMRA/navigation/config/split_manifest_v1.json": "17db0f0810f1844c2e663ed33a930d9a47d931fef26acf75bfbe0472675fe0af",
+    "CaMRA/navigation/reports/gate_G4.json": "d6ec45e615da8e4032a9724d25a088045f73a25c38f60d8f2a1f421698178ff9",
+    "CaMRA/navigation/reports/gate_G5_preflight_v1.json": "073843abfe5cb6de2d4749812978a52767891b42944372041a989da5bac68cba",
+    "CaMRA/navigation/reports/nav043_tiger12_measured90_review_v1.json": "bb9f3c75d431abe52431eb4553a5f34bfad30d12868b8a80742f082b2356cb95",
+    "CaMRA/navigation/reports/nav043_tiger12_pair_cpu_preflight_v1.json": "6940949b38819a40eac886466bb0a57fdc3bf10620a616acc68a0d19f6ead865",
+    "CaMRA/navigation/reports/nav044_clean_reference_preparation_v1.json": "e32008ab9039c4550170f71c58ca4e358ca1b029061f1159a8477d41fd73b658",
+    "CaMRA/navigation/scripts/analyze_deadband_counterfactual.py": "111ed39d6317aec57a339de0ff3da618a02bea9314df465a02f34786c0be2f63",
+    "CaMRA/navigation/scripts/analyze_dev_breakdown.py": "e53ddaecaf530147971be9247089336b16225ffd0d4b5853521860ddaf801553",
+    "CaMRA/navigation/scripts/analyze_nav043_response_residuals.py": "3b727a0b4b103bc9727f39e11907089b2fb6bc4d409c284ac719fefef7f7512c",
+    "CaMRA/navigation/scripts/analyze_nav043_v4_support.py": "03eb1c1f3fb2d6621788073ad28bd9f552d92cd8ddd04f7e539d987a053319f0",
+    "CaMRA/navigation/scripts/analyze_nav065_boundary.py": "3c90e6015fabdfe611d45474cbc8daf0050b22e304a15c696edf6d440d442878",
+    "CaMRA/navigation/scripts/audit_nav043_affine_response.py": "42b52f04084433c962f76568d390a1597ed193b912f127c2b15fb6e4ced6029d",
+    "CaMRA/navigation/scripts/audit_nav043_coupled_response.py": "ba371842b155624bf05bb0bdc76c467815dcd55d22791cbcb9cd97fa0662df3b",
+    "CaMRA/navigation/scripts/audit_nav043_exploration.py": "afa95544117bad1cf45919717a82e28c1fbf7c464c2ae8c0156ab1748f0c1d4c",
+    "CaMRA/navigation/scripts/audit_nav043_exploration_applicability.py": "fc37986d5a212c2b6b064c2ba1edf1f34f36fac49549f6abf57942292e148fe0",
+    "CaMRA/navigation/scripts/audit_nav043_horizon90.py": "b723e54815078a65ad087b0f9859e030928559f2f7a5d447547630bfa7f4dfe8",
+    "CaMRA/navigation/scripts/audit_nav043_measured90.py": "590a02a506f76244d30264079437fb36553a3803abb5c50885355505ac5eee59",
+    "CaMRA/navigation/scripts/audit_nav043_motion_probe.py": "b57d0346bd6f2c4381c4b0dd0590ea3894499f83586aee1571b0723fc91a353a",
+    "CaMRA/navigation/scripts/audit_nav043_motion_probe_recovery_v2.py": "925a56a6171b87b848087a09f14ad7a1d32af5fe8c765c2ea9cc60cc8fa80af0",
+    "CaMRA/navigation/scripts/audit_nav043_motion_response.py": "ffa11cfc2626fee770ab514a1b50e33d7d5977752c1f91efac741d04732ebcab",
+    "CaMRA/navigation/scripts/audit_nav043_saved_applicability.py": "33db4519865a3d4c5869239465855b01c6a213d80927bd37e7823ff00bc0e6c0",
+    "CaMRA/navigation/scripts/audit_nav043_supported_response.py": "d9ef516554905240b0559f1fa65d5b1b301c6845920fd85da94b9c38470fe422",
+    "CaMRA/navigation/scripts/audit_nav043_tiger12_pair.py": "025ccb73300739e48f622c0d5e86bf61f8982b8469ef872036bddc037ee4eabe",
+    "CaMRA/navigation/scripts/audit_nav043_timeout.py": "145a2747560f072ffed54fd7427601f86bcd1f2ab2a9e7eb32f1ee9e047e9a87",
+    "CaMRA/navigation/scripts/audit_nav044_preflight.py": "775291bb646f93657fedda1482be45ffaf89b4f5a22e3ca15b1e2aabab4b0731",
+    "CaMRA/navigation/scripts/audit_nav045_clean.py": "1eeedcf12ef985d7ac376ebd521a3451fdd852046b6ed7a7d014840218913877",
+    "CaMRA/navigation/scripts/audit_nav065_saved_trajectories.py": "a5a07383b5e203387b9bf76236f349d5d09b08b13feee1f4c54aa97c216e1e94",
+    "CaMRA/navigation/scripts/audit_r14_repair.py": "859a4676c1bfa34579aa91eba953d5fdf6bec5992ba12c6560226eba51378a77",
+    "CaMRA/navigation/scripts/audit_r14a2.py": "0f91ee3d42431a7579e566723ba45a578a106042ec4efd0800bb5ef5a651a774",
+    "CaMRA/navigation/scripts/audit_round10_input_ablation.py": "76382dc8784eae5dd4b61416dfa9233e7b208936705716efa3147d7fc1a71ff4",
+    "CaMRA/navigation/scripts/audit_round10_trajectory.py": "af1219e0416e19ae9e23d90702576f9c33aed374065f1be8848f8dd100c406a3",
+    "CaMRA/navigation/scripts/bench_vec.py": "b530f9ca1a7cfed09ff5ab19d5bd992f4721bb24cd1b6ec6c15a2fa4f4ffc7f3",
+    "CaMRA/navigation/scripts/bench_vec2.py": "56ffe94f8603f0c375f7346b3292aba0e1006734f6b6c498058208b4b702c312",
+    "CaMRA/navigation/scripts/build_gate_g3.py": "8c3079682e3631f1a3e524092c865288bdfd4a02f246c7864defabcb5a5d9861",
+    "CaMRA/navigation/scripts/build_gate_g3_alignment_v2.py": "17ad09b3993689b097883b86c88265ff65fc92e39bf82673628ed98a460750f0",
+    "CaMRA/navigation/scripts/build_gate_g4.py": "66377786bae7c6b6ed6e34b3bd1dd748376fcf5c97ae01b28353bbf167b42ac9",
+    "CaMRA/navigation/scripts/build_prereg_r11.py": "b5a3f7caf2dd78b55a95dfac24e34413704084b2c9f7cdb9b886e38624b65f05",
+    "CaMRA/navigation/scripts/build_r14_repair_prereg.py": "98abb2c5e3d5a0cb67b74fb4614c1454533e48d0fb7edd081c94eb7ec5261203",
+    "CaMRA/navigation/scripts/build_r14a2_prereg.py": "587a9314f9e77826f161e4486cbf70706bb650a9b7a7f270b73def7c4902a7f3",
+    "CaMRA/navigation/scripts/build_split_manifest.py": "1a730762c4afb9d3f1a5b93929a0ab24dce63613c85fd303422501143fbe9a37",
+    "CaMRA/navigation/scripts/check_budget_fairness.py": "2011dd70a6d0c9b3aefb0e949988db1b60b96b52b42414023d7060d37a246dc2",
+    "CaMRA/navigation/scripts/check_calibration_applicability.py": "0a540a66242c594335439f931d6eb762398f12ebe2bb4abb7faa91080ea74d20",
+    "CaMRA/navigation/scripts/check_candidate_commands.py": "5a5866118bb117c4851284f592d83d2c7b31f3ea57248fd0f55072242d6bf3d1",
+    "CaMRA/navigation/scripts/check_detour_exploration.py": "e6e65a91de56fc5e6cffbdb4d3eac08063f4d7b988d3bfb693770fc5539e5e21",
+    "CaMRA/navigation/scripts/check_energy_recorder.py": "8d78f6020540e2bb6920eb375644b7e728e2bf5ce570a83da6c6a1ce8ee3d567",
+    "CaMRA/navigation/scripts/check_gate_g1.py": "b15034f115615e4aef0dddd8b1e25453ea071e5c28b29084e9eaa32e7533641d",
+    "CaMRA/navigation/scripts/check_low_speed_energy.py": "6bcd68a58ae2038887072775bbdbdc6ed10f023e1ad4fb13e6f5f2a57c8da9b4",
+    "CaMRA/navigation/scripts/check_nav043_motion_probe_proposal.py": "4c7e1c411374032c37c60fe350dda38d365329ffaa408e720eb2f4ea8a6d0dc3",
+    "CaMRA/navigation/scripts/check_nominal_env.py": "62dcec4964f4f0707917b0c5115e57a39847def67f659b2600d2d31ced8c4dad",
+    "CaMRA/navigation/scripts/check_reset_warmup.py": "878463fbd7ad4d6012fe4e83e8858562ca0b78a20914be0bedd6c93d64dda35c",
+    "CaMRA/navigation/scripts/check_v2_adapter.py": "711cc578f7bd718355840613c4399a54156ebfed26a126603ed98e49d644d3f5",
+    "CaMRA/navigation/scripts/check_v2_integration.py": "06f7c6fef8e9beaa4301f992f632808d519edc3442bcb4b28003dc3892c17670",
+    "CaMRA/navigation/scripts/check_yawrate_deadband.py": "4e5ace7f978c045fa10738883465751eeb4432a4181bb048f50fb41e74d1d701",
+    "CaMRA/navigation/scripts/compare_detour_horizon.py": "a36599fd79c7348fac63e3b096b544d9082c3439f047c1bde7aac0c5a36a2bb1",
+    "CaMRA/navigation/scripts/compute_budget_selection_refs.py": "9fd35ac07f6b691208f9fa9648e52e99db97fb2942c59810a73ada947b77dff4",
+    "CaMRA/navigation/scripts/compute_train_map_refs.py": "d7c60e12115dbc657733aec7022fd9c3f0b2ed3c7bd48caa096c89b4e4ccaab1",
+    "CaMRA/navigation/scripts/contract_margin_eval.py": "4e0c670d0c293b19679e2a0f0796151a9d02fdf6781bec9e1082d5415507a171",
+    "CaMRA/navigation/scripts/dev_trace.py": "88dd37b01504b9b791f7df9f2f0102c878f70f29e02a09fd28d4e0867e77034e",
+    "CaMRA/navigation/scripts/diag_deadsteps.py": "38ffcc18e3ca7359dd4295c805806d2e9571ad43c1cb05271a38c73e3510f49c",
+    "CaMRA/navigation/scripts/diag_grad_counterfactual.py": "e0e54842735981dbb43341fb2891008815724b502d5c8cef4dc53cc3ed119b45",
+    "CaMRA/navigation/scripts/diag_policy_xray.py": "d5ad2573811f2a9828a08aa905d5bfbb49f1bd2b4587b9984d9a85a2b590f2f1",
+    "CaMRA/navigation/scripts/diag_prior_erasure.py": "5d41be93f33ea4a66970667156e44126a3eec1b1457ac7a0d3d151a125bb5ccf",
+    "CaMRA/navigation/scripts/diag_reachability.py": "48d40384e2cd21e18f4d8f03383fe4fa7c2d53f046139a85d95918c68dd6af36",
+    "CaMRA/navigation/scripts/diag_rootcause_safety_y.py": "e36103d8c2629c3c619adceb33c36f9df299d7c46b0c9acb16b6b276debcbeb9",
+    "CaMRA/navigation/scripts/diag_round10.py": "88e9bfca6ab8da8d438c26fe4830ba13aca3ef6886b99c681e9a51af4064ed5c",
+    "CaMRA/navigation/scripts/diag_speed_sweep.py": "634b096e8cac75252fa346acdad1a4771dbfc0ad70c340170e352689b2e841fa",
+    "CaMRA/navigation/scripts/diag_steering_sweep.py": "b42af2abd0da03d8b08db9e6194b106fd1c24373053715cdf2187bbdfa7a6f41",
+    "CaMRA/navigation/scripts/diag_xray_crosscheck.py": "60756e782b890dd2b83d900418c17793fe32a1008a60be274edf59a5d8010ff1",
+    "CaMRA/navigation/scripts/diag_xray_signal.py": "28edfac01c856c10e5d4f9ef7ab3180c5717a9287586a9c7d018d24bdcd9d1c2",
+    "CaMRA/navigation/scripts/diagnose_clearance_feedback.py": "c9c9bfdb53a38b0cdad24bc3584d03ae4752f9eef8f17a71736052574d05b82a",
+    "CaMRA/navigation/scripts/diagnose_detour_feedback.py": "2b77ed7e5f00e1684a11994ac5225effc3dbbe11f386fd60dc31843b948ed556",
+    "CaMRA/navigation/scripts/diagnose_time_feedback.py": "761585046b21295e669062387334380bdc9d2f7c0a4c4201a2823b21c372d477",
+    "CaMRA/navigation/scripts/eval_formal_final.py": "5e297a68a111f3b0b9989b2517715c657a7d80eeb5ed90c10a35641c2ddae14a",
+    "CaMRA/navigation/scripts/eval_r14_repair.py": "ad1c9d65083f2744403e7fd070c7a33c8f08269edbc7b3065e62c026de2dc0c4",
+    "CaMRA/navigation/scripts/eval_training_round.py": "e6645e6b291f0d75440cea89a332400ffd7162436ee277e11b620eae39b333dc",
+    "CaMRA/navigation/scripts/evaluate_nav065_deployment.py": "d0c0127144801c7d7dcad5f228251dfd63744330ffed9f4d35ebd7d297a8adb9",
+    "CaMRA/navigation/scripts/evaluate_navigation.py": "d2b76f8dcbeba0805d4daf6f2f6667496a05e3f9d3560381985dfac468d34cb7",
+    "CaMRA/navigation/scripts/evaluate_navigation_v2.py": "f9224ab092901cb9a0d013650cc0d2308a4d3a4d0e936bb9741abfdd0c5dc472",
+    "CaMRA/navigation/scripts/evaluate_navigation_v3.py": "71dacafb4e34a4b104bba1deb21c502e15619864e44b81e8656e8b282c9b1f0c",
+    "CaMRA/navigation/scripts/evaluate_navigation_v4.py": "afdb18aa402186b9759bcd4af843dfd5a933466dcce72a4b91bd782ec4d86174",
+    "CaMRA/navigation/scripts/freeze_deployment.py": "8e1457c497cbe6462ca639ff8ab8bbf0ac5c38b0e63937bd9b496f1f71ab0759",
+    "CaMRA/navigation/scripts/launch_nav043_affine_response_once.py": "67225d19077616d4c93aa75d7927c8e8f2a524510a59efd9d57d6c7ce93c7537",
+    "CaMRA/navigation/scripts/launch_nav043_coupled_response_once.py": "2e185ea51836626b328f3c8cdca7b8bb0b17a45422c03aad827e7a633b6d1ddb",
+    "CaMRA/navigation/scripts/launch_nav043_supported_response_once.py": "624d3df9629e9e4fd512a7175aa2156e10a9557f55d1ae3c45eff67d6cee8d10",
+    "CaMRA/navigation/scripts/make_alignment_report.py": "451d0cdc0094f0a7c6ca24e0c55bc8e4f26600c34ce70e5d8c4a5f2b0676780d",
+    "CaMRA/navigation/scripts/make_round_report.py": "436a22cbd1884e35a41896f7a2fa3b8ac8e44ced8ac0fe92351c5bf9e3a19a6c",
+    "CaMRA/navigation/scripts/make_rounds_ledger.py": "5e6dee91c9a47dc483b448bf7a835ee77b0b3e87c1d4791a01dc24ff61013db7",
+    "CaMRA/navigation/scripts/nav043_affine_response.py": "8378e789549e562083258b138211bd5eddd3fee97c9226c98650d996b8d3214b",
+    "CaMRA/navigation/scripts/nav043_budget.py": "baaed3ecd6fdaca79a8c2b01e818bba566ad942729f712f730a50db1bae92634",
+    "CaMRA/navigation/scripts/nav043_coupled_response.py": "9114df5dc2a0208db6eb8f053cce365d1a38585c4fcb539da5360048b2bb0128",
+    "CaMRA/navigation/scripts/nav043_matched_support_v5.py": "00db8ac752a3e2bddf9dc6c1ca0d42e87f003e0bf680efcf895ae478e2724e51",
+    "CaMRA/navigation/scripts/nav043_measured_budget.py": "7df714a42d112ae70ce341f72584df13fb5d12aa270da49f4defca97a961ccd5",
+    "CaMRA/navigation/scripts/nav043_measured_simulation.py": "7c43157efad329ac4ba48e13cdd67c1c7c23ae56df639d733d624ca90bfa10b8",
+    "CaMRA/navigation/scripts/nav043_motion_probe_guard.py": "de406d6dba2245880f72c23eb08e600764ee99adab6e64b02659d5502b39434a",
+    "CaMRA/navigation/scripts/nav043_motion_probe_recovery_guard.py": "57d23edde62fdb796ca1ee304f2a3ae46ad8406d2e11c26d816f19aaa08768e2",
+    "CaMRA/navigation/scripts/nav043_motion_probe_recovery_simulation.py": "f9e7d042140649366dfc3c18c19e8b67b2d7b17416f1bef4ce422f29c9d150e3",
+    "CaMRA/navigation/scripts/nav043_motion_probe_simulation.py": "e95874374d772cc6e528186086165d6aec871044a83c1230342273385bba2eb8",
+    "CaMRA/navigation/scripts/nav043_motion_response.py": "8c17c9e9ff2af9b2a02b1f869c79431fa7fcecb068a849199f0e1ab9df36a221",
+    "CaMRA/navigation/scripts/nav043_process_cleanup_v2.py": "d82b709886a46c7d0db180e245885733afd452a355a84dbbae37061a5dd4933c",
+    "CaMRA/navigation/scripts/nav043_simulation.py": "1e8429d565c1064744754a6cdb3e9006d34f5a621b0f0d801ac102499558647e",
+    "CaMRA/navigation/scripts/nav043_supported_response.py": "74c542e2c52068ededaff1a8114a8a01f540e2900a6c1cf34c74003ed4468be1",
+    "CaMRA/navigation/scripts/nav043_tiger12_pair_simulation.py": "6c33ea1835f73f6990fbf80c5d2f3cc0a4a3be4c0eb4f8804ed5f65ba8fd7502",
+    "CaMRA/navigation/scripts/nav043_timeout.py": "899a4cddaded1e06ca1af739e532be0199a853fc0657172f5ffa49fabde290e1",
+    "CaMRA/navigation/scripts/nav043_timeout_simulation.py": "62d2908677759001d7693ec40841680254bcf52b8bf22b97440484f0705e7ab2",
+    "CaMRA/navigation/scripts/nav045_clean_simulation.py": "c082123b3b0f6961dd9e16537a85e0830524ab790ce52ab7f302d342bb8659ff",
+    "CaMRA/navigation/scripts/nav067_collider_readback.py": "e461357a3716b7f4bd386974c68136aa5514e829e2535e0623418a0e11b0c223",
+    "CaMRA/navigation/scripts/nav067_controlled_simulation.py": "9134f849f15cefc2f89d7eda3c3ec34635c8df59e0acef49c12269b65d5285bd",
+    "CaMRA/navigation/scripts/nav067_controlled_simulation_v2.py": "931ce7875975203767d206b436d36e20ca201a35dbd4ba0147c69da65b279e16",
+    "CaMRA/navigation/scripts/nav067_remaining_audit.py": "e3d643ad774ed2935cccfc6232c7efa729e16bacfbfbdf5ec48a7bbe8bae95ed",
+    "CaMRA/navigation/scripts/nav067_runtime.py": "f0719aa15e46879c221633ccec292d3eae4ba86f11348c65944227546e54791c",
+    "CaMRA/navigation/scripts/nav067_simulation_v3.py": "ea2402e82bb07f1eab7014a7c944189584ebd7b0b9133cd1df4a5c5e023c6849",
+    "CaMRA/navigation/scripts/nav067_sources.py": "384dd00528b635dd9a0af501a1222860fa617f35484f7bf39d85e3114d37fe1b",
+    "CaMRA/navigation/scripts/prepare_nav043_tiger12_pair.py": "8fa362e7843456fbc688082f1e51a237cedd274941e552583beb15ef2df15e2c",
+    "CaMRA/navigation/scripts/prepare_nav044_clean_references.py": "772e7c54edb65d1d4714aa4ec079c5099cfb1114e3f0a27e61690ca45b4b7481",
+    "CaMRA/navigation/scripts/prepare_nav065_sources.py": "54a21e90eeed2344a9da4013b7b2a66892719613d3c6bb20d504852171684f82",
+    "CaMRA/navigation/scripts/probe_nav065_head.py": "8d5602b28a20caa5dfffe86c690ea26094c322e192c6f1236cc9274fbe0df81d",
+    "CaMRA/navigation/scripts/probe_nav065_local.py": "a389c9572c5d2e4499432d44c462d8e1dec8070c88afc7fe909ee3e01689ec91",
+    "CaMRA/navigation/scripts/probe_nav065_ridge.py": "ce1fe768bab727696b8358dcf69b10d41904d58a1851ed7b5db7c6a437b4eb67",
+    "CaMRA/navigation/scripts/r12_final_window.py": "2734dbd571b2ad4a63a6c9fd8fc2039a249faa8e63fb549b11496d9a8a37c641",
+    "CaMRA/navigation/scripts/r12_policy_metrics.py": "469e5dc06618ee0ddcafd91275cc720c776e2e107600abfe1608761e1edb1586",
+    "CaMRA/navigation/scripts/refit_nav065_adaptive.py": "5c3172db34e7663a50d8d7c3d45560a784bcc89972bfd9138788b25edc875bf4",
+    "CaMRA/navigation/scripts/refit_nav065_blocks.py": "71b2eaf6582166c4d08399c79f6adfc781c73b316947367190e3963da4a65da6",
+    "CaMRA/navigation/scripts/refit_nav065_boundary.py": "2767b88a163a23b45fcfbf94ed56bcc26407486e15f0779d7fed145b482ec463",
+    "CaMRA/navigation/scripts/refit_nav065_deployment.py": "f2a699209433cf63f84b3a8c03ad206cc48153a396ba3e34081110bc89240061",
+    "CaMRA/navigation/scripts/refit_nav065_guarded.py": "245792ec2cbb119a1d3c81ae5a1c8f71319d62b8acf1ee55b471903f84d67199",
+    "CaMRA/navigation/scripts/refit_nav065_pilot.py": "bf71abe45057d5715bf976581c148e5ab48bb11d4b3843cb755796685819457e",
+    "CaMRA/navigation/scripts/refit_nav065_saved.py": "9cf2f93b802c8eac0367f96bc2cf5d41cd5afab3a9cc7680c47353971193562e",
+    "CaMRA/navigation/scripts/refit_nav065_staged.py": "dbd4ab7c18da1fdcc6fb86c3dc0f5c2d45aa828efbfc50855043565583036b0a",
+    "CaMRA/navigation/scripts/rejudge_deployment_critic.py": "1100ae6f640bf1dd32de6752dc4e293b98e4f6649422e18ffe47741f1c1cc42c",
+    "CaMRA/navigation/scripts/rejudge_nav034_g4.py": "7e5c365b5d366a6ab1ca91ea0f8cfac728dcb89ddd88861cfa127966cc91d491",
+    "CaMRA/navigation/scripts/run_budget_selection.py": "794a7fbff5b93b85ec990ef0ee2fdb02b40d41cfcca69e1f56a118d1e9783e81",
+    "CaMRA/navigation/scripts/run_feedback_round.py": "823efe0992a5ee60c7e3106089dd4fce9618da743e6abf58c0330d5c7f2f5e53",
+    "CaMRA/navigation/scripts/run_nav043_coupled_response.py": "7461ece9ecf156b78cdc3056acfa570fb3fe7c3e58f87460bc2cabf7695e32a6",
+    "CaMRA/navigation/scripts/run_nav043_exploration.py": "c8e7c379f8f86d37ded8ad1797892b6a941c07aa90ecd77482baaf4160bf851a",
+    "CaMRA/navigation/scripts/run_nav043_measured90.py": "9a7ede0846bed5aff39a6b41f1550e90b00b08891d98d1e6a2cf0b1fd7cb95ca",
+    "CaMRA/navigation/scripts/run_nav043_motion_probe.py": "306bd8bea9c30ac5a184952f0aa515ec66cf8f6b27c3e440ab0b61959a7537c8",
+    "CaMRA/navigation/scripts/run_nav043_motion_probe_recovery_v2.py": "f1260b157cb820f5fcab92b672c682cc75818cb8db45230c92360d20827621cb",
+    "CaMRA/navigation/scripts/run_nav043_reference90.py": "c1db96139e4b1ceaf81e740cca9e6f3c3fd13dd353ba9225442fedcbcf06486b",
+    "CaMRA/navigation/scripts/run_nav043_tiger12_pair.py": "797209ab7245d3a558dfeb1f6524d796061f48eaf3d561dc99bffe1719b9dde3",
+    "CaMRA/navigation/scripts/run_nav043_tiger12_pair_l40.py": "da2cd31dee6d04c29188fb45eed22fcb75f0e2099274e3fac32bcf424e82f36d",
+    "CaMRA/navigation/scripts/run_nav043_timeout.py": "dbfa92ab39fa0c293a373d5716eea91777f329512762f5cf219a8fe6d037215f",
+    "CaMRA/navigation/scripts/run_nav045_clean.py": "09d8c9ca68be2048668bfb70b10ecc968a0383bc799ee1ab6107db6e941f814c",
+    "CaMRA/navigation/scripts/run_nav066_decision_validation.py": "78865aba2870adb61d645e554a65c0081dfd14692de99db81c9a0e9a3ba10eea",
+    "CaMRA/navigation/scripts/run_nav067_remaining_recovery_v2.py": "35bf297b7a19decc0504216203c8dffaa3605d746cedc3103f5008954a76fc41",
+    "CaMRA/navigation/scripts/run_nav067_remaining_validation.py": "a52b56df9a82102c52cd9d6c05ad3c9cf24b62bef421e475e39b8fd709e7ddf2",
+    "CaMRA/navigation/scripts/run_round14a2.py": "6ade1bc09a0c945988c34308d2b83576c2768bdb07181a6f9262235443711e60",
+    "CaMRA/navigation/scripts/run_smoke_training.py": "c706958ee556de208ac7154d8ab5600fb18cd4bb1ab161b84c7dbff335428b5b",
+    "CaMRA/navigation/scripts/t_build_r13_prereg.py": "a1da8193777e2d199ffdb5ecfe971a3209cc7a6c1387d9407345ca8da9625398",
+    "CaMRA/navigation/scripts/t_build_r14_prereg.py": "761a8579f685b122432395647676424ae57410dd4b878a5741ead3d16a4ba391",
+    "CaMRA/navigation/scripts/t_build_ref_t45.py": "bc2f063ade0687e16535fd388be6668009fb4682c0f58e6a333713de31a78006",
+    "CaMRA/navigation/scripts/t_gate_r14_min_recursion.py": "745c2f57268b3105d4b10eca33d92f100cfae7adbbf5de7269d27b1f74e74294",
+    "CaMRA/navigation/scripts/t_gate_r14_min_recursion_v2.py": "ad78d065c4f69d87e239ac93e4faf820b4b05afc403e0891fe9e4ba8d2d2b26a",
+    "CaMRA/navigation/scripts/t_probe_r12_arrivals.py": "84142eb2c0d6393e500fedb84f3cbbedcfe4e90af8ebfbd50166ff285fc77d51",
+    "CaMRA/navigation/scripts/t_probe_well_reach.py": "c264ed3341eb5644c064342fe35d4490f14c42e0f8a973da1d627b0386882809",
+    "CaMRA/navigation/scripts/t_scale_audit.py": "54b747d23779f190e3f76e9a088247cc0323eb9e56b9791f6705c63f644d8c1a",
+    "CaMRA/navigation/scripts/train_formal.py": "c3e4fa84a4c2e4622bcec3cb0e17b4cf4e95b814aec760fae75d530d5742e0d9",
+    "CaMRA/navigation/scripts/train_nominal.py": "ddb7274a262a8e4fd816b98add6c16847f630bf2a597b7f9cf8c0cd5f7912c9a",
+    "CaMRA/navigation/scripts/verify_action_init_fix.py": "9d96d2d1380294bf0d22000e90d34cb1a2f464dcc17a6e04fa00c775273e4e81",
+    "CaMRA/navigation/scripts/verify_nav064_terminal_tail.py": "ac45e52ff6ea93355b000f6f1dc0ddd741dfe5841019a65acb5f46c908b9ead7",
+    "CaMRA/navigation/src/camra_navigation/__init__.py": "2ac9ea55fc3e4e3927f2fb8b7ae7a77453c9ad1f499105be4632d7051dfd4098",
+    "CaMRA/navigation/src/camra_navigation/algorithm/__init__.py": "fe54134928610888966883462dbc307c8f7893fedb1be8447951b340a6a4cd4b",
+    "CaMRA/navigation/src/camra_navigation/algorithm/deployment_oracle.py": "551eabf6c9593611ceafbbf7560cf9738b1a08db6b065d801b6a2961e802d01a",
+    "CaMRA/navigation/src/camra_navigation/algorithm/networks.py": "28a32e86b761ece0e620d679fbff9c84081b0c7f4d14dd5ee580bde3c834cfba",
+    "CaMRA/navigation/src/camra_navigation/algorithm/policy_prior.py": "e6f6d03a5c4e97d9285d7f9f7a96caf4677d5351ed8bd78100e30591987d35e5",
+    "CaMRA/navigation/src/camra_navigation/algorithm/ppo.py": "63e20e1d457e13a8e1037a5814972cff63fa10c090f3203904bd6a26eba5bbd3",
+    "CaMRA/navigation/src/camra_navigation/algorithm/stability.py": "46840dd6c9b8b33a41f91b334a873b9c6309a334599722fc642d51b80944846b",
+    "CaMRA/navigation/src/camra_navigation/algorithm/storage.py": "4778eabd3920b779ab7543fa62e5d12e25c3fe3a1e0f1d29a5d0d7741d746953",
+    "CaMRA/navigation/src/camra_navigation/algorithm/targets.py": "555f8a31d55de785862391420582fd81014325554165322a35d1c7c9a7cda15d",
+    "CaMRA/navigation/src/camra_navigation/algorithm/validation.py": "b35e448b4855b29b7bde8c069addf2508895ab923b81979b5a7c2644fbb4842f",
+    "CaMRA/navigation/src/camra_navigation/budget/__init__.py": "2478819eaced9c56e4503c29dbbde77da35f7119bbb9120c29fac556d4fee444",
+    "CaMRA/navigation/src/camra_navigation/budget/accounting.py": "daa2ba9b363aeeaccec382a708022e0c4012a0858727d6f7289661db9cc34444",
+    "CaMRA/navigation/src/camra_navigation/budget/guarded.py": "9051d60b2affabcd842f7ce0688c120b3a613c0b1e106a432b4045553a177b7e",
+    "CaMRA/navigation/src/camra_navigation/budget/search.py": "9277418b2d4669a8e1f8a8faac3b8f8b251ea787872829561bfcc97b993b14af",
+    "CaMRA/navigation/src/camra_navigation/control/__init__.py": "90f8814371f8a50fd297fd145ab970362ca1273a93cb25c11fc1e3b8c9d26cfc",
+    "CaMRA/navigation/src/camra_navigation/control/v2_policy.py": "224cb2800d2106d21249b8ecd74eedab807c3319253f3618dfe9152328338736",
+    "CaMRA/navigation/src/camra_navigation/control/velocity_bridge.py": "396723e36cbc436de3d1029ccb6181f04695319903147d24891ce8e228c123e3",
+    "CaMRA/navigation/src/camra_navigation/costs.py": "e8fb432fdf116fd83e4a948e7c950cad573062ad5a87c7af0cedf6aae2a9b323",
+    "CaMRA/navigation/src/camra_navigation/envs/__init__.py": "c169ca558e1f1a82bd093eddc160744b75e8d2df8829745e2e25a2aea05bbd9c",
+    "CaMRA/navigation/src/camra_navigation/envs/clean_v2.py": "848ca77b45772e64bd7ae11275e7e7cfce78f6f3e1247d9d1f3b01b7e90bd859",
+    "CaMRA/navigation/src/camra_navigation/envs/clean_v3.py": "2dc118aa351fa8e97858f485d1776ecbfa52eade0746a5f8df191960ab975b09",
+    "CaMRA/navigation/src/camra_navigation/envs/controlled_cases_v1.py": "87c17facf1d746dd044c5da4a8894fc5cb177a0c70892795b41d03be909fa7f7",
+    "CaMRA/navigation/src/camra_navigation/envs/controlled_terrain_v2.py": "353eceab6a71a7d8da3b2dab7d0351b276a88b512dee5d442ad51c11fb496d56",
+    "CaMRA/navigation/src/camra_navigation/envs/horizon90.py": "a43fc342642cccdd1190453df715a94b641c7dbc460eeaee84a045dd32ba2aaa",
+    "CaMRA/navigation/src/camra_navigation/envs/motion_capture_v1.py": "b56b7d90c29af26e3dbe919fc78eeb89ae9b6f5332f55554964dfef52e7851d3",
+    "CaMRA/navigation/src/camra_navigation/envs/motion_capture_v2.py": "26ef0f5b765eb035db033a45fd527750cfbf2a21f6480206c9bf21ec58455f6b",
+    "CaMRA/navigation/src/camra_navigation/envs/nominal.py": "b20bebeb1e3e45a426b977cd8d253d8ae0b8e826008a550c7c06e324356cb922",
+    "CaMRA/navigation/src/camra_navigation/envs/physical.py": "4bd32e74d7584dc612c2cb40ff39941be8f914d80f4ebff70fc0d866678abbea",
+    "CaMRA/navigation/src/camra_navigation/envs/physical_v2.py": "c04249573fd15f89751d1dd20aa9e35c94fbce88278d41e2d437854b25afba07",
+    "CaMRA/navigation/src/camra_navigation/envs/simulation_clock_v2.py": "d46f17cb9311e57b14d8391b335f191d4a1265a2fcb844ef9c9c8bd1cb0ad66d",
+    "CaMRA/navigation/src/camra_navigation/envs/vector.py": "7c1cdf901bc8cc6d51de0283c6564e734ab004977f672c7e94cf16badac99357",
+    "CaMRA/navigation/src/camra_navigation/evaluation/__init__.py": "bf2b930f66eca529fc65da8d6dde340b0fbdd903f72d0386e686af477fbc5dbd",
+    "CaMRA/navigation/src/camra_navigation/evaluation/recorder.py": "2f18d4773c68600f0ad78ef0dd7720453bde640de1ba3f674caee7d5231049ab",
+    "CaMRA/navigation/src/camra_navigation/frames.py": "f81fc8690bf825bd5b598f71c0c279fb5ac075f00922815ad94e6cb948f4da23",
+    "CaMRA/navigation/src/camra_navigation/horizon.py": "a2966718d335d6fc1081e335bf49101ef955d43956dec599d3c1b876467175e0",
+    "CaMRA/navigation/src/camra_navigation/maps/__init__.py": "e3c83783e6ef71d608e44c2fc1888fd19dd7f2e3813501980f16d0a668cc6130",
+    "CaMRA/navigation/src/camra_navigation/maps/feasibility.py": "f6b1ea8747a47efaff2ae0ee9fd2b49f279d37f7860f5d9d127d7c1ee758e2f4",
+    "CaMRA/navigation/src/camra_navigation/maps/generator.py": "dc9b336e3cabe57f0a392c8f60f896ff621b25eda2f743ecde107912d633547a",
+    "CaMRA/navigation/src/camra_navigation/maps/geometry.py": "1218b7aaa80a577befbd6157423c75fc7b987d17884af0e66b8c109edbab952e",
+    "CaMRA/navigation/src/camra_navigation/maps/scene_adapter.py": "a72fd7fdb5de0ac897442661ff77f85da726d1cddb4975f4ef1bb97cd0c238b7",
+    "CaMRA/navigation/src/camra_navigation/motion_state.py": "f2264ae6e599b956f48bf29d9f6d3586023e9cee6d62a657e9f64f7c27cb0b6c",
+    "CaMRA/navigation/src/camra_navigation/observation.py": "c00d4be40bea875c9371a70458aa3e4c22f179d3474f8916ffa2311e17ae89ef",
+    "CaMRA/navigation/src/camra_navigation/runs.py": "f835a345bc34a8bf952b3f1f3e756ab5c3f8e38632757703b15a7672e6481810"
+  },
+  "models": [
+    {
+      "variant": "uncalibrated",
+      "seed": 2,
+      "run_id": "nav064_terminal_tail_v1_uncalibrated_s2",
+      "checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_guarded_refit_v4/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "checkpoint_sha256": "da13e365ac06f7638657d89e95cece3df93ebc010888df60d4a87e1e9891e24b",
+      "update_idx": 299,
+      "state_dict_sha256": {
+        "policy": "830b2dfcbcf70c1ff6731c4d42d8aac4c93762eccc6acdc84a672ccf94e41606",
+        "critic_cost": "3772a4a69e83ea186bd598c5de4262cec8650eb8e869471d4cbf4000b4e7a499",
+        "critic_reach": "30bd324b0eb73c4acfdcbb25c8e411b90c523b45a0f6c055963e30cccd2838d0"
+      },
+      "action_replay": {
+        "count": 6770,
+        "max_abs_error": 8.940696716308594e-08
+      },
+      "source_checkpoint": "/pub/data/caohy/work/camra_navigation/nav064_terminal_tail_v1_uncalibrated_s2/state.pt",
+      "source_checkpoint_sha256": "d6142c8d97f89a880223bb28318dd35329b14c116e83c20cb1dd2af4e4887785",
+      "refit_updates": 90,
+      "refit_pin": "c971caacec4ce84280028d3256258fb284bb54bddd7a49ebf1824bdf1241cc25",
+      "parent_refit_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_refit_v1/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_refit_checkpoint_sha256": "f5b0b4e6aaa0792eacd649bd99231060549e300ab01189d060728f2fe13f59a3",
+      "additional_refit_updates": 10,
+      "saved_refit_pin": "a6fe42eb12e94fa857af86702a8b617d2a93d02561e763620d887178afc4705f",
+      "parent_boundary_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_saved_refit_v2/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_boundary_checkpoint_sha256": "9ffc0696736737ba582a9be892f27d4804401cfdcecc67e5a24280a596b6e5ba",
+      "boundary_refit_pin": "1071c5699879005e22ba82226d45db45fe8e4c7f18ecee7c685164b425f643f6",
+      "boundary_refit_updates": 0,
+      "parent_guarded_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_boundary_refit_v3/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_guarded_checkpoint_sha256": "34b8bfad74b5c1cf19d3bf575fcf91731a7e1e7bd487c9dc742445ec337782ab",
+      "guarded_refit_updates": 0,
+      "guarded_refit_pin": "0c25e6a3bcabf5cae14a428b4786147521130ced657d2b6220ff065e9fcb2d5c"
+    },
+    {
+      "variant": "full",
+      "seed": 0,
+      "run_id": "nav064_terminal_tail_v1_full_s0",
+      "checkpoint": "/pub/data/caohy/work/camra_navigation/nav064_terminal_tail_v1_full_s0/state.pt",
+      "checkpoint_sha256": "f668111574ac03bb1f39e3e5cef79af645daf30c1fab6ffeda39c5832f204dfa",
+      "update_idx": 299,
+      "state_dict_sha256": {
+        "policy": "f43a4589faef70a34b4511f1eaa0ea7ea64f7e4408c6ad2119f72e0503f83298",
+        "critic_cost": "aeb2bf082df37d3162df96c7440c7478e533d86f5e2784444a18bb6e899b7dd5",
+        "critic_reach": "48e3e2348e4d468cbe5a6942e3fea7dd6b57ef9ba40d221113eec63a7fba2bd6"
+      },
+      "action_replay": {
+        "count": 6793,
+        "max_abs_error": 8.940696716308594e-08
+      }
+    }
+  ],
+  "controller": {
+    "id": "camra_go2_velocity_it2999_v2",
+    "bundle": "/pub/data/caohy/camra_bundles/frozen/camra_go2_velocity_it2999_v2",
+    "bundle_tree_sha256": "d0f0ec3cf0dc56bf7943ff0f7853483123eb82497476b9a5786d5f17a1954d1f",
+    "checkpoint_sha256": "1c8f5aad38c2b763c7bceeda66d9a8f9e95eb463a358d768001868430f95efc9",
+    "policy_entry": "exported/policy.pt (RecursiveScriptModule, 45 -> 12)"
+  },
+  "split": "final_clean",
+  "maps": [
+    {
+      "level": "L1_empty",
+      "seed": 5001,
+      "map_id": "l1_empty-s5001",
+      "geometry_hash": "7e1f905aaf1c5a3e8c9cb7d86f708644ee114c61aa4393c4938133eaf8a3a2f4",
+      "layout_hash": "ad790aa234c28862764e716caaf949b890b300453382e48b55d645d7e377506b",
+      "spec": {
+        "map_id": "l1_empty-s5001",
+        "level": "L1_empty",
+        "seed": 5001,
+        "extent": [
+          -11.0,
+          11.0,
+          -3.8,
+          3.8
+        ],
+        "start": [
+          -7.0,
+          0.49681185035543984
+        ],
+        "start_yaw": -0.00203690870852654,
+        "goal": [
+          7.0,
+          -0.4884976313842353
+        ],
+        "islands": [],
+        "design_version": "1.0.2"
+      },
+      "scene": {
+        "map_id": "l1_empty-s5001",
+        "level": "L1_empty",
+        "seed": 5001,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          0.49681185035543984
+        ],
+        "robot_spawn_yaw_rad": -0.00203690870852654,
+        "island_boxes": [],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              9.6
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              9.6
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -4.3
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              4.3
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -6.0,
+            15.0
+          ],
+          [
+            -4.5,
+            15.0
+          ],
+          [
+            -3.0,
+            15.0
+          ],
+          [
+            -1.5,
+            15.0
+          ],
+          [
+            0.0,
+            15.0
+          ],
+          [
+            1.5,
+            15.0
+          ],
+          [
+            3.0,
+            15.0
+          ],
+          [
+            4.5,
+            15.0
+          ]
+        ],
+        "env_spacing_m": 25.0,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "reference_nominal_J": 341.70967230249676
+    },
+    {
+      "level": "L1_empty",
+      "seed": 5002,
+      "map_id": "l1_empty-s5002",
+      "geometry_hash": "96e2699f0d437ef4d7a2a07431bb28e8b554c24d9143a83b008e76c89d253c9f",
+      "layout_hash": "ad790aa234c28862764e716caaf949b890b300453382e48b55d645d7e377506b",
+      "spec": {
+        "map_id": "l1_empty-s5002",
+        "level": "L1_empty",
+        "seed": 5002,
+        "extent": [
+          -11.0,
+          11.0,
+          -3.8,
+          3.8
+        ],
+        "start": [
+          -7.0,
+          0.038322609193860435
+        ],
+        "start_yaw": 0.037080023134395,
+        "goal": [
+          7.0,
+          0.4633977458370605
+        ],
+        "islands": [],
+        "design_version": "1.0.2"
+      },
+      "scene": {
+        "map_id": "l1_empty-s5002",
+        "level": "L1_empty",
+        "seed": 5002,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          0.038322609193860435
+        ],
+        "robot_spawn_yaw_rad": 0.037080023134395,
+        "island_boxes": [],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              9.6
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              9.6
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -4.3
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              4.3
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -6.0,
+            15.0
+          ],
+          [
+            -4.5,
+            15.0
+          ],
+          [
+            -3.0,
+            15.0
+          ],
+          [
+            -1.5,
+            15.0
+          ],
+          [
+            0.0,
+            15.0
+          ],
+          [
+            1.5,
+            15.0
+          ],
+          [
+            3.0,
+            15.0
+          ],
+          [
+            4.5,
+            15.0
+          ]
+        ],
+        "env_spacing_m": 25.0,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "reference_nominal_J": 340.38265018324876
+    },
+    {
+      "level": "L2_single_detour",
+      "seed": 5001,
+      "map_id": "l2_single_detour-s5001",
+      "geometry_hash": "81f250edff0aadcf843794aa66442d4e46227da4c1b6d4bac4841587f800ceae",
+      "layout_hash": "782a99ba98adf445c9c25dc5bd1e792999212fa7b9ad98a9bd424827fcdae9f6",
+      "spec": {
+        "map_id": "l2_single_detour-s5001",
+        "level": "L2_single_detour",
+        "seed": 5001,
+        "extent": [
+          -11.0,
+          11.0,
+          -8.2,
+          8.2
+        ],
+        "start": [
+          -7.0,
+          0.16687422867249835
+        ],
+        "start_yaw": -0.03307678727878778,
+        "goal": [
+          7.0,
+          0.12236539520717338
+        ],
+        "islands": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 2.0,
+            "depth": 2.0,
+            "yaw": 0.0
+          }
+        ],
+        "design_version": "1.0.2"
+      },
+      "scene": {
+        "map_id": "l2_single_detour-s5001",
+        "level": "L2_single_detour",
+        "seed": 5001,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          0.16687422867249835
+        ],
+        "robot_spawn_yaw_rad": -0.03307678727878778,
+        "island_boxes": [
+          {
+            "name": "island_0",
+            "center_xy": [
+              0.0,
+              0.0
+            ],
+            "size_xy": [
+              2.0,
+              2.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              18.4
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              18.4
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -8.7
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              8.7
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -5.25,
+            15.0
+          ],
+          [
+            -3.75,
+            15.0
+          ],
+          [
+            -2.25,
+            15.0
+          ],
+          [
+            -0.75,
+            15.0
+          ],
+          [
+            0.75,
+            15.0
+          ],
+          [
+            2.25,
+            15.0
+          ],
+          [
+            3.75,
+            15.0
+          ]
+        ],
+        "env_spacing_m": 25.0,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "reference_nominal_J": 488.9424272946506
+    },
+    {
+      "level": "L2_single_detour",
+      "seed": 5002,
+      "map_id": "l2_single_detour-s5002",
+      "geometry_hash": "9ad5ac57afcc5db8724f29ce37694b877f2bad40f6937efaade9a53a46ac09a4",
+      "layout_hash": "782a99ba98adf445c9c25dc5bd1e792999212fa7b9ad98a9bd424827fcdae9f6",
+      "spec": {
+        "map_id": "l2_single_detour-s5002",
+        "level": "L2_single_detour",
+        "seed": 5002,
+        "extent": [
+          -11.0,
+          11.0,
+          -8.2,
+          8.2
+        ],
+        "start": [
+          -7.0,
+          0.3677240150066451
+        ],
+        "start_yaw": 0.04778039077392196,
+        "goal": [
+          7.0,
+          0.1941159150745807
+        ],
+        "islands": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 2.0,
+            "depth": 2.0,
+            "yaw": 0.0
+          }
+        ],
+        "design_version": "1.0.2"
+      },
+      "scene": {
+        "map_id": "l2_single_detour-s5002",
+        "level": "L2_single_detour",
+        "seed": 5002,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          0.3677240150066451
+        ],
+        "robot_spawn_yaw_rad": 0.04778039077392196,
+        "island_boxes": [
+          {
+            "name": "island_0",
+            "center_xy": [
+              0.0,
+              0.0
+            ],
+            "size_xy": [
+              2.0,
+              2.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              18.4
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              18.4
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -8.7
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              8.7
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -5.25,
+            15.0
+          ],
+          [
+            -3.75,
+            15.0
+          ],
+          [
+            -2.25,
+            15.0
+          ],
+          [
+            -0.75,
+            15.0
+          ],
+          [
+            0.75,
+            15.0
+          ],
+          [
+            2.25,
+            15.0
+          ],
+          [
+            3.75,
+            15.0
+          ]
+        ],
+        "env_spacing_m": 25.0,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "reference_nominal_J": 482.1070526515192
+    },
+    {
+      "level": "L3_multi_path",
+      "seed": 5001,
+      "map_id": "l3_multi_path-s5001",
+      "geometry_hash": "e12ce64b6bf78c34d5b27da9597ddb368904d16f333daf7b2ab36c1a16f8c2ef",
+      "layout_hash": "dc7ed33091fe654b7820b9e919a236abf4be89277318bafcfde4b032e3cdbf30",
+      "spec": {
+        "map_id": "l3_multi_path-s5001",
+        "level": "L3_multi_path",
+        "seed": 5001,
+        "extent": [
+          -10.5,
+          10.5,
+          -11.75,
+          11.75
+        ],
+        "start": [
+          -7.0,
+          0.16723540184805818
+        ],
+        "start_yaw": 0.003983193360203155,
+        "goal": [
+          7.0,
+          -0.1123121402107079
+        ],
+        "islands": [
+          {
+            "x": 0.0,
+            "y": 4.125,
+            "width": 1.2,
+            "depth": 1.25,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": -4.125,
+            "width": 1.2,
+            "depth": 1.25,
+            "yaw": 0.0
+          }
+        ],
+        "design_version": "1.0.2"
+      },
+      "scene": {
+        "map_id": "l3_multi_path-s5001",
+        "level": "L3_multi_path",
+        "seed": 5001,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          0.16723540184805818
+        ],
+        "robot_spawn_yaw_rad": 0.003983193360203155,
+        "island_boxes": [
+          {
+            "name": "island_0",
+            "center_xy": [
+              0.0,
+              4.125
+            ],
+            "size_xy": [
+              1.2,
+              1.25
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "island_1",
+            "center_xy": [
+              0.0,
+              -4.125
+            ],
+            "size_xy": [
+              1.2,
+              1.25
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.0,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              25.5
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.0,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              25.5
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -12.25
+            ],
+            "size_xy": [
+              23.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              12.25
+            ],
+            "size_xy": [
+              23.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -4.5,
+            15.75
+          ],
+          [
+            -3.0,
+            15.75
+          ],
+          [
+            -1.5,
+            15.75
+          ],
+          [
+            0.0,
+            15.75
+          ],
+          [
+            1.5,
+            15.75
+          ],
+          [
+            3.0,
+            15.75
+          ]
+        ],
+        "env_spacing_m": 26.5,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "reference_nominal_J": 341.99206641894057
+    },
+    {
+      "level": "L3_multi_path",
+      "seed": 5002,
+      "map_id": "l3_multi_path-s5002",
+      "geometry_hash": "44d7a1b2e6a6c0fe9867355363ad929aeff3d70a28b5506fb91aaac5cf176f9c",
+      "layout_hash": "dc7ed33091fe654b7820b9e919a236abf4be89277318bafcfde4b032e3cdbf30",
+      "spec": {
+        "map_id": "l3_multi_path-s5002",
+        "level": "L3_multi_path",
+        "seed": 5002,
+        "extent": [
+          -10.5,
+          10.5,
+          -11.75,
+          11.75
+        ],
+        "start": [
+          -7.0,
+          -0.3486327023492384
+        ],
+        "start_yaw": 0.020271236553775843,
+        "goal": [
+          7.0,
+          -0.15762755343387802
+        ],
+        "islands": [
+          {
+            "x": 0.0,
+            "y": 4.125,
+            "width": 1.2,
+            "depth": 1.25,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": -4.125,
+            "width": 1.2,
+            "depth": 1.25,
+            "yaw": 0.0
+          }
+        ],
+        "design_version": "1.0.2"
+      },
+      "scene": {
+        "map_id": "l3_multi_path-s5002",
+        "level": "L3_multi_path",
+        "seed": 5002,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          -0.3486327023492384
+        ],
+        "robot_spawn_yaw_rad": 0.020271236553775843,
+        "island_boxes": [
+          {
+            "name": "island_0",
+            "center_xy": [
+              0.0,
+              4.125
+            ],
+            "size_xy": [
+              1.2,
+              1.25
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "island_1",
+            "center_xy": [
+              0.0,
+              -4.125
+            ],
+            "size_xy": [
+              1.2,
+              1.25
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.0,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              25.5
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.0,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              25.5
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -12.25
+            ],
+            "size_xy": [
+              23.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              12.25
+            ],
+            "size_xy": [
+              23.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -4.5,
+            15.75
+          ],
+          [
+            -3.0,
+            15.75
+          ],
+          [
+            -1.5,
+            15.75
+          ],
+          [
+            0.0,
+            15.75
+          ],
+          [
+            1.5,
+            15.75
+          ],
+          [
+            3.0,
+            15.75
+          ]
+        ],
+        "env_spacing_m": 26.5,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "reference_nominal_J": 343.37607258591987
+    }
+  ],
+  "gpus": {
+    "L1_empty": {
+      "physical_gpu_index": 0,
+      "physical_gpu_uuid": "GPU-1d7d27bd-886f-125b-83d8-607339dcb9d4"
+    },
+    "L2_single_detour": {
+      "physical_gpu_index": 1,
+      "physical_gpu_uuid": "GPU-86c14d5e-f75a-182e-db8e-72bc75acaba8"
+    },
+    "L3_multi_path": {
+      "physical_gpu_index": 2,
+      "physical_gpu_uuid": "GPU-0b165b08-9911-316d-dcad-c0736772242a"
+    }
+  },
+  "asset_root": "/pub/data/caohy/unitree_model",
+  "methods": [
+    "uncalibrated",
+    "full"
+  ],
+  "modes": [
+    "common_budget",
+    "method_selected_budget"
+  ],
+  "slots": 24,
+  "profile": "clean",
+  "profile_seed": 100,
+  "warmup_s": 1,
+  "execution_horizon_s": 100.0,
+  "actor_observation_horizon_s": 45.0,
+  "common_budget": "k=1 times full-reference command program nominal J, identical for both methods",
+  "selected_budget": "Frozen guard, five initial W queries and one-slot reserve, with each method reference scale",
+  "online_budget": "positive joint mechanical work at 200 Hz from applied torque and post-step velocity",
+  "safety_scoring": "shared physical events and full frozen buffer; actor-side danger logged separately",
+  "accounting": "24 planned slots, each executed once, rejected in business denominator, infrastructure missing shown separately",
+  "resume": "inspect original output; only audit or proceed from unclaimed map applications after a recorded stop",
+  "max_calls_per_map": 82000,
+  "max_gpu_seconds_per_map": 9000,
+  "data_access": "Six clean map geometries priced before release; prior model tuning and nominal validation used separate instances."
+}

@@ -1,0 +1,295 @@
+{
+  "asset": {
+    "geometry": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/go2_asset_geometry_v1.json",
+      "sha256": "c80e73c601c9c275bc9649d7e50a1ec77e7b000b7c1d4ac2f17a815dbf8d8ff9"
+    },
+    "physics_usd": {
+      "path": "/pub/data/caohy/unitree_model/Go2/usd/configuration/go2_description_physics.usd",
+      "sha256": "43800f436b3533c869f0b7774e5c70bc4291579df70a62263f808fb1a8f05505"
+    },
+    "usd": {
+      "path": "/pub/data/caohy/unitree_model/Go2/usd/go2.usd",
+      "sha256": "fd3c8c23c97cea3208fae1ab5eeacba4ffa616fe5f1397be6c7edf4feb93f180"
+    }
+  },
+  "cal_task": "CAL-023",
+  "code": {
+    "files": {
+      "scripts/audit_all_splits.py": "baf0d5043527c82b913c05714b3702c46fad9200f25764582bbfa6e2af48e005",
+      "scripts/build_data_lock.py": "46d6a1329cbb9f45d15e7f8d371a98ab565ab1844cc9801170f5e7523ea47ad2",
+      "scripts/build_delivery_bundle.py": "39fa98e2d113a03538e3c902b393c1e9834492de2e2f4f10f9b1aa3a847510ac",
+      "scripts/build_footprint.py": "e1c29914bdc9f4920bf095374db574619a63ac9c1cf21d521cc5c314757283ef",
+      "scripts/build_near_obstacle_maps.py": "fe4f3cb76119241e1648cbbb9b245f9386bf81c0731445de3d15256e4d2fec8a",
+      "scripts/build_trial_lists.py": "bf800ab1b8b12bfa4f6c4e756ab922eebaeb275c4cd4bb4f73168943e2b76491",
+      "scripts/check_collection.py": "7d3cbbcab2b0f9b3306e89825d4d0396696ce25e6f65a89b483565f0832e10ab",
+      "scripts/check_data_lock.py": "a930dfb191738dab426be8ecc0ecfd125cbfb52a9345fb65fb629ecf74e9902b",
+      "scripts/check_footprint.py": "83719636410dd2dab6113083abddf4ac803a7682c80d1e5c104604255f37dcd1",
+      "scripts/check_meter.py": "89684c21dad5943a78f7f56d62ab26d0b140b282414578afd5322cb1fd73e895",
+      "scripts/check_profiles.py": "44a6daf2a5d1fee379f23e495d7183d73250d7eb7172748a7c342c68ca8d6c37",
+      "scripts/check_step_cost.py": "c6c5a9f740ce61315903d8688f8aafaa09feec5f0368a0b790d76ad284d63813",
+      "scripts/collect_trials.py": "48f944aaaed84fb5320b3b1b0770d7f5cd374995941245047236386e4d905139",
+      "scripts/demo_nominal.py": "b2eee9b27e0d1f95ea3f3fcd41f3c5437533b365ecd4af91a0e225411d731028",
+      "scripts/evaluate_heldout.py": "1741510cc85514d1c6b4daa47a88d9ec3e71695e8691514d83dd74ea51025b00",
+      "scripts/evaluate_near_obstacle.py": "97278e797ef1963352d8989ef4e0b51f7deebc841aa8de1c676687a975e8c59f",
+      "scripts/extract_asset_geometry.py": "f83fa8c32d9c16c6ff3497ba840636564779724b6039a89badd4457a3176f3b7",
+      "scripts/fault_injection_check.py": "2be1b3724a67ebab4d3ed69eb60a8d9bf52a4e0ab399ab1cbcd61db7ccf3eec3",
+      "scripts/fit_margins.py": "0b5af2298b152fdeea9e5bd17e60d021079cc5c02db273c03bd90157fc84c49b",
+      "scripts/fit_power_model.py": "f7dfed4e3040f252f9a0903b706ac937594775fd8d2d2e03b8c4e1791ff1578a",
+      "scripts/merge_profile_checks.py": "6e540ddbf4cbd2b88f9ab33d0c36e5b95f1218b838c1da753c61b57e109ab29b",
+      "scripts/recompute_errors.py": "951fe837ced8c76aaed6744b1cf3ec10bee0a21ed1dddd2f5acc8a8778664ee3",
+      "scripts/validate_protocol.py": "0268b40b653645ca061b566faa3741a3fef2cbb7eef59af7854e18892535130c",
+      "scripts/verify_delivery_bundle.py": "e68ae0d153a0a9f0107457349aa70d8a3c185ec31767c0f87a3a11efd94efde5",
+      "scripts/verify_meter_runs.py": "6f12cf00a8607a2534d6061a21f002ae2c2eda20ccbcfd31c8a1b52d3961e4b0",
+      "sim/__init__.py": "47271bcd632cc6a6abb2874385cb672291074a582fd57832620a8587a00f4e48",
+      "sim/batch_program.py": "ae2a9cda4ebf15b354c691044a57c87f2786b88a38bc072b7a0a02edfd0b3bb2",
+      "sim/obstacles_sim.py": "7d182dc52e7456f2e126258fa95289267fa0b35c5cdb7a5866d9df756835ba4c",
+      "sim/profiles_sim.py": "a0604b1b93153ce5dde212963d916f909f8f9e47739507264649afa31ecd3d29",
+      "sim/recorder.py": "daae4fcaa2af519b4f3bfb3c6cdfa8997bc5693f046d1678240c0bb58068f007",
+      "src/camra_calibration/__init__.py": "97732d4e73992d8f98fde2fe9b3c27b6ca89c42b49aac46423b1f511195dee48",
+      "src/camra_calibration/__main__.py": "e0930aeba5a3e2e2d94ca6c5fac4f72c0c4eb2be9bba283becf98e909091471c",
+      "src/camra_calibration/cli.py": "a9c56550dacde3dd6759146fa36ac2b26c4ed7e1fe4f0e6ab5f93f0a9992b283",
+      "src/camra_calibration/commands.py": "17d9614317ec4c9e59592ddc94c4f82722f7809a1c91f506e4f438594fe352ad",
+      "src/camra_calibration/config.py": "852a3c7efc9bef03f0d5399cd89ed9f6d967865c89b94e1e7b82baf8869f89d7",
+      "src/camra_calibration/coverage.py": "519dcd51b9c73022fd1651b2f9705572967c8520fb4ce731423f5e17bf42b7f1",
+      "src/camra_calibration/energy.py": "376ac0ec407994db720176a175c7e0a0ef6639056a3ef284012185acd9a6d0ce",
+      "src/camra_calibration/footprint.py": "732808b4768a7405371ff9c8e5ec48feea2d1ce49e407008b0e8240282e1ae49",
+      "src/camra_calibration/geometry.py": "847b4dfed13d36a7b8bb7cc974bdad5e004eb313a03db400372ae10995e26c49",
+      "src/camra_calibration/inspect.py": "66b8da0b4b3bdfca3382b55107207c90644d2b01282c3987622f3a0eead0033d",
+      "src/camra_calibration/lock.py": "2517b8bf769d05b8140e40a0ed93b397f0395f12c9f2dd559455cd392729290a",
+      "src/camra_calibration/manifest.py": "73296120c16eabc076397f0814a3f18bbb78f47870b126b2983c1af1180e6d5c",
+      "src/camra_calibration/margins.py": "9b2183e37e0f97cff18cd528254dbdf09d4467099e4a2bb672382a83057fcb1b",
+      "src/camra_calibration/near_obstacle.py": "f3912abccd60a4e4803dbfdb01580e3a5b5675e133e9596b28066c3dd1eff5fc",
+      "src/camra_calibration/nominal.py": "a620a49ae8673fbc28fbddfe2ec6108a60880772f1894bd34640336f464cb6e4",
+      "src/camra_calibration/obstacles.py": "e9b979e2bbd76bfaadf35b60e603299075b1a0547131d503089ca1b8d88cbe11",
+      "src/camra_calibration/pairing.py": "f536fa494db036d8d134321e0d099f5d7a1c589fd7678c24d5f71cabdc969321",
+      "src/camra_calibration/power.py": "e7fe335977af297711573d4246455ac8ee7e6b233af1ca9d90e2d2e81c7670cb",
+      "src/camra_calibration/profiles.py": "faef4a7ce0b6f6bdad18513daa70f3dcf549a88c03f0f696787030b0d22f6b1e",
+      "src/camra_calibration/protocol.py": "b36b09fa7a24c4a13b5c203705e2d4b9cd37036a9580bf25da4ab9f54840bd92",
+      "src/camra_calibration/step_cost.py": "e0e4141248cee6b4ea2022340662478cce0ac00114c4f640f30b691d89ab9a06",
+      "src/camra_calibration/store.py": "2ef2baa3471e514250816b186c5417831d92e2cc382ea5d220d1dd44403c8077",
+      "src/camra_calibration/timeline.py": "624a208f49186e82d15be37803b03cf51838b08a27fda653096cbe50869a17f7",
+      "src/camra_calibration/trials.py": "42630b24794ceec0f68ad39618afa3cd6d3590bdbdaa7712a4ae2aa2288c56ee"
+    },
+    "tree_sha256": "ff6631def88013a0b0b7da40b102841109335ae8d22e276ae1a8361a1987efcd"
+  },
+  "collection_rules": {
+    "formal_splits": [
+      "calibration",
+      "heldout",
+      "near_obstacle"
+    ],
+    "map_gated": [
+      "near_obstacle"
+    ],
+    "margin_gated": [
+      "heldout",
+      "near_obstacle"
+    ],
+    "no_overwrite_formal": true,
+    "order": [
+      "calibration",
+      "heldout",
+      "near_obstacle"
+    ],
+    "retry_policy": "数据损坏/中断只允许改名为 DONE.interrupted_* 后以新 attempt 重采，保留全部 attempt 与旧产物",
+    "tuning_ban": "heldout / near_obstacle 在 margin 冻结前不得采集；不得用其结果选模型、改协议或改 margin"
+  },
+  "created_at": "2026-11-05T05:47:01+00:00",
+  "footprint": {
+    "content_sha256": "a11a3572d61be81a8eac9fe10fe203069f2b61d5555510335e6853aff42199ab",
+    "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/footprint_v1.json",
+    "sha256": "edff8978ff89467b6b532ce9f695603f4aea038df1b57a5393791436d7067726"
+  },
+  "margins": {
+    "content_sha256": "dd76972dd49fc8d078982c73c5bcb6c6e3eaa5fe1dc89281866b3801d538b5ec",
+    "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/margins_v1.json",
+    "sha256": "2be77607b31c2fa5577d861ca4c6842caf6ed1fb7704abd284d65e01855e1704"
+  },
+  "near_obstacle_maps": {
+    "clearance_tiers": [
+      0.05,
+      0.1,
+      0.2,
+      0.35
+    ],
+    "footprint_sha256": "a11a3572d61be81a8eac9fe10fe203069f2b61d5555510335e6853aff42199ab",
+    "n_cases": 200,
+    "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/near_obstacle_maps_v1.json",
+    "sha256": "78c0145f0ecddc71edaf2f64de7be05af3bd4d690e110b54ebaedfa6d9952ec3"
+  },
+  "power_model": {
+    "content_sha256": "bfe3b1594c08f729af78d4a22adf204ea0f96491892b98e1e0b24932f2ea1f55",
+    "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/power_model_v1.json",
+    "sha256": "e718595d1f2e1c41cdd07ce6e9d5f303649457394f2f1b0ae8b3d305f60915c6"
+  },
+  "protocol": {
+    "baseline_bound": {
+      "note": "baseline 400 条与 pilot 在该版本下采集",
+      "sha256": "16aa5ebeb24f4d0d2d7810d646b8e36f7d783d5e93efdedb5eef88432a71f2ac",
+      "version": "1.0.1"
+    },
+    "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/calibration_protocol_v1.0.2.json",
+    "sha256": "da76c72e8d0bcda1373a750b7e95778fea11290a9023c63acc7a1a68e97c711e",
+    "version": "1.0.2"
+  },
+  "purpose": "冻结正式采集的全部依赖与口径；任何一项变化都必须出新锁版本，不得就地修改。",
+  "quotas": {
+    "baseline_dev": 80,
+    "baseline_fit": 240,
+    "baseline_validate": 80,
+    "calibration": 800,
+    "heldout": 400,
+    "near_obstacle": 200,
+    "pilot": 20
+  },
+  "resource_budget": {
+    "estimate_rule": "按每次运行 32 条、单次 30 s 窗口估算，含约 90 s 启动开销",
+    "estimates": {
+      "baseline_400": "约 1.3-1.7 h",
+      "calibration_800": "约 2.7-3.4 h",
+      "heldout_400": "约 1.3-1.7 h",
+      "near_obstacle_200": "约 0.7-0.9 h",
+      "pilot_20": "约 0.1-0.2 h（20 条，五条件）",
+      "total_1820": "约 6-8 h"
+    },
+    "measured_at": "2026-11-04",
+    "measured_on": "tiger10, 1 x A100-40GB, num_envs=32",
+    "measurement": {
+      "gpu_memory_mib": 12779,
+      "gpu_utilization_pct": 96,
+      "per_trial_steady_state_s_estimated": 12.3,
+      "physics_substeps_recorded": 6000,
+      "trials": 32,
+      "wall_seconds_including_startup": 484,
+      "window_s": 30.0
+    },
+    "parallelism": "32 envs 已验证可跑并完成 6000 物理步；提高并行度可缩短墙钟时间，未测更高档位前不得写入预算",
+    "storage": {
+      "note": "npz 压缩后约 40-50%；/pub 剩余约 1.9 TB",
+      "per_trial_mb_uncompressed": 2.9,
+      "total_1820_mb_uncompressed": 5278
+    }
+  },
+  "schema": "camra-data-lock-v1",
+  "statistical_acceptance": {
+    "calibration": {
+      "fail_action": "记录并暂停，不得改阈值或重复试验凑通过",
+      "require": [
+        "alpha 与 delta 由校准集冻结",
+        "报告 90% 分位与 95% 区间",
+        "报告 non_computable 占比"
+      ]
+    },
+    "heldout": {
+      "may_not": "不得据此反向调整 alpha/delta 或功率模型",
+      "require": [
+        "总体与 20 个 cell 的覆盖",
+        "低速度层与方向子组覆盖",
+        "95% 区间",
+        "联合覆盖单独报告"
+      ]
+    },
+    "min_complete_share_per_cell": 0.9,
+    "min_complete_share_rule": "任一 cell 的完整记录占比低于该值时，该 cell 不得进入正式结论，需回到采集或协议裁定",
+    "near_obstacle": {
+      "fail_action": "如实报告，不更换地图重试凑通过",
+      "require": [
+        "200 条全部保留",
+        "满足名义 delta 边界的子组独立列数与统计",
+        "地图与轮廓在正式采集前锁定"
+      ]
+    }
+  },
+  "statistics": {
+    "alpha_quantile": null,
+    "alpha_rule": "max(0, Q_0.90(epsilon_c))",
+    "delta_rule": "Q_0.90(epsilon_d)，非负",
+    "j_min_J": 1.0,
+    "window_s": 30.0
+  },
+  "step_cost_schema": {
+    "content_sha256": "a2a5fbc62f58dc46f44f0b88f140b148ef6dcf288a064b6ad98b7ff74ad95518",
+    "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/step_cost_schema_v1.json",
+    "sha256": "fe03749e8679c4a12c2690ce44d6128cb20409292fc2de1a4ddc9b1ea1ecd064"
+  },
+  "trial_lists": {
+    "dir": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2",
+    "files": {
+      "baseline_dev": {
+        "count": 80,
+        "path": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/baseline_dev.jsonl",
+        "quota": 80,
+        "seed_block": [
+          4240,
+          80
+        ],
+        "sha256": "cb1fa189b15e28a13390aa49d6e712249fb6a404a81c9253fd3c5e70f5e1dad4"
+      },
+      "baseline_fit": {
+        "count": 240,
+        "path": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/baseline_fit.jsonl",
+        "quota": 240,
+        "seed_block": [
+          4000,
+          240
+        ],
+        "sha256": "ee178ad3d36bb019f3ca854c3903761cd5a0dc0442c2029855bdc637146453e7"
+      },
+      "baseline_validate": {
+        "count": 80,
+        "path": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/baseline_validate.jsonl",
+        "quota": 80,
+        "seed_block": [
+          4320,
+          80
+        ],
+        "sha256": "e1d59dd5f5e38ec3f3e323f6beaaad0a4ef7413fbcf26ca7da1dd21841c63eb0"
+      },
+      "calibration": {
+        "count": 800,
+        "path": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/calibration.jsonl",
+        "quota": 800,
+        "seed_block": [
+          6000,
+          800
+        ],
+        "sha256": "f99a3b07a73fa3b7970e1b03855a40ff6e06edcf26190fb0d394c962aa629f38"
+      },
+      "heldout": {
+        "count": 400,
+        "path": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/heldout.jsonl",
+        "quota": 400,
+        "seed_block": [
+          7000,
+          400
+        ],
+        "sha256": "0b194c0f01d885f6389369cf3ffe8a203126c260c50ec275736f3de5702afe93"
+      },
+      "near_obstacle": {
+        "count": 200,
+        "path": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/near_obstacle.jsonl",
+        "quota": 200,
+        "seed_block": [
+          8000,
+          200
+        ],
+        "sha256": "882d56b49b1e2160b442a1eb65b6235d88ed8843ce8db6bf10cdba51e1c9f370"
+      },
+      "pilot": {
+        "count": 20,
+        "path": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/pilot.jsonl",
+        "quota": 20,
+        "seed_block": [
+          5100,
+          20
+        ],
+        "sha256": "c5e3083ea9cc95104b32e824a44ccd01af1d33a78ba871eb9a08e1aa4c98e7cf"
+      }
+    },
+    "lock_sha256": "d8bbe8bf6e56ce7594a06457e00f6045626969f61915ef39c5d785cffb86897c",
+    "protocol_version": "1.0.2",
+    "self_check": "pass",
+    "total_trials": 1820
+  }
+}

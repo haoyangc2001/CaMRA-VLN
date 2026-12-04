@@ -1,0 +1,10 @@
+{
+  "schema": "semantic-isaac-v1",
+  "task_id": "NC-019-corridor",
+  "map_id": "l1_empty-s5001",
+  "geometry_sha256": "7e1f905aaf1c5a3e8c9cb7d86f708644ee114c61aa4393c4938133eaf8a3a2f4",
+  "start_xy_m": [-7.0, 0.45],
+  "deadline_s": 45,
+  "endpoint": {"x_m": -5.36, "y_m": 0.45, "yaw_rad": 0.0},
+  "instruction": "Walk along the corridor toward the red marker and stop just before it."
+}

@@ -1,0 +1,16 @@
+{
+  "task": "NAV-046",
+  "status": "approved",
+  "approved_at": "2026-11-21T20:59:31+08:00",
+  "authorization": "用户确认任务46在原卡新增一次应用，跑原定六回合，两次累计最多一小时。",
+  "original_proposal_sha256": "e0db8019a7b8bc4c63c5a3657118dabedc75b4016e7d024efe73b5af6cd20abd",
+  "proposal_sha256": "f7662a6df934f26d27dd12b1aaf6a80b2f82f59eeaf360dc59b3ece54cb69303",
+  "limits": {
+    "applications": 1,
+    "episodes": 6,
+    "gpu_seconds": 3582,
+    "explicit_steps": 110000,
+    "W_queries": 0,
+    "training_updates": 0
+  }
+}

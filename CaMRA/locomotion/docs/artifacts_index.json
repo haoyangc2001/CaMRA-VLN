@@ -1,0 +1,141 @@
+{
+  "generated_by": "scripts/artifact_index.py",
+  "purpose": "path + hash index for artefacts kept outside git; no content, no credentials",
+  "config": {
+    "CAMRA_LOG_ROOT": {
+      "value": "/pub/data/caohy/logs/camra",
+      "source": "file"
+    },
+    "CAMRA_RSL_LOG_ROOT": {
+      "value": "/pub/data/caohy/logs/rsl_rl",
+      "source": "file"
+    },
+    "CAMRA_ASSET_ROOT": {
+      "value": "/pub/data/caohy/unitree_model",
+      "source": "file"
+    },
+    "CAMRA_BUNDLE_ROOT": {
+      "value": "/pub/data/caohy/camra_bundles",
+      "source": "file"
+    }
+  },
+  "entries": [
+    {
+      "id": "frozen_bundle_v2",
+      "kind": "dir",
+      "required": true,
+      "note": "delivered controller, 29 files, tree 0444/0555; reload entry point",
+      "path": "/pub/data/caohy/camra_bundles/frozen/camra_go2_velocity_it2999_v2",
+      "exists": true,
+      "tree_sha256": "8923c6fd4f05a92135a360cf0886dd47bf7bc1b9c1ca0b112b0d07bd917a47f1",
+      "files": 31,
+      "bytes": 29127046
+    },
+    {
+      "id": "frozen_bundle_v1_superseded",
+      "kind": "dir",
+      "required": false,
+      "note": "kept for the record only: generated from a dirty tree, superseded by v2",
+      "path": "/pub/data/caohy/camra_bundles/frozen/camra_go2_velocity_it2999_v1",
+      "exists": true,
+      "tree_sha256": "9cf9a07099ed195c94f68f6fb255b094edd9d1fb68b0631c2891c7c42d13cd71",
+      "files": 31,
+      "bytes": 29124660
+    },
+    {
+      "id": "candidate_bundle",
+      "kind": "dir",
+      "required": false,
+      "note": "exported JIT/ONNX + verification, input of the freeze step",
+      "path": "/pub/data/caohy/camra_bundles/candidates/r4_it2999_v1",
+      "exists": true,
+      "tree_sha256": "e3b21eb382a123d83a1bcb5509d79493000d9cbde32fd4a0d24fbe2490c8f95a",
+      "files": 6,
+      "bytes": 5454281
+    },
+    {
+      "id": "checkpoint_selected",
+      "kind": "file",
+      "required": true,
+      "note": "iteration 2999 of the round-4 run, single training seed (supplement D-1)",
+      "path": "/pub/data/caohy/logs/rsl_rl/rsl_rl/camra_go2_locomotion/2026-11-02_11-14-49_formal_s0_3000it_r4/model_2999.pt",
+      "exists": true,
+      "sha256": "1c8f5aad38c2b763c7bceeda66d9a8f9e95eb463a358d768001868430f95efc9",
+      "bytes": 4639669
+    },
+    {
+      "id": "training_run_params",
+      "kind": "file",
+      "required": true,
+      "note": "the environment config actually trained; the bundle ships a copy",
+      "path": "/pub/data/caohy/logs/rsl_rl/rsl_rl/camra_go2_locomotion/2026-11-02_11-14-49_formal_s0_3000it_r4/params/env.yaml",
+      "exists": true,
+      "sha256": "922d473cb449b2cb99c9a701b5af159f55ba3b5ee741c9327fc616f363973c44",
+      "bytes": 32299
+    },
+    {
+      "id": "assets_go2",
+      "kind": "dir",
+      "required": true,
+      "note": "robot USD + meshes; copied into the bundle as assets/Go2",
+      "path": "/pub/data/caohy/unitree_model/Go2",
+      "exists": true,
+      "tree_sha256": "bd2fcb2f235b979fbc4f929a7d35768faebc4eee7723ba3eb5337cb41d119198",
+      "files": 4,
+      "bytes": 18815207
+    },
+    {
+      "id": "raw_logs_task024",
+      "kind": "dir",
+      "required": false,
+      "note": "final-test raw episodes (10 seeds x 2 groups); not in git, thousands of files",
+      "path": "/pub/data/caohy/logs/camra/TASK-024",
+      "exists": true,
+      "tree_sha256": "8df2250af159c16afeb01f21220f9bde4c3ca5b2a2505457b8a7972d574b502d",
+      "files": 362,
+      "bytes": 662001271
+    },
+    {
+      "id": "raw_logs_task026",
+      "kind": "dir",
+      "required": false,
+      "note": "three-arm closed-loop rollout evidence",
+      "path": "/pub/data/caohy/logs/camra/TASK-026/rollout",
+      "exists": true,
+      "tree_sha256": "32ea7954eefb787fa9de43221d9ce2c3664ecf1f15860b5e93baae222eed60d3",
+      "files": 16,
+      "bytes": 10597117
+    },
+    {
+      "id": "eval_logs_task036",
+      "kind": "dir",
+      "required": false,
+      "note": "confirmatory rerun (9000 episodes) plus the seven low-speed diagnostic experiments; chapters 39-47 of the handoff notes reference these files",
+      "path": "/pub/data/caohy/logs/camra/TASK-036",
+      "exists": true,
+      "tree_sha256": "abc80636c246be54c31761fa4ccb51a574c2d8d6c0edf7c28f6fc12ef1898e6a",
+      "files": 685,
+      "bytes": 1319464243
+    },
+    {
+      "id": "protocol",
+      "kind": "file",
+      "required": true,
+      "note": "evaluation protocol fixed before training",
+      "path": "/home/caohy/repositories/Paper/CaMRA/locomotion/docs/eval_protocol.json",
+      "exists": true,
+      "sha256": "0afc2ceadf8f85111a7d56911736e89d5180fc82c92dbe41ad45d31e42676872",
+      "bytes": 9167
+    },
+    {
+      "id": "protocol_supplement",
+      "kind": "file",
+      "required": true,
+      "note": "supplement with the four decisions of TASK-030",
+      "path": "/home/caohy/repositories/Paper/CaMRA/locomotion/docs/eval_protocol_supplement_v1.0.0.md",
+      "exists": true,
+      "sha256": "f50d8b7f5ca6f815200d8fac0a6662d934f193205ea5f30de5808ed8f4cdb6f7",
+      "bytes": 6640
+    }
+  ]
+}

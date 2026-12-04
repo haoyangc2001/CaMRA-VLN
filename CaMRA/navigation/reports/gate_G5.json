@@ -1,0 +1,98 @@
+{
+  "status": "PASS_NAV045_RESEARCH_RELEASE",
+  "lock_sha256": "a669802c06b97695056fb1aa33056b00bae94a44f1488344fbaf169134284622",
+  "G4": "FAIL_WITH_STABILITY",
+  "released_split": "final_clean",
+  "NAV_065_readiness": "PROVISIONAL_RESEARCH_READY",
+  "NAV_066_scientific_verdict": "FAIL_BUDGET_EFFICIENCY",
+  "upstream_evidence": {
+    "NAV-040": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/budget_selection_rule_check.json",
+      "sha256": "749bc5254e8b7babb3b05b163e3eff9db82bd96ec39ebb2cc22bc1e9ad9840d6"
+    },
+    "NAV-041": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/budget_selection.json",
+      "sha256": "922a0826afd58f78ee2de4e819a4e0555865c6ce6713f1a2485a227f53146399"
+    },
+    "NAV-042": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav042_report_amendment_nav067_v1.json",
+      "sha256": "e56894d1e3319fb3943fc18c9941d6538fbf364b58644419237152cddd0721ae"
+    },
+    "NAV-043": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav043_tiger12_measured90_review_v1.json",
+      "sha256": "bb9f3c75d431abe52431eb4553a5f34bfad30d12868b8a80742f082b2356cb95"
+    },
+    "NAV-061": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/gate_G3_alignment_v2.json",
+      "sha256": "71b449b3316a90c90a8b589095a2d699794d87e76da9f29e6fd0fd40ab2c0961"
+    },
+    "NAV-062": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/gate_feedback_v1_attempt4.json",
+      "sha256": "0bd119d6a25c52617f6bb78e19662db7a7ce79c36a0355c1b6ad3ddd2370ffb5"
+    },
+    "NAV-063": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/gate_feedback_v1_attempt4.json",
+      "sha256": "0bd119d6a25c52617f6bb78e19662db7a7ce79c36a0355c1b6ad3ddd2370ffb5"
+    },
+    "NAV-064": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav064_terminal_tail_acceptance_v1.json",
+      "sha256": "783af5c02e6b306876972d77cd1eac1e1be5cfb74166b7a179de35e17622cfef"
+    },
+    "NAV-065": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav065_budget_decision_readiness_v2.json",
+      "sha256": "0c0143927c1aa42c368adc039aab3c531023ac064ab40f4b78bd14171f5c7526"
+    },
+    "NAV-066": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav066_efficiency_limitation_acceptance_v1.json",
+      "sha256": "c87d263eacb94741638d29e56fcd0679d0910dacdfacb373cb76776f77382505"
+    },
+    "NAV-067": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav067_engineering_acceptance_v1.json",
+      "sha256": "54da0a72821f31dffe8dd5c6c4f314430ece66fb048a6adcde3a7a570d46a530"
+    }
+  },
+  "source_count": 229,
+  "models_on_cpu": [
+    "full",
+    "uncalibrated"
+  ],
+  "validated_slots": 24,
+  "checks": [
+    "frozen sources and model roles",
+    "clean identities and split conflict",
+    "mismatched horizon rejection",
+    "output overwrite rejection",
+    "refuse unconfirmed stop, resume only unclaimed maps"
+  ],
+  "gpu_preflight": {
+    "L1_empty": {
+      "index": 0,
+      "uuid": "GPU-1d7d27bd-886f-125b-83d8-607339dcb9d4",
+      "memory_used_MiB": 0
+    },
+    "L2_single_detour": {
+      "index": 1,
+      "uuid": "GPU-86c14d5e-f75a-182e-db8e-72bc75acaba8",
+      "memory_used_MiB": 0
+    },
+    "L3_multi_path": {
+      "index": 2,
+      "uuid": "GPU-0b165b08-9911-316d-dcad-c0736772242a",
+      "memory_used_MiB": 0
+    }
+  },
+  "at": "2026-11-21T16:31:07.846131+08:00",
+  "tmux_pane": "%38",
+  "scientific_validation": false
+}

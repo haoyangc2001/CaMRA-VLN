@@ -1,0 +1,1697 @@
+{
+ "schema": "camra-training-loop-ledger-v1",
+ "task": "NAV-064",
+ "protocol": "config/training_loop_protocol_v1_1.json",
+ "status": "rootcause_confirmed_pending_optimization_direction",
+ "closing_tier_met": false,
+ "rounds": [
+  {
+   "round": 1,
+   "prereg": {
+    "path": "config/training_loop_prereg_r1.json",
+    "sha256": "49c56f93b0a3408ec3b0beea366e8c16617897beb85bb3dcb959d3f08a7bbf43"
+   },
+   "config_delta": null,
+   "closing_tier": {
+    "uncalibrated": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.6666666666666666,
+      "1": 0.6666666666666666,
+      "2": 1.0
+     },
+     "sr_median": 0.6666666666666666,
+     "sr_min": 0.6666666666666666,
+     "sr_max": 1.0,
+     "n_runs": 3
+    },
+    "full": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.6666666666666666
+     },
+     "sr_median": 0.0,
+     "sr_min": 0.0,
+     "sr_max": 0.6666666666666666,
+     "n_runs": 3
+    }
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "checkpoint": "state.pt",
+   "report": "reports/training_round_r1.json"
+  },
+  {
+   "round": 2,
+   "prereg": {
+    "path": "config/training_loop_prereg_r2.json",
+    "sha256": "623c10836a66da7483357ae69d0af7eba82513d379ec9facc26b8ce014b99e96"
+   },
+   "config_delta": "r2.0.0",
+   "closing_tier": {
+    "uncalibrated": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.0,
+      "1": 0.3333333333333333,
+      "2": 0.6666666666666666
+     },
+     "sr_median": 0.3333333333333333,
+     "sr_min": 0.0,
+     "sr_max": 0.6666666666666666,
+     "n_runs": 3
+    },
+    "full": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.5,
+      "1": 0.3333333333333333,
+      "2": 0.3333333333333333
+     },
+     "sr_median": 0.3333333333333333,
+     "sr_min": 0.3333333333333333,
+     "sr_max": 0.5,
+     "n_runs": 3
+    }
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": true,
+   "checkpoint": "state.pt",
+   "report": "reports/training_round_r2.json"
+  },
+  {
+   "round": 3,
+   "prereg": {
+    "path": "config/training_loop_prereg_r3.json",
+    "sha256": "0c6c60503966adcbe93e6621976fb08a6c3ae10f8ab956bf61e5498c8032c8c8"
+   },
+   "config_delta": "r3.0.0",
+   "closing_tier": {
+    "uncalibrated": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.6666666666666666,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "sr_median": 0.0,
+     "sr_min": 0.0,
+     "sr_max": 0.6666666666666666,
+     "n_runs": 3
+    },
+    "full": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.3333333333333333,
+      "1": 0.6666666666666666,
+      "2": 0.3333333333333333
+     },
+     "sr_median": 0.3333333333333333,
+     "sr_min": 0.3333333333333333,
+     "sr_max": 0.6666666666666666,
+     "n_runs": 3
+    }
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "checkpoint": "state.pt",
+   "report": "reports/training_round_r3.json"
+  },
+  {
+   "round": 4,
+   "prereg": {
+    "path": "config/training_loop_prereg_r4.json",
+    "sha256": "8c4c2932dbd5ed15e9b0072b2ebaee67b573a5c66f2700820c80f4944c586e44"
+   },
+   "config_delta": "r4.0.0",
+   "closing_tier": {
+    "uncalibrated": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.3333333333333333,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "sr_median": 0.0,
+     "sr_min": 0.0,
+     "sr_max": 0.3333333333333333,
+     "n_runs": 3
+    },
+    "full": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.3333333333333333,
+      "1": 0.6666666666666666,
+      "2": 0.0
+     },
+     "sr_median": 0.3333333333333333,
+     "sr_min": 0.0,
+     "sr_max": 0.6666666666666666,
+     "n_runs": 3
+    }
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "checkpoint": "state_u550.pt",
+   "report": "reports/training_round_r4.json"
+  },
+  {
+   "round": 5,
+   "prereg": {
+    "path": "config/training_loop_prereg_r5.json",
+    "sha256": "f2993dce6b78860343d6f0cf1cdda0892494b46dfd0ea7f043ba34538089699e"
+   },
+   "config_delta": "r5.0.0",
+   "closing_tier": {
+    "uncalibrated": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 1.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "sr_median": 0.0,
+     "sr_min": 0.0,
+     "sr_max": 1.0,
+     "n_runs": 3
+    },
+    "full": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.0,
+      "1": 0.6666666666666666,
+      "2": 0.3333333333333333
+     },
+     "sr_median": 0.3333333333333333,
+     "sr_min": 0.0,
+     "sr_max": 0.6666666666666666,
+     "n_runs": 3
+    }
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "checkpoint": "state.pt",
+   "report": "reports/training_round_r5.json"
+  },
+  {
+   "round": 6,
+   "prereg": {
+    "path": "config/training_loop_prereg_r6.json",
+    "sha256": "69c843f99fb3403794095920d86f391763cae98e9df725f9a99016a8bfe9da38"
+   },
+   "config_delta": "r6.0.0",
+   "closing_tier": {
+    "uncalibrated": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 1.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "sr_median": 0.0,
+     "sr_min": 0.0,
+     "sr_max": 1.0,
+     "n_runs": 3
+    },
+    "full": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.16666666666666666,
+      "1": 1.0,
+      "2": 0.6666666666666666
+     },
+     "sr_median": 0.6666666666666666,
+     "sr_min": 0.16666666666666666,
+     "sr_max": 1.0,
+     "n_runs": 3
+    }
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "checkpoint": "state.pt",
+   "report": "reports/training_round_r6.json"
+  },
+  {
+   "round": 7,
+   "prereg": {
+    "path": "config/training_loop_prereg_r7.json",
+    "sha256": "2c0c5c8b671f1c70e509ae86cfd272d1175ca87df4ea55b290b45ce187089c55"
+   },
+   "config_delta": "r7.0.0: budget_accounting=consistent, action_bounded=true, w=50, fresh_init (no --init-from)",
+   "closing_tier": {
+    "uncalibrated": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "sr_median": 0.0,
+     "sr_min": 0.0,
+     "sr_max": 0.0,
+     "n_runs": 3
+    },
+    "full": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "sr_by_seed": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "sr_median": 0.0,
+     "sr_min": 0.0,
+     "sr_max": 0.0,
+     "n_runs": 3
+    }
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "checkpoint": "state.pt",
+   "report": "reports/training_round_r7.json"
+  }
+ ],
+ "chain_finding_entropy": {
+  "topic": "log_std 无界增长（跨轮热启动链）与 amend2 钳位",
+  "observed": {
+   "r1": "4.7 -> 4.8（无热启动链，单轮内稳定）",
+   "r2_uncal_s0": "8.4 -> 17.9",
+   "r2_full_s0": "10.2 -> 21.8",
+   "r3_uncal_s0": "17.9 -> 21.8",
+   "r3_full_s0": "21.8 -> 26.1",
+   "r4": "21.8-27.5 -> 25.9-32.2（6 个 run 在第 566-584 个更新处退出，未到 600）",
+   "r5": "4.3（重置）-> 6.4-7.3 稳定：钳位生效，6/6 run 完整跑完 600 更新，无死亡"
+  },
+  "mechanism": "损失 = max(ratio·A, clip(ratio)·A) − ent_coef·H：优势接近零的样本上熵项恒为 −ent_coef·H，最小化它单调推高 H=log_std；只有优势方差能把它压回来。full 的安全饱和区（63-64% 步 h≥1）优势≈0，热启动链上的 uncal 也进入低优势区 → std 无界增长 → 动作近似纯噪声 → 训练在 ~570/600 更新处死亡",
+  "fix": "rcppo_alignment_contract_v1.amend2（v1.1.0，用户 2026-11-13 批准）：log_std 可学习范围 [-5,1]，forward 防御钳位 + 每梯度步参数钳位；warm start 时重置回契约初值 0"
+ },
+ "excluded_hypotheses": [
+  "H(r2) 熵 0.02 导致 uncalibrated 退化：部分成立——r3 熵回退 0.01 后仍崩（0.667/0/0），说明主因是链上的 std 增长而非本轮熵系数",
+  "H(r3) full 需要语义级处理才能离开停滞盆地：被否——full 在 r3/r4/r5 保持 0.333-0.667，盆地可以靠常规训练离开",
+  "H(r4) 学习率减半能稳定 uncalibrated：被否——r4 未达标且 run 在 566-584 更新处死亡",
+  "H(r5) 仅钳位即可稳定 uncalibrated：部分成立——不再发散、run 完整、s0 达 1.0，但种子间仍 1.0/0/0（中位 0.0），链外的种子级方差是残余因素"
+ ],
+ "user_decision_r5": "A（2026-11-13）：修订动作概率契约（amend2 log_std ∈ [-5,1]）+ 授权第 5 轮；选项 B（停止循环走负结果）与 C（C·y 语义层修订）未被选择",
+ "round_6_result": {
+  "date": "2026-11-13",
+  "authorization": "用户 2026-11-13 15:00 回复『可以 按照要求推进』；r6 预登记 status 改为 frozen_before_round_6 并记录授权来源",
+  "prereg_sha16": "69c843f99fb34037",
+  "note_field_fix": "授权后重冻结：原预登记把 objective_signal_fix 放在 algorithm 内，而 train_formal.py 从顶层读取；直接启动会退回 w=0。已统一提到顶层并重算 sha，数值/判据/热启动未变",
+  "runs": "6/6 完整跑完 600 更新，退出码全 0，1.24-1.40 h/run",
+  "dev_sr_median": {
+   "uncalibrated": 0.0,
+   "full": 0.6666666666666666
+  },
+  "full_by_seed": [
+   0.16666666666666666,
+   1.0,
+   0.6666666666666666
+  ],
+  "primary_criterion": "『到达且预算内』仍为 0（6 run × 5 个 k 网格全 0）；六轮累计全 0",
+  "verdict": "假设被否：成本信号确实进入生产梯度（6 run 的 corr(每步成本,优势) +0.116~+0.917），但预算内到达未出现，且超支略增",
+  "quantified": {
+   "z0_median_J": [
+    365.4,
+    367.7
+   ],
+   "actual_cost_median_J": [
+    748.3,
+    807.1
+   ],
+   "overspend_median_J": [
+    374.5,
+    444.1
+   ],
+   "overspend_ratio": [
+    1.03,
+    1.14
+   ],
+   "steps_median": [
+    135.5,
+    136.0
+   ],
+   "cost_per_step_J": [
+    5.6,
+    5.53
+   ],
+   "note": "r5→r6：预算抽样基本一致、步数与每步成本几乎不变，实际成本上升导致超支加深，不是抽样假象"
+  },
+  "real_gain": "full 的 dev SR 中位数 0.333→0.667（六轮最高；三种子 0.167/1.0/0.667），uncalibrated 仍 1.0/0/0 跨种子不稳",
+  "falsification_triggered": "预登记 r6 的 falsification 条款成立：瓶颈不在策略梯度信号，需回到 C·y 平坦代价 / δ=2.61 m 的语义层（原选项 C），或改任务可达性设定",
+  "closing_tier_met": false,
+  "task_status": "false"
+ },
+ "budget_action_fix": {
+  "date": "2026-11-13",
+  "user_decision": "用户 17:08 批准 A+B 同时实施，明确否决 C（提前宣布负结果）",
+  "prereg": "config/budget_action_fix_prereg_v1.json v1.1.0 (sha a42cd8410d34)",
+  "amendment": "config/rcppo_alignment_contract_v1.amend4.json (D6/D7)",
+  "root_cause_A": "E_ref 用名义功率算、扣费用 (1+alpha) 算；full 的 alpha=0.190483 造成 19% 先天差，k=1.0 预算 363 J < 参考路线扣费 432 J，定义上不可能预算内到达；uncalibrated alpha=0 不受影响",
+  "root_cause_B": "策略均值头无界，r6 真实 chunk 的 action_raw |a| 中位 92（uncal）/61（full），100% 被裁剪、applied 顶格 66.4%~66.5%，每步名义功率 41.5~47.3 W（参考速度只需 12 W）。环境对 |a|>1 无反馈，策略可无代价推远均值压低 log_prob",
+  "implementation": "A: budget.accounting.consistent_e_ref + 24 图派生报告（不覆盖 NAV-036 冻结报告）；B: networks.SquashedNormal（tanh + 雅可比）；两者默认关闭、从预登记读取，默认路径逐位回归",
+  "verification": "reports/budget_action_fix.json 7/7 PASS；G3_alignment_v2 PASS；17 个既有测试脚本全绿；冒烟确认三个开关在生产训练器里生效",
+  "key_constraint": "B 对已发散的 r6 权重无效（tanh 直接饱和），第 7 轮必须重新初始化策略头，不得热启动 r6 权重",
+  "not_claimed": "本轮不跑训练；定义上可达 != 行为上可达；第 7 轮需新授权"
+ },
+ "objective_signal_fix": {
+  "date": "2026-11-13",
+  "user_decision": "批准诊断建议 ①+②：把逐步成本信号接回策略梯度；联合估计器补登记参考 min 型递推",
+  "prereg": "config/objective_signal_fix_prereg_v1.json (sha acfc34263329)",
+  "amendment": "config/rcppo_alignment_contract_v1.amend3.json",
+  "result": "① 已启用（w=50，由冻结预登记驱动）：corr(每步成本,优势) 中位数 r5_full 0.000→+0.487、r5_uncal +0.080→+0.182、r1c +0.033→+0.318；到达信号 0.942→0.946。② 实装但默认关闭：严格参考形态会把到达梯度翻负（r5_uncal +0.946→−0.935、r1c +0.386→−0.744），登记为 D4 并用反例钉住",
+  "verification": "reports/objective_signal_fix.json 7/7 PASS；G3_alignment_v2 PASS；16 个既有测试脚本全绿；冒烟训练确认开关生效",
+  "not_claimed": "未跑新训练轮次，成功率/预算内到达均未验证；第 6 轮需新授权"
+ },
+ "remaining_options_for_user": [
+  "A 已执行：钳位 + 第 5 轮完成，关闭档仍未达成（uncal 中位 0.0，full 0.333）",
+  "B 仍可选：停止循环，用现有最好候选（r1 uncal s0-s2、r5 full s1）走 NAV-065/066 正式预算判定",
+  "C 仍可选：C·y/δ 语义层修订（NAV-061），处理危险饱和区的平坦代价根因",
+  "D 新选项：再加轮（每次均需授权）；r5 显示 uncal 的种子级不稳定需要更深的训练量或种子级干预（如按种子早停保留最优）",
+  "E（已执行，r6 已证伪）：第 6 轮用 w=50 训练完成，成本信号进梯度但预算内到达仍为 0、超支略增；不再重复加轮",
+  "A+B（用户 2026-11-13 已批准并实施）：统一预算账本口径 + 网络层有界动作；第 7 轮训练需新授权，且必须重置策略头",
+  "C（语义层，A+B 之后仍需要时）：回 NAV-061 重审 C·y 不可逆饱和代价与 δ=2.61 m 膨胀带",
+  "B（正式负结果，用户明确否决提前采用）：只有 A+B 实施且第 7 轮训练完成仍全 0 之后才可写入",
+  "第 7 轮（用户 20:18 授权）已于 20:30 启动，6 run 在跑；B（正式负结果）仍须等训练完成且主判据仍全 0 才可写入",
+  "第 7 轮结果：预算内到达仍全 0，但耗电降 82%、预算由超支转为剩余；新失败模式是『几乎不动』（训练期 0 次到达）。证伪条款未触发，下一步属预登记未覆盖分支，等用户裁定",
+  "23:40 方案前提被证伪：tanh 压缩比 0.99~1.00，小动作来自均值被训练推到 0；改动作层不对症，对症的是训练目标。等用户重新选择：改训练目标／仍改动作层防塌缩＋初始化偏置／按原裁定结案",
+  "初始化修正已落地并离线验收（新初始化策略 2/6 到达 vs 关闭 0/6）；第 8 轮训练需当次授权方可验证自锁是否被打破",
+  "第 8 轮（用户 00:22 授权）已于 00:25:22 启动，四开关全开、6 run 从零初始化；结果出来后按 extra_round_policy 判断是否加第 9 轮",
+  "第 8 轮失败触发证伪条款：训练期 0 到达。根因是验收用确定性动作、训练用采样动作；已修（log_std_init=-3，采样 6/18 到达）。第 9 轮需单独授权",
+  "第 9 轮（用户 09:11 授权，上限轮）已于 09:12:48 启动；低噪声初始化 v1.2.1，采样动作离线 6/18 到达。结果决定 NAV-064 收尾方向",
+  "第 9 轮（上限轮）完成：训练期首次出现 639 次到达（前 100 更新），但训练目标把策略推回少动省油解，dev SR 仍 0.0。瓶颈已转移到成本项权重，建议在 NAV-065/061–063 范围内处理，而非继续调初始化",
+  "第 9 轮审计：初始化改动符合依据且生效（初始 0.465 m/s、离终点 0.6 m），但训练把速度压成衰减曲线（0.28→−0.06）；下一步应改成本项（超支才罚 / 降 w / 分阶段），不再调初始化",
+  "第 10 轮完成：遮蔽使到达样本维持到训练后段（300-500 窗口 180 次）、停滞 49497→5431、开发集离终点 10.26→5.87 m，但速度仍回合内衰减到 0，dev SR 仍 0.0；剩余瓶颈为速度衰减通道与 30 s 时间预算（需 0.486 m/s，参考 0.465 差 4%）",
+  "第 11 轮已启动（转向先验 + 成本项课程 + 只开先验的对照臂，共 8 run）：离线采样动作下先验使 dev 到达 0/6→4/6 且全在预算内；结果待训练完成"
+ ],
+ "round_7_preregistration": {
+  "date": "2026-11-13",
+  "authorization": "用户 20:18 回复『可以 那就按照要求继续推进吧』；与第 6 轮 15:00 同口径的当次加轮授权",
+  "prereg": {
+   "path": "config/training_loop_prereg_r7.json",
+   "sha256": "2c0c5c8b671f1c70e509ae86cfd272d1175ca87df4ea55b290b45ce187089c55"
+  },
+  "status": "complete_primary_criterion_not_met",
+  "switches": {
+   "budget_accounting": "consistent",
+   "action_bounded": true,
+   "objective_signal_fix": {
+    "joint_cost_weight": 50.0,
+    "joint_min_recursion": false
+   }
+  },
+  "fresh_init": "6 个 run 全部不传 --init-from；策略头/critic/优化器/RNG 从零初始化，不复用 r1~r6 任何 state.pt",
+  "why_fresh_init": "budget_action_fix_prereg_v1.json v1.1.0 的 F-B1：r6 权重 |mean| 中位 120~154 使 tanh 饱和，B 对已发散权重无效",
+  "readback_evidence": "train_formal.verify_prereg 真实回读三个顶层开关（READBACK_VERDICT PASS）+ eval_training_round.py:125/143 消费路径断言（EVAL_CONSUMER_PATH PASS）",
+  "smoke_evidence": "--smoke-updates 2 exit 0；[BUDGET-ACCT] consistent alpha=0.190483 E_ref 363.0->432.1 J、[ACTION-BOUNDED] True、[OBJ-FIX] w=50.0，无 WARMSTART 行",
+  "launch": {
+   "tmux_session": "nav064-r7",
+   "started_at": "2026-11-13T20:30:46+08:00",
+   "runs": 6,
+   "proc_count_at_check": 6,
+   "all_three_switches_printed_in_all_6_logs": true,
+   "uncalibrated_alpha": 0.0,
+   "full_alpha": 0.190483
+  },
+  "primary_criterion": "『到达且 z_end>=0』是否首次非零（前六轮累计全 0）",
+  "secondary": [
+   "applied 顶格率与每步名义功率相对 r6 是否下降（B 在训练期是否成立）",
+   "full 变体 k=1.0 预算 432 J 是否等于参考路线扣费（A 是否成立）",
+   "两方法 dev SR 中位数是否 >= 0.10",
+   "6 个 run 是否全部完整跑完 600 更新"
+  ],
+  "falsification": "若主判据仍全 0 且顶格率/功率未改善，按用户 17:08 裁定转正式负结果 C；不加第 8 轮、不放宽阈值",
+  "not_claimed": [
+   "训练结果未产生，不宣称成功率提升",
+   "不宣称预算内到达出现",
+   "不宣称 A+B 已被行为层验证",
+   "本轮不写正式负结果 C"
+  ],
+  "result": {
+   "runs": "6/6 完整 600 更新，exit 0，1.152~1.185 h/run，20:30:46→21:43:16",
+   "primary_criterion": "『到达且预算内』仍全 0（两方法 × 5 个 k 网格全 0）；七轮累计全 0",
+   "dev_sr_median": {
+    "uncalibrated": 0.0,
+    "full": 0.0
+   },
+   "dev_sr_median_r6": {
+    "uncalibrated": 0.0,
+    "full": 0.6666666666666666
+   },
+   "cost_model_J_mean": {
+    "uncalibrated": 144.6,
+    "full": 148.1
+   },
+   "cost_model_J_mean_r6": {
+    "uncalibrated": 806.9,
+    "full": 806.2
+   },
+   "z_end_J_mean": {
+    "uncalibrated": 260.5,
+    "full": 334.2
+   },
+   "z_end_J_mean_r6": {
+    "uncalibrated": -401.7,
+    "full": -401.1
+   },
+   "min_goal_distance_m_mean": {
+    "uncalibrated": 9.51,
+    "full": 11.13
+   },
+   "episode_labels": "36 回合：0 到达、34 timeout、2 stagnation（r6 为 17 到达）",
+   "training_goal_reached_total": "6 个 run 全部为 0（r6 有 5 个 run 出现 20~24251 次）",
+   "verdict": "A 与 B 在数值层面生效（full z0 405.1→482.3 J；耗电降约 82%、预算由超支约 400 J 转为剩 260~334 J），但策略收敛到几乎不动：30 s 跑满 300 步仍离终点 9.5~11.1 m，训练期从未出现一次到达，到达分支无正例。",
+   "falsification_clause": "未触发：条款要求『主判据仍全 0 且 顶格率/每步功率无实质改善』，实测第二个条件不成立（成本降 82%），故不能自动转正式负结果 C；也不能宣称 A+B 已被证伪。",
+   "confound": "r6→r7 同时改变 fresh_init / budget_accounting / action_bounded 三项，SR 0.667→0 不能单独归因给 B，需受控诊断拆分。",
+   "not_claimed": [
+    "不宣称成功率提升",
+    "不宣称预算内到达出现",
+    "不宣称 A+B 无效或已被证伪",
+    "不宣称 C·y/δ 语义层是根因"
+   ]
+  }
+ },
+ "round_7_readonly_diagnostics": {
+  "date": "2026-11-13T23:25:00+08:00",
+  "kind": "read-only counterfactual, NOT a formal evaluation",
+  "scripts": [
+   "t_diag_action_r7.py",
+   "t_diag_action_scale_r7.py",
+   "t_diag_train_r7.py"
+  ],
+  "guards": "不改 checkpoint / 预登记 / 正式评估报告；复用 eval_training_round.py 的开发集环境构造",
+  "command_magnitude": {
+   "r6_abs_vx_mean": [
+    80.8,
+    427.7
+   ],
+   "r7_abs_vx_mean": [
+    0.0507,
+    0.1607
+   ],
+   "r7_implied_30s_distance_m": [
+    1.5,
+    4.8
+   ],
+   "reference_speed_m_per_s": 0.465,
+   "r7_policy_log_std": [
+    -2.894,
+    -2.197,
+    -1.486
+   ],
+   "r7_policy_std": [
+    0.055,
+    0.226
+   ]
+  },
+  "action_scale_experiment": {
+   "scales": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    6.0
+   ],
+   "uncalibrated_s0": "3~6x: 2/6 到达",
+   "uncalibrated_s1": "全倍率 0 到达；6x 时 6/6 碰撞",
+   "uncalibrated_s2": "3x: 2/6；4x: 4/6 到达",
+   "full_all_3_runs": "全倍率 0 到达",
+   "cost_mean_J": "约 145 J -> 233~590 J"
+  },
+  "conclusions": [
+   "幅度不足是抹掉『到达』的直接原因之一：未校准变体放大动作后能重新到达",
+   "事后乘系数不是修复：耗电与碰撞同步回升，且完整变体放大仍无效，完整变体存在独立第二层问题",
+   "networks.py 与动作映射契约早已注明 tanh 会系统性压低指令值、低速段需精确可达；改动作层应把平均前进速度拉回 0.465 m/s 附近而非越大越好"
+  ],
+  "not_claimed": [
+   "不把反事实放大结果当作正式成功率",
+   "不据此断定 C·y/δ 语义层是完整变体的根因",
+   "不宣称已有可用修复方案"
+  ]
+ },
+ "scheme_premise_check": {
+  "date": "2026-11-13T23:40:00+08:00",
+  "authorization": "用户 23:31 回复『@skill:create-plan-worklog 可以，按照要求修改一下吧』，批准按上一轮建议改动作层",
+  "script": "t_diag_loc_vs_action.py（只读，不改 checkpoint/预登记/报告）",
+  "measurement": {
+   "loc_abs_mean": {
+    "uncalibrated": [
+     0.1443,
+     0.1444,
+     0.1624
+    ],
+    "full": [
+     0.1079,
+     0.0509,
+     0.0741
+    ]
+   },
+   "tanh_loc_abs_mean": {
+    "uncalibrated": [
+     0.1429,
+     0.1431,
+     0.1607
+    ],
+    "full": [
+     0.1075,
+     0.0507,
+     0.0738
+    ]
+   },
+   "squash_ratio": [
+    0.9905,
+    0.9986
+   ]
+  },
+  "finding": "压缩比 0.9905~0.9986，tanh 在工作点几乎线性；小动作来自均值头被训练推到 0.05~0.16，不是有界化实现形态",
+  "consequence": "上一轮建议的『换不压中段的有界写法』前提不成立，照做不能把训练后动作幅度拉回 0.465 m/s；对症位置是训练目标（成本项 w=50 在无到达正例时主导梯度）",
+  "decision": "按 create-plan-worklog 执行规则第 4 节与 uncertainty_policy 停止，保持 NAV-064 status=false，未改任何实现文件，等用户在新证据下重新选择方案",
+  "still_valid": "log_std 塌到 -2.894/-2.197/-1.486 仍是实测事实，抬高探索下限仍是一个独立、可离线验收的机制修复",
+  "not_claimed": [
+   "不宣称动作层完全无问题",
+   "不宣称改训练目标一定成功",
+   "不把诊断当正式评估"
+  ]
+ },
+ "action_init_fix": {
+  "date": "2026-11-14T00:30:00+08:00",
+  "prereg": {
+   "path": "config/action_init_fix_prereg_v1.json",
+   "sha256": "a6d305707fce245b136013d6b20890ba8f984dc55664105601f298f712c1e4b5",
+   "version": "1.2.1"
+  },
+  "status": "implemented_and_offline_verified_no_training",
+  "why": "r7 训练期 6 run 到达次数全 0 → 到达分支梯度趋零 → 成本项主导 → 均值/探索塌缩 → 无正例自锁",
+  "feasibility": "t_diag_reachability.py：0.465 m/s 固定控制器开发集直行 2/6、朝目标 4/6 到达，两变体一致，全部预算内",
+  "form": "head.bias[0]=atanh(0.465)；log_std 下限 -5→-1.5（仅新模式）；默认关闭逐位回归",
+  "acceptance": {
+   "AI1": "默认关闭逐位回归；新增测试 13/13 PASS",
+   "AI2": "tanh(bias)=0.46500000；rollout 平均 |vx|=0.4637；关闭时 bias=0",
+   "AI3": "开启后 log_std 从 -4 钳到 -1.5；关闭时仍可到 -4",
+   "AI4": "log_prob 有限、动作严格 <1、熵有限",
+   "AI5": "开启后新初始化策略开发集 2/6 到达（两变体）；关闭时 0/6 全部停滞",
+   "AI6": "冒烟四个开关打印齐全，exit 0",
+   "AI7": "docs/台账/amend5/计划记录/校验器齐"
+  },
+  "regression": "25 个既有测试脚本 24 PASS、1 个既有 FAIL（test_nominal_env.py 的 2 条历史口径检查，不导入本次改动模块）；G3 verdict=PASS n_failed=0",
+  "amendment_note": "v1.1.0 修正 AI2 判据表述（原判据隐含零化观测下 body 输出为 0 的错误前提），改为 tanh(bias) 标定 + rollout 速度区间，未放宽阈值；旧 sha 3b7b437b3e33b85a",
+  "not_claimed": [
+   "不宣称训练后能学会绕障",
+   "不宣称成功率提升",
+   "不宣称预算内到达在正式训练里出现",
+   "本轮不启动训练"
+  ],
+  "next": "第 8 轮训练需单独当次授权；须重新初始化策略头并启用 action_init_fix",
+  "v1_2_1": {
+   "change": "log_std_init=-3.0（std≈0.05）；log_std_min 由 -1.5 改回契约值 -5.0",
+   "why": "-1.5 会把 -3.0 钳回 -1.5，噪声降不下来；低噪声需要宽松下限",
+   "evidence": "采样动作训练集 6/18 到达（两变体一致），确定性基线 8/18",
+   "tests": "tests/test_action_init_fix.py 15/15 PASS；G3 PASS；回归 25 PASS/1 既有 FAIL",
+   "AI5_revised": "改为采样动作下训练集 18 图到达数 >= 4"
+  }
+ },
+ "round_8_preregistration": {
+  "date": "2026-11-14",
+  "authorization": "用户 00:22『开始训练，如果初始效果好的话可以多添加一些训练轮次』",
+  "prereg": {
+   "path": "config/training_loop_prereg_r8.json",
+   "sha256": "109d9abd4f69314df227b915664a8f26981d6521f3da88f7a30635889a4b567c",
+   "version": "r8.0.0"
+  },
+  "status": "complete_primary_criterion_not_met",
+  "switches": {
+   "budget_accounting": "consistent",
+   "action_bounded": true,
+   "action_init_fix": {
+    "enabled": true,
+    "initial_forward_speed": 0.465,
+    "log_std_min": -1.5
+   },
+   "objective_signal_fix": {
+    "joint_cost_weight": 50.0,
+    "joint_min_recursion": false
+   }
+  },
+  "fresh_init": "6 个 run 全部不传 --init-from；第 7 轮权重锁定在近零动作解，不得热启动",
+  "readback": "train_formal.verify_prereg 回读四开关，READBACK_VERDICT PASS",
+  "smoke": "--smoke-updates 2 exit 0；四个开关打印齐全、无 WARMSTART",
+  "launch": {
+   "tmux_session": "nav064-r8",
+   "started_at": "2026-11-14T00:25:22+08:00",
+   "runs": 6,
+   "proc_count_at_check": 6,
+   "all_four_switches_printed_in_all_6_logs": true
+  },
+  "primary_criterion": "『到达且 z_end>=0』是否首次非零",
+  "self_lock_evidence_to_check": [
+   "训练日志 goal_reached 累计是否首次 > 0",
+   "到达分支梯度是否从 r7 的 0.016 恢复到 >= 0.04"
+  ],
+  "extra_round_policy": {
+   "trigger": "第 8 轮完成后『到达且预算内』> 0 或两方法 dev SR 中位 >= 0.10",
+   "cap": "最多加第 9 轮；12 h 总墙钟上限仍生效",
+   "no_trigger": "主判据仍 0 且 dev 中位 < 0.10 则不加轮，进入收尾"
+  },
+  "falsification": "若训练全程仍无任何到达正例，说明初始化修正未打断自锁，停下询问，不自动加轮、不放宽判据",
+  "not_claimed": [
+   "训练结果未产生，不宣称成功率提升",
+   "不宣称预算内到达出现",
+   "不宣称自锁已被打破"
+  ],
+  "result": {
+   "date": "2026-11-14",
+   "runs": "6/6 完整 600 更新，exit 0，1.29~1.33 h，00:25:22→约 01:40",
+   "closing_tier": {
+    "uncalibrated": 0.0,
+    "full": 0.0
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "training_goal_reached_total": 0,
+   "cost_mean_J": {
+    "uncalibrated": 157.9,
+    "full": 158.5
+   },
+   "min_goal_distance_m": {
+    "uncalibrated": 8.87,
+    "full": 10.37
+   },
+   "reach_grad_last50": {
+    "uncalibrated": [
+     0.0291,
+     0.048
+    ],
+    "full": [
+     0.0164,
+     0.0174
+    ]
+   },
+   "entropy_last50": {
+    "uncalibrated": [
+     -0.31,
+     -0.19
+    ],
+    "full": [
+     -0.49,
+     -0.46
+    ]
+   },
+   "verdict": "初始化修正只改了均值，探索噪声（std=1）把动作从 0.155 推到 0.567，训练期 0 到达；自锁未被打破",
+   "root_cause": "验收 AI5 用确定性动作（8/18 到达），训练用采样动作（0/18）；判据未覆盖训练实际动作模式",
+   "falsification_triggered": true,
+   "decision": "按预登记停下，不自动加第 9 轮；修复已落地并离线验证（采样 6/18）"
+  }
+ },
+ "round_8_result": {
+  "date": "2026-11-14",
+  "runs": "6/6 完整 600 更新，exit 0，1.29~1.33 h，00:25:22→约 01:40",
+  "closing_tier": {
+   "uncalibrated": 0.0,
+   "full": 0.0
+  },
+  "sr_within_budget_max": 0.0,
+  "closing_tier_met": false,
+  "training_goal_reached_total": 0,
+  "cost_mean_J": {
+   "uncalibrated": 157.9,
+   "full": 158.5
+  },
+  "min_goal_distance_m": {
+   "uncalibrated": 8.87,
+   "full": 10.37
+  },
+  "reach_grad_last50": {
+   "uncalibrated": [
+    0.0291,
+    0.048
+   ],
+   "full": [
+    0.0164,
+    0.0174
+   ]
+  },
+  "entropy_last50": {
+   "uncalibrated": [
+    -0.31,
+    -0.19
+   ],
+   "full": [
+    -0.49,
+    -0.46
+   ]
+  },
+  "verdict": "初始化修正只改了均值，探索噪声（std=1）把动作从 0.155 推到 0.567，训练期 0 到达；自锁未被打破",
+  "root_cause": "验收 AI5 用确定性动作（8/18 到达），训练用采样动作（0/18）；判据未覆盖训练实际动作模式",
+  "falsification_triggered": true,
+  "decision": "按预登记停下，不自动加第 9 轮；修复已落地并离线验证（采样 6/18）"
+ },
+ "round_9_preregistration": {
+  "date": "2026-11-14",
+  "authorization": "用户 09:11『@skill:create-plan-worklog 可以 继续开始推进任务吧』",
+  "prereg": {
+   "path": "config/training_loop_prereg_r9.json",
+   "sha256": "6f0cc83d9884a149d8285f735d6b229c52555a9821e5a72de11fda0c115f6160",
+   "version": "r9.0.0"
+  },
+  "status": "complete_cap_round_not_met",
+  "cap_round": true,
+  "switches": {
+   "budget_accounting": "consistent",
+   "action_bounded": true,
+   "action_init_fix": {
+    "enabled": true,
+    "initial_forward_speed": 0.465,
+    "log_std_min": -5.0,
+    "log_std_init": -3.0
+   },
+   "objective_signal_fix": {
+    "joint_cost_weight": 50.0,
+    "joint_min_recursion": false
+   }
+  },
+  "fresh_init": "6 个 run 全部不传 --init-from",
+  "readback": "READBACK_VERDICT PASS（四开关 + fresh_init）",
+  "smoke": "--smoke-updates 2 exit 0；[ACTION-INIT] enabled=True v0=0.465 log_std_min=-5.0 log_std_init=-3.0",
+  "launch": {
+   "tmux_session": "nav064-r9",
+   "started_at": "2026-11-14T09:12:48+08:00",
+   "runs": 6,
+   "proc_count_at_check": 6,
+   "all_four_switches_in_all_6_logs": true
+  },
+  "resource": {
+   "used_so_far_h": 10.8,
+   "expected_after_h": 12.1,
+   "cap_h": 12.0,
+   "overrun_h": 0.1,
+   "note": "略超上限约 1%，按用户当次授权执行并如实登记"
+  },
+  "primary_criterion": "训练日志 goal_reached 是否首次 > 0；『到达且预算内』是否首次非零",
+  "falsification": "若训练全程 goal_reached 仍为 0，写正式负结果并结案，不加第 10 轮",
+  "not_claimed": [
+   "结果未产生，不宣称自锁已打破",
+   "不宣称成功率提升",
+   "不宣称预算内到达出现"
+  ],
+  "result": {
+   "date": "2026-11-14",
+   "runs": "6/6 完整 600 更新，exit 0，1.47 h，09:12:48→10:41:14",
+   "closing_tier": {
+    "uncalibrated": 0.0,
+    "full": 0.0
+   },
+   "sr_within_budget_max": 0.0,
+   "closing_tier_met": false,
+   "training_goal_reached_total": 639,
+   "goal_reached_by_window": {
+    "uncalibrated_s0": [
+     149,
+     77,
+     0,
+     0
+    ],
+    "uncalibrated_s1": [
+     85,
+     6,
+     0,
+     0
+    ],
+    "uncalibrated_s2": [
+     159,
+     0,
+     0,
+     0
+    ],
+    "full_s0": [
+     40,
+     0,
+     0,
+     0
+    ],
+    "full_s1": [
+     88,
+     0,
+     0,
+     0
+    ],
+    "full_s2": [
+     35,
+     0,
+     0,
+     0
+    ],
+    "windows": [
+     "0-100",
+     "100-300",
+     "300-500",
+     "500-600"
+    ]
+   },
+   "cost_mean_J": {
+    "uncalibrated": 130.6,
+    "full": 118.3
+   },
+   "z_end_mean_J": {
+    "uncalibrated": 274.5,
+    "full": 364.0
+   },
+   "min_goal_distance_m": {
+    "uncalibrated": 10.26,
+    "full": 11.53
+   },
+   "episode_labels": "uncal: 6 timeout + 4 collision + 8 stagnation；full: 8 timeout + 10 stagnation",
+   "entropy_last50": {
+    "uncalibrated": [
+     -3.64,
+     -4.72
+    ],
+    "full": [
+     -3.24,
+     -4.85
+    ]
+   },
+   "cost_reach_grad_ratio": {
+    "r8": 2.263,
+    "r9": 0.477
+   },
+   "verdict": "低噪声初始化打破了冷启动自锁（前 100 更新 639 次到达），但 300 更新后到达完全消失、策略回到少动省油解；训练目标的成本项仍过强",
+   "conclusion": "瓶颈已从『训练里没有到达正例』转移到『训练目标把到达行为教坏』；下一步应处理成本项而非继续调初始化",
+   "cap_round": true,
+   "decision": "按 stops.rounds_exhausted 收尾，NAV-064 保持 false，不加第 10 轮、不放宽判据"
+  }
+ },
+ "round_9_result": {
+  "date": "2026-11-14",
+  "runs": "6/6 完整 600 更新，exit 0，1.47 h，09:12:48→10:41:14",
+  "closing_tier": {
+   "uncalibrated": 0.0,
+   "full": 0.0
+  },
+  "sr_within_budget_max": 0.0,
+  "closing_tier_met": false,
+  "training_goal_reached_total": 639,
+  "goal_reached_by_window": {
+   "uncalibrated_s0": [
+    149,
+    77,
+    0,
+    0
+   ],
+   "uncalibrated_s1": [
+    85,
+    6,
+    0,
+    0
+   ],
+   "uncalibrated_s2": [
+    159,
+    0,
+    0,
+    0
+   ],
+   "full_s0": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "full_s1": [
+    88,
+    0,
+    0,
+    0
+   ],
+   "full_s2": [
+    35,
+    0,
+    0,
+    0
+   ],
+   "windows": [
+    "0-100",
+    "100-300",
+    "300-500",
+    "500-600"
+   ]
+  },
+  "cost_mean_J": {
+   "uncalibrated": 130.6,
+   "full": 118.3
+  },
+  "z_end_mean_J": {
+   "uncalibrated": 274.5,
+   "full": 364.0
+  },
+  "min_goal_distance_m": {
+   "uncalibrated": 10.26,
+   "full": 11.53
+  },
+  "episode_labels": "uncal: 6 timeout + 4 collision + 8 stagnation；full: 8 timeout + 10 stagnation",
+  "entropy_last50": {
+   "uncalibrated": [
+    -3.64,
+    -4.72
+   ],
+   "full": [
+    -3.24,
+    -4.85
+   ]
+  },
+  "cost_reach_grad_ratio": {
+   "r8": 2.263,
+   "r9": 0.477
+  },
+  "verdict": "低噪声初始化打破了冷启动自锁（前 100 更新 639 次到达），但 300 更新后到达完全消失、策略回到少动省油解；训练目标的成本项仍过强",
+  "conclusion": "瓶颈已从『训练里没有到达正例』转移到『训练目标把到达行为教坏』；下一步应处理成本项而非继续调初始化",
+  "cap_round": true,
+  "decision": "按 stops.rounds_exhausted 收尾，NAV-064 保持 false，不加第 10 轮、不放宽判据"
+ },
+ "round_9_audit": {
+  "date": "2026-11-14T11:35:00+08:00",
+  "question": "本次初始化改动是否符合依据并确实生效",
+  "params_after_training": {
+   "r8_bias0_mean": 0.3919,
+   "r8_tanh": 0.37,
+   "r8_log_std_mean": -1.455,
+   "r9_bias0_mean": 0.4256,
+   "r9_tanh": 0.4,
+   "r9_log_std_mean": -2.725,
+   "init": {
+    "bias0": 0.5037,
+    "tanh": 0.465,
+    "log_std": -3.0
+   }
+  },
+  "behaviour": {
+   "map": "l1_empty-s2001",
+   "fresh_vx_by_50": [
+    0.463,
+    0.464,
+    0.464,
+    0.465,
+    0.465,
+    0.466
+   ],
+   "fresh_min_dist_m": 0.6,
+   "trained_r9_s0_vx_by_50": [
+    0.282,
+    0.236,
+    0.187,
+    0.12,
+    0.017,
+    -0.064
+   ],
+   "trained_min_dist_m": 10.1
+  },
+  "verdict": "改动符合依据且确实生效：初始策略稳跑 0.465 m/s、离终点 0.6 m；但训练后速度逐步衰减到 0 并倒退，参数值本身没坏（bias 0.43、log_std -2.7），是 head 权重学出了依赖观测的减速映射",
+  "root_cause": "g_train=max(h,-z)+50·c 中 h 远离终点时饱和（变化量 0.01 量级），50·c≈0.45，每步都在奖励少动；600 次更新把速度曲线压成衰减曲线",
+  "consistent_with": "639 次到达全部集中在前 100 更新——早期偏置占主导，后期成本项接管",
+  "options": [
+   "成本项只在超支时罚（最对症，语义不变，需回 NAV-061~063 重验）",
+   "降 w 到 5~10（最省事，只减弱竞争）",
+   "分阶段训练：先 w=0 练到达再开成本项（最稳，引入新流程）",
+   "小修正：初始速度 0.465→0.50 留余量（非主因）"
+  ],
+  "not_allowed": [
+   "放宽 30 s 时限",
+   "改地图或判据",
+   "奖励塑形",
+   "继续调初始化"
+  ],
+  "not_claimed": [
+   "不宣称任一方案一定成功",
+   "不宣称已找到根治手段"
+  ]
+ },
+ "cost_mask": {
+  "date": "2026-11-14",
+  "prereg": {
+   "path": "config/objective_cost_mask_prereg_v1.json",
+   "sha256": "c0e9970e32ef51f14e507fe932f5b599b75542d6358aaba295b52a8061f517ee"
+  },
+  "form": "g_train,t = g_t + w·c_t·1[z_t<0]；开关 objective_signal_fix.cost_on_overspend_only，默认 False",
+  "guards": "只改 g_train；g_ext/W/τ*/obj_feasible/target_cost/target_reach 不动；默认关闭逐位回归",
+  "acceptance": {
+   "CM1": "PASS",
+   "CM2": "PASS（[1,1,2.5,3.0,0]）",
+   "CM3": "PASS（结构独立 + 既有 objective 测试全绿）",
+   "CM4": "PASS（ValueError）",
+   "CM5": "PASS（测试 10/10）"
+  },
+  "regression": "26 PASS / 1 既有 FAIL（test_nominal_env.py）",
+  "gate_g3": "PASS"
+ },
+ "round_10_preregistration": {
+  "date": "2026-11-14",
+  "authorization": "用户 11:38『可以 那就按照要求按照你的建议开始推进』",
+  "prereg": {
+   "path": "config/training_loop_prereg_r10.json",
+   "sha256": "583ef08535e87fe13ca9c0bd3d4b36c046824abbcf0b3b96c22b34ebfd755fff",
+   "version": "r10.0.0"
+  },
+  "status": "complete_not_met",
+  "cap_override": "突破第 9 轮上限（用户当次授权）；累计 13.6 h 超 12 h 约 13%，如实登记",
+  "switches": {
+   "budget_accounting": "consistent",
+   "action_bounded": true,
+   "action_init_fix": {
+    "enabled": true,
+    "initial_forward_speed": 0.465,
+    "log_std_min": -5.0,
+    "log_std_init": -3.0
+   },
+   "objective_signal_fix": {
+    "joint_cost_weight": 50.0,
+    "joint_min_recursion": false,
+    "cost_on_overspend_only": true
+   }
+  },
+  "readback": "READBACK_VERDICT PASS",
+  "smoke": "SMOKE_RC=0，四开关 + cost_on_overspend_only=True",
+  "launch": {
+   "tmux_session": "nav064-r10",
+   "started_at": "2026-11-14T11:50:38+08:00",
+   "runs": 6,
+   "proc_count_at_check": 6,
+   "mask_flag_in_all_6_logs": true
+  },
+  "key_criterion": "训练期 300-600 窗口的 goal_reached > 0（到达能否维持）",
+  "primary_criterion": "『到达且 z_end>=0』是否首次非零",
+  "falsification": "若 300-600 窗口仍为 0，停下写正式负结果，不加第 11 轮",
+  "not_claimed": [
+   "结果未产生，不宣称到达能维持",
+   "不宣称达标"
+  ],
+  "result": "dev SR 0.0/0.0；训练期到达 1597，300-500 窗口 180 次；离终点 5.87/8.70 m"
+ },
+ "round_10_result": {
+  "date": "2026-11-14",
+  "prereg_sha256": "583ef08535e87fe13ca9c0bd3d4b36c046824abbcf0b3b96c22b34ebfd755fff",
+  "change": "cost_on_overspend_only=True（成本项只在 z<0 时计入 g_train）",
+  "runs": "6/6 完整 600 更新，exit 0，1.30 h，11:50:38→13:08:36",
+  "closing_tier": {
+   "uncalibrated": 0.0,
+   "full": 0.0
+  },
+  "sr_within_budget_max": 0.0,
+  "closing_tier_met": false,
+  "training_goal_reached_total": 1597,
+  "goal_reached_by_window": {
+   "uncalibrated_s0": [
+    191,
+    126,
+    54,
+    22
+   ],
+   "uncalibrated_s1": [
+    400,
+    276,
+    70,
+    23
+   ],
+   "uncalibrated_s2": [
+    87,
+    22,
+    56,
+    0
+   ],
+   "full_s0": [
+    77,
+    14,
+    0,
+    4
+   ],
+   "full_s1": [
+    125,
+    3,
+    0,
+    0
+   ],
+   "full_s2": [
+    47,
+    0,
+    0,
+    0
+   ],
+   "windows": [
+    "0-100",
+    "100-300",
+    "300-500",
+    "500-600"
+   ]
+  },
+  "stagnation_steps_total": 5431,
+  "timeout_steps_total": 69098,
+  "cost_mean_J": {
+   "uncalibrated": 310.6,
+   "full": 306.8
+  },
+  "z_end_mean_J": {
+   "uncalibrated": 94.6,
+   "full": 175.5
+  },
+  "min_goal_distance_m": {
+   "uncalibrated": 5.87,
+   "full": 8.7
+  },
+  "steps_mean": {
+   "uncalibrated": 259,
+   "full": 267
+  },
+  "episode_labels": "uncal: 11 timeout + 5 collision + 2 stagnation；full: 14 timeout + 1 collision + 3 stagnation",
+  "overspent_episodes": {
+   "uncalibrated": "2/18",
+   "full": "0/18"
+  },
+  "grad_last50_mean": {
+   "reach": 0.0364,
+   "cost": 0.0201,
+   "ratio": 0.552
+  },
+  "vx_by_50_uncal_s0_l1_empty_s2001": [
+   0.621,
+   0.57,
+   0.508,
+   0.282,
+   0.054,
+   0.005
+  ],
+  "vx_by_50_fresh_l1_empty_s2001": [
+   0.463,
+   0.464,
+   0.464,
+   0.465,
+   0.465,
+   0.466
+  ],
+  "required_mean_speed_mps": 0.486,
+  "verdict": "遮蔽把到达样本保到训练后段（300-500 窗口 180 次，r9 为 0）、停滞 49497→5431、开发集离终点 10.26→5.87 m；但速度仍在回合内衰减到 0，30 s 时间预算本就需要 0.486 m/s（参考速度 0.465 差 4%），dev SR 仍 0.0/0.0",
+  "conclusion": "瓶颈从『到达样本缺失』转移到『速度在回合内衰减 + 时间预算边界』；遮蔽项 16/18 回合未触发，残留衰减来自目标中其余与能耗耦合的通道（推断，未分项实测）",
+  "decision": "NAV-064 保持 false；是否继续第 11 轮或改速度/衰减通道，需用户当次授权"
+ },
+ "round_10_input_ablation": {
+  "date": "2026-11-14",
+  "method": "第 10 轮未校准 s0 在 l1_empty-s2001 第 100 步的真实状态上，单输入干预后测指令前进速度（确定性动作）",
+  "state": {
+   "step": 100,
+   "z_J": 189.0,
+   "t_remaining_s": 10.0,
+   "baseline_forward_mps": 0.546
+  },
+  "deltas_mps": {
+   "z_J_full_budget": 0.06,
+   "z_J_1pct": -0.075,
+   "time_30s": 0.005,
+   "time_0s": -0.011,
+   "goal_2m": 0.013,
+   "goal_20m": -0.031,
+   "ego_vx_0": 0.066,
+   "ego_vx_0.8": -0.036
+  },
+  "budget_channel_share": "预算整段变化折算约 0.14 m/s，占实测衰减 0.62 m/s 的约 22%",
+  "correction": "此前把残留衰减归因到 −z / V_total 为推断；实测显示预算通道只占 22%，其余来自分布式映射，不能靠再遮蔽单个目标项消除",
+  "implication": "继续在目标函数做减法不划算；先补时间/速度余量（需 0.486 m/s，参考 0.465 差 4%），再看回合内衰减是否仍致命"
+ },
+ "speed_margin_precheck": {
+  "date": "2026-11-14",
+  "intent": "按第 10 轮建议补时间/速度余量（initial_forward_speed 0.465 → 0.50 级）",
+  "verdict": "FALSIFIED — 提速不增加到达，且从 0.48 起出现超支；缺的是转向能力",
+  "speed_sweep_dev": {
+   "0.465": {
+    "uncal_goal": "2/6",
+    "uncal_within_budget": "2/6",
+    "cost_mean_J": 286.1,
+    "z_end_min_J": 1.8
+   },
+   "0.480": {
+    "uncal_goal": "2/6",
+    "uncal_within_budget": "2/6",
+    "cost_mean_J": 293.1,
+    "z_end_min_J": -13.8
+   },
+   "0.500": {
+    "uncal_goal": "2/6",
+    "uncal_within_budget": "2/6",
+    "cost_mean_J": 302.5,
+    "z_end_min_J": -35.2
+   },
+   "0.520": {
+    "uncal_goal": "2/6",
+    "uncal_within_budget": "1/6",
+    "cost_mean_J": 312.6,
+    "z_end_min_J": -57.4
+   },
+   "0.550": {
+    "uncal_goal": "2/6",
+    "uncal_within_budget": "0/6",
+    "cost_mean_J": 328.1,
+    "z_end_min_J": -92.1
+   },
+   "full_z_end_min_J": {
+    "0.465": 2.1,
+    "0.480": -16.4,
+    "0.500": -41.9,
+    "0.520": -68.4,
+    "0.550": -109.7
+   }
+  },
+  "per_map_at_0.465": {
+   "l1_empty-s2001": {
+    "label": "timeout",
+    "min_dist_m": 0.62
+   },
+   "l1_empty-s2002": {
+    "label": "timeout",
+    "min_dist_m": 0.92
+   },
+   "l2_single_detour-s2001": {
+    "label": "collision",
+    "min_dist_m": 8.36
+   },
+   "l2_single_detour-s2002": {
+    "label": "collision",
+    "min_dist_m": 8.36
+   },
+   "l3_multi_path-s2001": {
+    "label": "goal_reached",
+    "min_dist_m": 0.49
+   },
+   "l3_multi_path-s2002": {
+    "label": "goal_reached",
+    "min_dist_m": 0.49
+   }
+  },
+  "per_map_at_0.520": {
+   "l1_empty-s2001": {
+    "label": "timeout",
+    "min_dist_m": 1.71
+   },
+   "l1_empty-s2002": {
+    "label": "timeout",
+    "min_dist_m": 1.84
+   }
+  },
+  "r_goal_m": 0.5,
+  "steering_evidence": {
+   "straight": {
+    "uncal_goal": "2/6",
+    "full_goal": "2/6",
+    "cost_J": "286/341",
+    "z_end_J": "119/142"
+   },
+   "seek": {
+    "uncal_goal": "4/6",
+    "full_goal": "4/6",
+    "cost_J": "282/336",
+    "z_end_J": "123/146"
+   },
+   "note": "同一 0.465 m/s 下，朝目标转向把到达从 2/6 提到 4/6 且全在预算内"
+  },
+  "decision": "不提速、不冻结速度余量预登记；转向先验属方法语义变更，NAV-064 保持 false，等用户裁定"
+ },
+ "steering_curriculum": {
+  "date": "2026-11-14",
+  "authorization": "用户 14:58 授权按前置验证结论推进（转向先验 + 课程）",
+  "implementation": {
+   "steering_prior": "PolicyNetwork.forward: mean[:,2] += gain*obs[goal_dir_y_body]，只改 loc",
+   "cost_curriculum": "train_formal 更新循环按 update_idx 重绑 obj_cfg.joint_cost_weight",
+   "defaults": "gain=0.0 / enabled=False，逐位回归"
+  },
+  "offline_acceptance_sampled": {
+   "gain_0.0": {
+    "uncal_goal": "1/6",
+    "full_goal": "1/6",
+    "z_min_J": [
+     -3.5,
+     -4.1
+    ]
+   },
+   "gain_0.2": {
+    "uncal_goal": "4/6",
+    "uncal_within_budget": "4/6",
+    "full_goal": "4/6",
+    "full_within_budget": "4/6",
+    "z_min_J": [
+     7.5,
+     8.9
+    ],
+    "cost_J": [
+     285.6,
+     340.0
+    ]
+   },
+   "gain_0.4_to_2.0": "饱和一致（wz 被 ±1 截断）",
+   "chosen": 0.2,
+   "remaining_failures": "l2_single_detour 两图 collision（8.36 m），转向先验不解决绕障"
+  },
+  "tests": {
+   "test_steering_curriculum.py": "7/7 PASS",
+   "regression": "27 PASS / 1 既有 FAIL（test_nominal_env.py 历史口径）",
+   "g3": "PASS（散列未变 03db8787）",
+   "curriculum_switch_probe": "warmup=1 → update0=0.0 / update1=50.0 / update2=50.0"
+  },
+  "prereg": {
+   "main": "dbcca7ef1bc277ebb519c9319b0cdd7cd17de38aeb04a5e4172995268b59a9c2",
+   "control": "54ce184a2fdd9f9b3d6328f87f4007d21cd86ee31b5a53880fc947984bd68ffb",
+   "amendments": [
+    "r11.0.0 budget 块格式错",
+    "r11.0.1 结构缺 lr_policy → 改用 r10 模板"
+   ]
+  },
+  "launch": {
+   "at": "2026-11-14T15:15:26+08:00",
+   "tmux": "nav064-r11",
+   "runs": 8,
+   "main": 6,
+   "control": 2,
+   "host_load": 267.95
+  },
+  "resource": {
+   "cumulative_wall_clock_h": 15.1,
+   "protocol_cap_h": 12.0,
+   "over_cap_pct": 26
+  }
+ },
+ "round_11_result": {
+  "date": "2026-11-14",
+  "training": {
+   "runs": 8,
+   "all_exit_0": true,
+   "window": "2026-11-14T15:15:26+08:00 → 16:51:14+08:00",
+   "wall_h": 1.6,
+   "updates_each": 600
+  },
+  "dev": {
+   "closing_tier_met": false,
+   "sr_median": {
+    "uncalibrated": 0.0,
+    "full": 0.0
+   },
+   "threshold": 0.1,
+   "best_run": "nav064_r11_uncalibrated_s0 2/6 到达、2/6 预算内",
+   "arrived_within_budget_first_nonzero": true,
+   "control_arm": "2 run 全 0/6"
+  },
+  "timeline": "起点 4/6 → u50 掉到 2~3/6（成本项 u150 才开）；对照臂同点退化；u600 训练图 6/18（33%）与 dev 2/6（33%）比例相当，不是泛化问题",
+  "eval_script_fix": "eval_training_round.py 补传 steering_gain，r10 回归逐位一致"
+ },
+ "round_11_xray": {
+  "date": "2026-11-14T19:45:00+08:00",
+  "scope": "只读诊断，未改代码/契约/预登记/检查点，未启动训练",
+  "scripts": [
+   "scripts/diag_xray_signal.py",
+   "scripts/diag_xray_crosscheck.py"
+  ],
+  "reports": [
+   "reports/training_round_r11_xray.json",
+   "reports/training_round_r11_xray_crosscheck.txt"
+  ],
+  "sample": "3 runs × 6 env × 120 chunks = 720 chunks/run，约 8.3 万步/run",
+  "corrections_to_1919_analysis": [
+   "电费项 0.45 主导打分表 → 证伪：r11 实测均值 0.0063/0.0081/0.0008，含电费项的步仅 7.2%/9.4%/0.9%",
+   "到达被抹成 0、几乎不发声 → 部分证伪：到达步 g 0.053 vs 0.528、adv≈0 vs 0.144、可行 0.609 vs 0.036；真正问题是样本稀疏 0.055%/0.010%",
+   "共同停止 92% 视野归零 → 口径更正：92% 是 r6 数字；r11 主臂 uncal 3.4%，full 43.0%（后期 64.3%）",
+   "先修 D4/D5 符号体系 → 方案前提不成立"
+  ],
+  "new_findings": {
+   "full_variant": "可达性评价网络学反：P1 按距离桶 V_h 0–3m=0.999 vs 12–100m=0.689，corr −0.466；安全项饱和 37.4%→61.0%，vx 0.451→0.293，stop_now 0.264→0.644，到达样本 P1/P2/P3 全 0",
+   "main_uncal": "评价网络正常（V_h 随距离单调，corr +0.664）；控制距离后 3/5 桶前进反更优，「少动被奖励」不成立；病在 u50 抵消先验 + 到达正例稀疏（P2 抽样 0 步）",
+   "conclusion": "两个变体是两种病，不能一个方案通吃"
+  },
+  "compute": "51 s 诊断计算，无新增训练墙钟",
+  "blocker": "19:19 建议的第 1 步前提被推翻；改数学目标按 NAV-064 约束须回 NAV-061–063 重验，停下等用户裁定"
+ },
+ "round_11_rootcause": {
+  "date": "2026-11-14T20:50:00+08:00",
+  "authorization": "用户 20:39 授权按建议 A 详细分析逻辑，确认原因后优化",
+  "scope": "只读定位，未改代码/契约/预登记/检查点，未启动训练",
+  "script": "scripts/diag_rootcause_safety_y.py",
+  "report": "reports/training_round_r11_rootcause.json",
+  "code_chain": [
+   "vector.py:402-425 用膨胀障碍判 danger",
+   "geometry.py:365-368 update_safety_history 不可逆（once unsafe, always unsafe）",
+   "storage.py:322-324 h=max(g_norm, C*y)，C=1.0 → y=1 时 h≡1",
+   "targets.py:246-258 reach_values → V_h 目标恒 1",
+   "targets.py:75-113 W 被压平，stop_now 升高",
+   "margins_v1.json delta=2.6138664（790 样本 90 分位），训练与评估口径一致，非配置错误"
+  ],
+  "decisive_test": {
+   "C1": "h = max(g_norm, y_before) 最大误差 0.0",
+   "C2": "y=1 占比 主臂 2.18% / 对照 2.62% / 完整 49.42%；h≥0.99 与 y=1 重合",
+   "C3": "分层后完整变体 y=0 样本 corr(Vh,距离)=+0.7495、按距离 0.075→0.725 单调；y=1 样本 Vh≈0.995 与距离无关 → 推翻『评价网络学反』",
+   "C4": "完整变体 y=1 时 target_reach 0.9991 / stop_residual 0.9992（常数）；y=0 时 0.6399 / 0.6740",
+   "C5": "完整变体 stop_now 在 y=1 段 69.1%（y=0 段 17.5%）；feasible 恒 0；vx 0.4258→0.3294",
+   "C6": "到达步无 y=1，『环境与可行性判据分叉』猜测未发生，如实登记"
+  },
+  "geometry_control": {
+   "same_policy_same_6_dev_maps": true,
+   "uncalibrated": {
+    "delta_m": 0.0,
+    "danger_per_100_steps": 1.29,
+    "episodes_with_y": 3,
+    "post_y_frac": 0.013
+   },
+   "full": {
+    "delta_m": 2.6138664115280967,
+    "danger_per_100_steps": 42.5,
+    "episodes_with_y": 6,
+    "post_y_frac": 0.675,
+    "per_map_post_y_frac": [
+     0.81,
+     0.9,
+     0.753,
+     0.77,
+     0.453,
+     0.443
+    ],
+    "first_y_step_range": [
+     24,
+     167
+    ]
+   }
+  },
+  "corrections_to_1950": [
+   "『完整变体评价网络学反』被分层检验证伪：反转是 y=1 样本在近处集中的组成混杂",
+   "停止掩码 43%→64% 更正为 y 的下游结果（y=1 段 69.1%）",
+   "修 D4/D5 符号体系与本节根因无关"
+  ],
+  "optimization_options": [
+   "A 样本层隔离 y=1 段（推荐，默认关闭开关+逐位回归）",
+   "B 环境层区分保守裕度与真碰撞（改安全语义，代价最大）",
+   "C 调小冻结 delta（不建议，等于放宽判据）",
+   "D 分变体推进（改关闭档口径）"
+  ],
+  "blocker": "确证的原因与授权时认定的原因不同；四个方向都涉及冻结契约或验收语义，停下等方向裁定"
+ },
+ "round_11_deadstep_mask": {
+  "date": "2026-11-14T22:30:00+08:00",
+  "authorization": "用户 2026-11-14 20:57『可以 按照建议 详细分析一下对应的逻辑 确定确实是这个原因的话就可以优化并按照要求推进』",
+  "scope": "实施建议 A（样本层隔离盖章段）：改 ppo.py / train_formal.py，新增单测与冒烟预登记；不启用、不训练；未改契约与 r11 预登记",
+  "files": [
+   "src/camra_navigation/algorithm/ppo.py",
+   "scripts/train_formal.py",
+   "tests/test_dead_step_mask.py",
+   "config/dead_step_mask_prereg_v1.json",
+   "config/dead_step_mask_smoke_prereg.json"
+  ],
+  "prereg_sha256": {
+   "dead_step_mask_prereg_v1.json": "979a77194e8a284e084d19a4edf8ce200e812fa462bf9caa2991efca15ad297b",
+   "dead_step_mask_smoke_prereg.json": "2f178aed1599ac124ed5ffc566863bcb554c79d5de4b4efbf35bd1e412415a2d"
+  },
+  "verification": {
+   "unit_tests": "tests/test_dead_step_mask.py DM1-DM7 全 PASS（全 1 掩码差 0.0）",
+   "regression_suites": "10 套件 rc=0",
+   "gate_g3": "PASS 22/22",
+   "smoke": "deadmask_smoke3：退出码 0，store_problems 空，掩码字段已写日志；2 步/回合未触发盖章，占比 1.0，不构成行为证据"
+  },
+  "counter_evidence": {
+   "policy_channel": {
+    "full_cos_all_vs_masked": 0.954,
+    "full_grad_norm": [
+     0.7412,
+     0.9008
+    ],
+    "uncal_cos_all_vs_masked": 0.997,
+    "cos_live_vs_dead": {
+     "full": 0.51,
+     "uncal": 0.169
+    }
+   },
+   "reach_channel_err_mass_share_dead": {
+    "full": 0.0368,
+    "uncal": 0.0047
+   },
+   "prior_not_erased": {
+    "init_vx_bias": 0.5037,
+    "u50_vx_bias": [
+     0.5047,
+     0.4994
+    ],
+    "u600_vx_bias": [
+     0.4871,
+     0.4795
+    ],
+    "head_row_norm_vx": {
+     "init": 0.057,
+     "u600_full": 0.204
+    },
+    "log_std": {
+     "init": -3.0,
+     "u600": [
+      -2.29,
+      -1.95
+     ]
+    }
+   },
+   "det_vs_sampled_sr_identical": true,
+   "reading": "开关成立但改不动主因；退化在策略身体权重层，不在先验、不在噪声、不在样本加权"
+  },
+  "decision": "不启用、不训练；NAV-064 保持 false；等用户就能否新开轮次与下一步杠杆（身体权重/优势结构 vs 环境层安全语义）做裁定"
+ },
+ "round_11_policy_xray": {
+  "date": "2026-11-14T23:40:00+08:00",
+  "authorization": "用户 2026-11-14 23:17『@skill:create-plan-worklog 把策略层按照推荐做一下 按照要求』",
+  "scope": "策略层仪器化（policy_grad_decomp，默认关闭）+ 用冻结样本做策略层 X 光；不启用开关、不启动训练、不改契约与 r11 预登记",
+  "files": [
+   "src/camra_navigation/algorithm/ppo.py",
+   "scripts/train_formal.py",
+   "tests/test_policy_grad_decomp.py",
+   "scripts/diag_policy_xray.py",
+   "config/policy_decomp_smoke_prereg.json",
+   "reports/training_round_r11_policy_xray.json"
+  ],
+  "prereg_sha256": {
+   "policy_decomp_smoke_prereg.json": "0a626b7ff9f0b2775d10381fa9c89252a39f3e4cb92484b9b058d77e4621e35f"
+  },
+  "verification": {
+   "unit_tests": "PD1-PD6 全 PASS（9 断言；打开仪器化后参数更新逐位相同）",
+   "regression_suites": "11 套件 rc=0",
+   "gate_g3": "PASS 22/22",
+   "smoke": "pd_smoke：退出码 0、store_problems 空、[POLICY-DECOMP] enabled=True、两路梯度范数与动作统计已落盘；2 次更新不构成行为证据"
+  },
+  "findings": {
+   "entropy_share_of_grad": [
+    0.012,
+    0.0108,
+    0.0091,
+    0.0112,
+    0.0107
+   ],
+   "advantage_grad_norm_range": [
+    1.1366,
+    2.5762
+   ],
+   "head_weight_fro": {
+    "uncal": [
+     0.1018,
+     0.29
+    ],
+    "full": [
+     0.1159,
+     0.3194
+    ]
+   },
+   "forward_command": {
+    "uncal": [
+     0.462,
+     0.468
+    ],
+    "full": [
+     0.451,
+     0.25
+    ]
+   },
+   "steer_absmean": {
+    "uncal": [
+     0.054,
+     0.101
+    ],
+    "full": [
+     0.051,
+     0.173
+    ]
+   },
+   "adv_std": {
+    "uncal": [
+     0.1247,
+     0.1213
+    ],
+    "full": [
+     0.0875,
+     0.027
+    ]
+   },
+   "h_mean": {
+    "uncal": [
+     0.5401,
+     0.4489
+    ],
+    "full": [
+     0.7984,
+     0.9321
+    ]
+   }
+  },
+  "self_corrections": [
+   "成本通道主导优势方差：被「整回合未超支」子集（75%-98% 样本）否掉",
+   "「优势把靠近判为更差」：漏控「离终点多远」，同回合内 corr(优势,h)=+0.40~+0.72，方向正确；距离通道不需要改符号"
+  ],
+  "decision": "开关默认关闭、不启用、不训练；NAV-064 保持 false。下一步杠杆（是否新开一轮以使用该仪器化 / 是否处理完整变体 h 贴常数 1 的钉死）需按计划改预登记与资源上限，属用户裁定范围"
+ }
+}

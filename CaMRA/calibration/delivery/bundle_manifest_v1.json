@@ -1,0 +1,148 @@
+{
+  "schema": "camra-delivery-bundle-v1",
+  "controller": {
+    "name": "camra_go2_velocity_it2999_v2",
+    "path": "/pub/data/caohy/camra_bundles/frozen/camra_go2_velocity_it2999_v2",
+    "read_only": true,
+    "note": "交付包只引用、不修改、不复制 v2 本体（政策：不改 v2 与参考代码）"
+  },
+  "artifacts": {
+    "protocol": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/calibration_protocol_v1.0.2.json",
+      "sha256": "da76c72e8d0bcda1373a750b7e95778fea11290a9023c63acc7a1a68e97c711e",
+      "bytes": 19524
+    },
+    "power_model": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/power_model_v1.json",
+      "sha256": "e718595d1f2e1c41cdd07ce6e9d5f303649457394f2f1b0ae8b3d305f60915c6",
+      "bytes": 1613,
+      "content_sha256": "bfe3b1594c08f729af78d4a22adf204ea0f96491892b98e1e0b24932f2ea1f55"
+    },
+    "footprint": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/footprint_v1.json",
+      "sha256": "edff8978ff89467b6b532ce9f695603f4aea038df1b57a5393791436d7067726",
+      "bytes": 120549,
+      "content_sha256": "a11a3572d61be81a8eac9fe10fe203069f2b61d5555510335e6853aff42199ab"
+    },
+    "step_cost_schema": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/step_cost_schema_v1.json",
+      "sha256": "fe03749e8679c4a12c2690ce44d6128cb20409292fc2de1a4ddc9b1ea1ecd064",
+      "bytes": 1064,
+      "content_sha256": "a2a5fbc62f58dc46f44f0b88f140b148ef6dcf288a064b6ad98b7ff74ad95518"
+    },
+    "margins": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/margins_v1.json",
+      "sha256": "2be77607b31c2fa5577d861ca4c6842caf6ed1fb7704abd284d65e01855e1704",
+      "bytes": 21308,
+      "content_sha256": "dd76972dd49fc8d078982c73c5bcb6c6e3eaa5fe1dc89281866b3801d538b5ec"
+    },
+    "data_lock": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/data_lock_v1.json",
+      "sha256": "b214809bd287b170df984b0dfccef9b2360d66cc2922c62af321a5820ea44071",
+      "bytes": 14253
+    },
+    "near_obstacle_maps": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/near_obstacle_maps_v1.json",
+      "sha256": "78c0145f0ecddc71edaf2f64de7be05af3bd4d690e110b54ebaedfa6d9952ec3",
+      "bytes": 469693
+    },
+    "asset_geometry": {
+      "path": "/home/caohy/repositories/Paper/CaMRA/calibration/config/go2_asset_geometry_v1.json",
+      "sha256": "c80e73c601c9c275bc9649d7e50a1ec77e7b000b7c1d4ac2f17a815dbf8d8ff9",
+      "bytes": 26568
+    }
+  },
+  "reports": {
+    "power_fit": {
+      "path": "/pub/data/caohy/logs/camra/power_fit/power_fit_report.json",
+      "sha256": "f0d0c68578271f2cf9c9f64c6ffd79cf962fa4ed9df744eb199882e18afe3ced",
+      "bytes": 47511
+    },
+    "margins": {
+      "path": "/pub/data/caohy/logs/camra/margins/margin_report.json",
+      "sha256": "2afe4a162ab7ad1c650e9b561b59f501b4562f2662cee82a022e3a476703d11b",
+      "bytes": 44387
+    },
+    "heldout_coverage": {
+      "path": "/pub/data/caohy/logs/camra/heldout/heldout_coverage.json",
+      "sha256": "c17c8ac1b395eb5f6fd30454c559eae250efcb26256d0823eb1aefa79ce059fc",
+      "bytes": 34086
+    },
+    "near_obstacle_eval": {
+      "path": "/pub/data/caohy/logs/camra/near_obstacle/near_obstacle_eval.json",
+      "sha256": "43819fe27b2b967896162029db22239875ded5f7e4169781d815f76a43f8bf5d",
+      "bytes": 23755
+    },
+    "audit_all_splits": {
+      "path": "/pub/data/caohy/logs/camra/audit/audit_all_splits.json",
+      "sha256": "ac19ebf71cc33e83bd940de60c935cd0607f5a589f53e7046070e9facc1b91ee",
+      "bytes": 4908
+    }
+  },
+  "missing_reports": [],
+  "data_index": {
+    "baseline_dev": {
+      "manifest": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/baseline_dev.jsonl",
+      "sha256": "cb1fa189b15e28a13390aa49d6e712249fb6a404a81c9253fd3c5e70f5e1dad4",
+      "n_trials": 80,
+      "artifacts_root": "/pub/data/caohy/logs/camra/trials/baseline_dev"
+    },
+    "baseline_fit": {
+      "manifest": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/baseline_fit.jsonl",
+      "sha256": "ee178ad3d36bb019f3ca854c3903761cd5a0dc0442c2029855bdc637146453e7",
+      "n_trials": 240,
+      "artifacts_root": "/pub/data/caohy/logs/camra/trials/baseline_fit"
+    },
+    "baseline_validate": {
+      "manifest": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/baseline_validate.jsonl",
+      "sha256": "e1d59dd5f5e38ec3f3e323f6beaaad0a4ef7413fbcf26ca7da1dd21841c63eb0",
+      "n_trials": 80,
+      "artifacts_root": "/pub/data/caohy/logs/camra/trials/baseline_validate"
+    },
+    "calibration": {
+      "manifest": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/calibration.jsonl",
+      "sha256": "f99a3b07a73fa3b7970e1b03855a40ff6e06edcf26190fb0d394c962aa629f38",
+      "n_trials": 800,
+      "artifacts_root": "/pub/data/caohy/logs/camra/trials/calibration"
+    },
+    "heldout": {
+      "manifest": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/heldout.jsonl",
+      "sha256": "0b194c0f01d885f6389369cf3ffe8a203126c260c50ec275736f3de5702afe93",
+      "n_trials": 400,
+      "artifacts_root": "/pub/data/caohy/logs/camra/trials/heldout"
+    },
+    "near_obstacle": {
+      "manifest": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/near_obstacle.jsonl",
+      "sha256": "882d56b49b1e2160b442a1eb65b6235d88ed8843ce8db6bf10cdba51e1c9f370",
+      "n_trials": 200,
+      "artifacts_root": "/pub/data/caohy/logs/camra/trials/near_obstacle"
+    },
+    "pilot": {
+      "manifest": "/pub/data/caohy/logs/camra/trial_lists_v1.0.2/pilot.jsonl",
+      "sha256": "c5e3083ea9cc95104b32e824a44ccd01af1d33a78ba871eb9a08e1aa4c98e7cf",
+      "n_trials": 20,
+      "artifacts_root": "/pub/data/caohy/logs/camra/trials/pilot"
+    }
+  },
+  "code": {
+    "calibration_root": "/home/caohy/repositories/Paper/CaMRA/calibration",
+    "n_files": 73,
+    "tree_sha256": "991e8f9bb33a59e5d1aa33c2500d632b235cbdf4233a1f0064398d9ebe68bb5c"
+  },
+  "access_boundary": {
+    "in_repo": [
+      "config/*.json",
+      "src/camra_calibration/*.py",
+      "scripts/*.py",
+      "sim/*.py",
+      "tests/*.py",
+      "docs/implementation_handoff.md"
+    ],
+    "outside_repo": [
+      "/pub/data/caohy/logs/camra",
+      "/pub/data/caohy/camra_bundles/frozen/camra_go2_velocity_it2999_v2"
+    ],
+    "rule": "原始大文件（逐 trial 产物、冻结 bundle、日志）不复制进仓库；本索引记录其路径与散列"
+  },
+  "lock_sha256": "b214809bd287b170df984b0dfccef9b2360d66cc2922c62af321a5820ea44071"
+}

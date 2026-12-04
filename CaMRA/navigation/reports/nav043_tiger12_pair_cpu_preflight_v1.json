@@ -1,0 +1,967 @@
+{
+  "schema": "camra-nav043-tiger12-pair-cpu-preflight-v1",
+  "status": "PREPARED_ONLY",
+  "host": "tiger12.ios.ac.cn",
+  "tmux_pane": "%9",
+  "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+  "cwd": "/home/caohy/repositories/Paper",
+  "isaaclab_origin": "/pub/data/caohy/IsaacLab/source/isaaclab/isaaclab/__init__.py",
+  "isaaclab_sha256": "5c65afd240cfbc9d12a02306fdb65234048a5ee9accc5538f4fcc3dbf3b76fe9",
+  "verified_source_count": 296,
+  "pair_sha256": "6e783599f76e68cc483bfc9f4d3e7649e4b312f48335a5c7c578f974ab9d126c",
+  "pilot_sha256": "f33d829896347b4efef4217ba4ec191d4b9b24f69f7576d7b77120003cb02402",
+  "training_sha256": "6ba8f849d9487cbaf1141f60ff0228997a03bb9f0e681909741a8d187ca8feb4",
+  "split_sha256": "17db0f0810f1844c2e663ed33a930d9a47d931fef26acf75bfbe0472675fe0af",
+  "script_sha256": "8fa362e7843456fbc688082f1e51a237cedd274941e552583beb15ef2df15e2c",
+  "verified_network_roles": [
+    "policy",
+    "critic_cost",
+    "critic_reach"
+  ],
+  "methods": [
+    "full",
+    "uncalibrated"
+  ],
+  "map_seed": 9343217,
+  "maps": [
+    {
+      "level": "L1_empty",
+      "spec": {
+        "map_id": "l1_empty-s9343217",
+        "level": "L1_empty",
+        "seed": 9343217,
+        "extent": [
+          -11.0,
+          11.0,
+          -3.8,
+          3.8
+        ],
+        "start": [
+          -7.0,
+          -0.00437330422113813
+        ],
+        "start_yaw": 0.002099094569288827,
+        "goal": [
+          7.0,
+          -0.19913857273141355
+        ],
+        "islands": [],
+        "design_version": "1.0.2"
+      },
+      "geometry_hash": "8a2b6e73088fd5b965f8ed5eff221efd95a2b9774fb045c003639cb1f5b26418",
+      "layout_hash": "ad790aa234c28862764e716caaf949b890b300453382e48b55d645d7e377506b",
+      "layout_seen": true,
+      "reference_horizon_s": 45.0,
+      "admission": {
+        "map_id": "l1_empty-s9343217",
+        "level": "L1_empty",
+        "seed": 9343217,
+        "geometry_hash": "8a2b6e73088fd5b965f8ed5eff221efd95a2b9774fb045c003639cb1f5b26418",
+        "extent": [
+          -11.0,
+          11.0,
+          -3.8,
+          3.8
+        ],
+        "free_cells": 2041,
+        "free_fraction": 0.119938884644767,
+        "resolution_m": 0.1,
+        "grid_connected": true,
+        "start_margin_m": null,
+        "goal_margin_m": null,
+        "route": {
+          "polyline": [
+            [
+              -7.0,
+              4.440892098500626e-16
+            ],
+            [
+              7.0,
+              -0.19999999999999973
+            ]
+          ],
+          "length_m": 14.00142849854971,
+          "n_vertices": 2,
+          "total_turn_rad": 0.0,
+          "kappa_max_per_m": 0.0,
+          "v_cap_mps": 1.0,
+          "v_deadline_mps": 0.3111428555233269,
+          "t_min_s": 14.00142849854971,
+          "t_at_vmax_s": 14.00142849854971,
+          "t_turn_only_s": 0.0,
+          "min_nominal_margin_m": null,
+          "min_boundary_margin_m": 0.48063220049351907,
+          "min_physical_clearance_m": null,
+          "sweep_collisions": 0,
+          "n_samples": 142,
+          "n_commands": 142,
+          "feasible_in_time": true,
+          "predicted_energy_fast_J": 557.9614435721636,
+          "predicted_energy_deadline_J": 340.5689015162858,
+          "physical_status": "not_measured",
+          "reasons": [],
+          "admitted": true
+        },
+        "reasons": [],
+        "admitted": true,
+        "physical_status": "not_measured",
+        "note": "times and energies are nominal predictions from the frozen power model, not measurements; the grid is only a search device"
+      },
+      "routes": [
+        {
+          "gaps": [],
+          "polyline": [
+            [
+              -7.0,
+              -0.00437330422113813
+            ],
+            [
+              7.0,
+              -0.19913857273141355
+            ]
+          ],
+          "length_m": 14.001354702664235,
+          "feasible": true,
+          "n_gates": 0
+        }
+      ],
+      "scene": {
+        "map_id": "l1_empty-s9343217",
+        "level": "L1_empty",
+        "seed": 9343217,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          -0.00437330422113813
+        ],
+        "robot_spawn_yaw_rad": 0.002099094569288827,
+        "island_boxes": [],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              9.6
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              9.6
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -4.3
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              4.3
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -6.0,
+            15.0
+          ],
+          [
+            -4.5,
+            15.0
+          ],
+          [
+            -3.0,
+            15.0
+          ],
+          [
+            -1.5,
+            15.0
+          ],
+          [
+            0.0,
+            15.0
+          ],
+          [
+            1.5,
+            15.0
+          ],
+          [
+            3.0,
+            15.0
+          ],
+          [
+            4.5,
+            15.0
+          ]
+        ],
+        "env_spacing_m": 25.0,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "e_ref_nominal_J": 340.5689015162858,
+      "e_ref_consistent_J": {
+        "full": 405.4414193530464,
+        "uncalibrated": 340.5689015162858
+      }
+    },
+    {
+      "level": "L2_single_detour",
+      "spec": {
+        "map_id": "l2_single_detour-s9343217",
+        "level": "L2_single_detour",
+        "seed": 9343217,
+        "extent": [
+          -11.0,
+          11.0,
+          -8.2,
+          8.2
+        ],
+        "start": [
+          -7.0,
+          0.4754532474108134
+        ],
+        "start_yaw": -0.04261459004386445,
+        "goal": [
+          7.0,
+          0.3191518180332712
+        ],
+        "islands": [
+          {
+            "x": 0.6,
+            "y": 0.0,
+            "width": 2.0,
+            "depth": 2.0,
+            "yaw": 0.0
+          }
+        ],
+        "design_version": "1.0.2"
+      },
+      "geometry_hash": "075392027767508e37ea4182ac63f00330afa1467316f9fc84b0d79fe0015831",
+      "layout_hash": "e1ad1b807a4ca129adfefdfd6adcf3e677c2fd588d16fdcf60c5406810570e4e",
+      "layout_seen": false,
+      "reference_horizon_s": 45.0,
+      "admission": {
+        "map_id": "l2_single_detour-s9343217",
+        "level": "L2_single_detour",
+        "seed": 9343217,
+        "geometry_hash": "075392027767508e37ea4182ac63f00330afa1467316f9fc84b0d79fe0015831",
+        "extent": [
+          -11.0,
+          11.0,
+          -8.2,
+          8.2
+        ],
+        "free_cells": 9876,
+        "free_fraction": 0.27083504730563557,
+        "resolution_m": 0.1,
+        "grid_connected": true,
+        "start_margin_m": 3.4806322004935186,
+        "goal_margin_m": 2.2806322004935193,
+        "route": {
+          "polyline": [
+            [
+              -7.0,
+              0.5000000000000018
+            ],
+            [
+              -1.5,
+              4.000000000000002
+            ],
+            [
+              -0.09999999999999964,
+              4.200000000000001
+            ],
+            [
+              3.0,
+              4.100000000000001
+            ],
+            [
+              7.0,
+              0.3000000000000007
+            ]
+          ],
+          "length_m": 16.552274141083398,
+          "n_vertices": 5,
+          "total_turn_rad": 1.3264919723992774,
+          "kappa_max_per_m": 0.16881954843548302,
+          "v_cap_mps": 1.0,
+          "v_deadline_mps": 0.36782831424629775,
+          "t_min_s": 16.552274141083398,
+          "t_at_vmax_s": 16.552274141083398,
+          "t_turn_only_s": 1.3264919723992774,
+          "min_nominal_margin_m": 0.0021921987593214176,
+          "min_boundary_margin_m": 0.8806322004935172,
+          "min_physical_clearance_m": 2.733281953672671,
+          "sweep_collisions": 0,
+          "n_samples": 170,
+          "n_commands": 170,
+          "feasible_in_time": true,
+          "predicted_energy_fast_J": 668.6991224473837,
+          "predicted_energy_deadline_J": 409.9166681703491,
+          "physical_status": "not_measured",
+          "reasons": [],
+          "admitted": true
+        },
+        "reasons": [],
+        "admitted": true,
+        "physical_status": "not_measured",
+        "note": "times and energies are nominal predictions from the frozen power model, not measurements; the grid is only a search device"
+      },
+      "routes": [
+        {
+          "gaps": [
+            "x=+1 gap 7.20 m"
+          ],
+          "polyline": [
+            [
+              -7.0,
+              0.4754532474108134
+            ],
+            [
+              -3.5393677995064805,
+              4.6
+            ],
+            [
+              4.73936779950648,
+              4.6
+            ],
+            [
+              7.0,
+              0.3191518180332712
+            ]
+          ],
+          "length_m": 18.50385978567812,
+          "feasible": true,
+          "n_gates": 1
+        },
+        {
+          "gaps": [
+            "x=+1 gap 7.20 m"
+          ],
+          "polyline": [
+            [
+              -7.0,
+              0.4754532474108134
+            ],
+            [
+              -3.5393677995064805,
+              -4.6
+            ],
+            [
+              4.73936779950648,
+              -4.6
+            ],
+            [
+              7.0,
+              0.3191518180332712
+            ]
+          ],
+          "length_m": 19.835449102930443,
+          "feasible": true,
+          "n_gates": 1
+        }
+      ],
+      "scene": {
+        "map_id": "l2_single_detour-s9343217",
+        "level": "L2_single_detour",
+        "seed": 9343217,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          0.4754532474108134
+        ],
+        "robot_spawn_yaw_rad": -0.04261459004386445,
+        "island_boxes": [
+          {
+            "name": "island_0",
+            "center_xy": [
+              0.6,
+              0.0
+            ],
+            "size_xy": [
+              2.0,
+              2.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              18.4
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.5,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              18.4
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -8.7
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              8.7
+            ],
+            "size_xy": [
+              24.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -5.25,
+            15.0
+          ],
+          [
+            -3.75,
+            15.0
+          ],
+          [
+            -2.25,
+            15.0
+          ],
+          [
+            -0.75,
+            15.0
+          ],
+          [
+            0.75,
+            15.0
+          ],
+          [
+            2.25,
+            15.0
+          ],
+          [
+            3.75,
+            15.0
+          ]
+        ],
+        "env_spacing_m": 25.0,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "e_ref_nominal_J": 409.9166681703491,
+      "e_ref_consistent_J": {
+        "full": 487.9987427493013,
+        "uncalibrated": 409.9166681703491
+      }
+    },
+    {
+      "level": "L3_multi_path",
+      "spec": {
+        "map_id": "l3_multi_path-s9343217",
+        "level": "L3_multi_path",
+        "seed": 9343217,
+        "extent": [
+          -10.5,
+          10.5,
+          -11.75,
+          11.75
+        ],
+        "start": [
+          -7.0,
+          0.24676053446847257
+        ],
+        "start_yaw": -0.017899555178711744,
+        "goal": [
+          7.0,
+          -0.43010943576495864
+        ],
+        "islands": [
+          {
+            "x": -0.55,
+            "y": 4.125,
+            "width": 1.2,
+            "depth": 1.25,
+            "yaw": 0.0
+          },
+          {
+            "x": -0.55,
+            "y": -4.125,
+            "width": 1.2,
+            "depth": 1.25,
+            "yaw": 0.0
+          }
+        ],
+        "design_version": "1.0.2"
+      },
+      "geometry_hash": "f2e90cebd4393a88813d96964dbda269f17530f7b7144471d41325c87142fd6f",
+      "layout_hash": "7e8395e26c4bedc3387de29f4eeb79e89fd1728a4c9025b6a17139c899b532d9",
+      "layout_seen": false,
+      "reference_horizon_s": 45.0,
+      "admission": {
+        "map_id": "l3_multi_path-s9343217",
+        "level": "L3_multi_path",
+        "seed": 9343217,
+        "geometry_hash": "f2e90cebd4393a88813d96964dbda269f17530f7b7144471d41325c87142fd6f",
+        "extent": [
+          -10.5,
+          10.5,
+          -11.75,
+          11.75
+        ],
+        "free_cells": 15812,
+        "free_fraction": 0.3175355450236967,
+        "resolution_m": 0.1,
+        "grid_connected": true,
+        "start_margin_m": 3.5743656146721756,
+        "goal_margin_m": 4.478442942831034,
+        "route": {
+          "polyline": [
+            [
+              -7.0,
+              0.25
+            ],
+            [
+              7.0,
+              -0.4499999999999993
+            ]
+          ],
+          "length_m": 14.01748907615055,
+          "n_vertices": 2,
+          "total_turn_rad": 0.0,
+          "kappa_max_per_m": 0.0,
+          "v_cap_mps": 1.0,
+          "v_deadline_mps": 0.31149975724779,
+          "t_min_s": 14.01748907615055,
+          "t_at_vmax_s": 14.01748907615055,
+          "t_turn_only_s": 0.0,
+          "min_nominal_margin_m": 0.27401558618301847,
+          "min_boundary_margin_m": 0.380632200493519,
+          "min_physical_clearance_m": 3.074390377372345,
+          "sweep_collisions": 0,
+          "n_samples": 142,
+          "n_commands": 142,
+          "feasible_in_time": true,
+          "predicted_energy_fast_J": 557.9614435721636,
+          "predicted_energy_deadline_J": 340.9610390068706,
+          "physical_status": "not_measured",
+          "reasons": [],
+          "admitted": true
+        },
+        "reasons": [],
+        "admitted": true,
+        "physical_status": "not_measured",
+        "note": "times and energies are nominal predictions from the frozen power model, not measurements; the grid is only a search device"
+      },
+      "routes": [
+        {
+          "gaps": [
+            "x=-1 gap 7.00 m"
+          ],
+          "polyline": [
+            [
+              -7.0,
+              0.24676053446847257
+            ],
+            [
+              -4.289367799506481,
+              0.0
+            ],
+            [
+              3.1893677995064813,
+              0.0
+            ],
+            [
+              7.0,
+              -0.43010943576495864
+            ]
+          ],
+          "length_m": 14.03540525872964,
+          "feasible": true,
+          "n_gates": 1
+        },
+        {
+          "gaps": [
+            "x=-1 gap 7.00 m"
+          ],
+          "polyline": [
+            [
+              -7.0,
+              0.24676053446847257
+            ],
+            [
+              -4.289367799506481,
+              -8.25
+            ],
+            [
+              3.1893677995064813,
+              -8.25
+            ],
+            [
+              7.0,
+              -0.43010943576495864
+            ]
+          ],
+          "length_m": 25.096336755631725,
+          "feasible": true,
+          "n_gates": 1
+        },
+        {
+          "gaps": [
+            "x=-1 gap 7.00 m"
+          ],
+          "polyline": [
+            [
+              -7.0,
+              0.24676053446847257
+            ],
+            [
+              -4.289367799506481,
+              8.25
+            ],
+            [
+              3.1893677995064813,
+              8.25
+            ],
+            [
+              7.0,
+              -0.43010943576495864
+            ]
+          ],
+          "length_m": 25.408276984855416,
+          "feasible": true,
+          "n_gates": 1
+        }
+      ],
+      "scene": {
+        "map_id": "l3_multi_path-s9343217",
+        "level": "L3_multi_path",
+        "seed": 9343217,
+        "env_index": 0,
+        "num_envs": 1,
+        "env_origin_xy": [
+          0.0,
+          0.0
+        ],
+        "map_center_xy": [
+          0.0,
+          0.0
+        ],
+        "robot_spawn_xy": [
+          -7.0,
+          0.24676053446847257
+        ],
+        "robot_spawn_yaw_rad": -0.017899555178711744,
+        "island_boxes": [
+          {
+            "name": "island_0",
+            "center_xy": [
+              -0.55,
+              4.125
+            ],
+            "size_xy": [
+              1.2,
+              1.25
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "island_1",
+            "center_xy": [
+              -0.55,
+              -4.125
+            ],
+            "size_xy": [
+              1.2,
+              1.25
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "wall_boxes": [
+          {
+            "name": "wall_x_min",
+            "center_xy": [
+              -11.0,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              25.5
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_x_max",
+            "center_xy": [
+              11.0,
+              0.0
+            ],
+            "size_xy": [
+              1.0,
+              25.5
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_min",
+            "center_xy": [
+              0.0,
+              -12.25
+            ],
+            "size_xy": [
+              23.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "wall_y_max",
+            "center_xy": [
+              0.0,
+              12.25
+            ],
+            "size_xy": [
+              23.0,
+              1.0
+            ],
+            "height_m": 0.5,
+            "z_center_m": 0.25,
+            "yaw_rad": 0.0,
+            "quat_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "parking_positions_xy": [
+          [
+            -4.5,
+            15.75
+          ],
+          [
+            -3.0,
+            15.75
+          ],
+          [
+            -1.5,
+            15.75
+          ],
+          [
+            0.0,
+            15.75
+          ],
+          [
+            1.5,
+            15.75
+          ],
+          [
+            3.0,
+            15.75
+          ]
+        ],
+        "env_spacing_m": 26.5,
+        "constants": {
+          "wall_thickness_m": 1.0,
+          "obstacle_height_m": 0.5,
+          "env_spacing_margin_m": 1.0,
+          "parking_gap_m": 1.0
+        }
+      },
+      "e_ref_nominal_J": 340.9610390068706,
+      "e_ref_consistent_J": {
+        "full": 405.90825229068804,
+        "uncalibrated": 340.9610390068706
+      }
+    }
+  ],
+  "new_physical_episodes": 0,
+  "new_nominal_episodes": 0,
+  "new_W_queries": 0
+}

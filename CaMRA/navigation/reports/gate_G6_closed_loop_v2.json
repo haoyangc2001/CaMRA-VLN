@@ -1,0 +1,43 @@
+{
+  "schema": "camra-navigation-gate-G6-v2",
+  "gate": "G6",
+  "task": "NAV-050",
+  "review_date": "2026-11-23",
+  "verdict": "PASS_CLOSED_LOOP_SCOPE",
+  "scope": "Frozen upper navigation and Go2 v2 in Isaac, using the registered NAV-045 and NAV-047 comparisons.",
+  "acceptance": {
+    "success": "Arrived without collision, fall or leaving bounds.",
+    "energy": "Report measured positive joint mechanical work in J for successful runs. Allocation and overspend do not determine success.",
+    "comparative_efficiency": "Deferred to matched experiments with other algorithms."
+  },
+  "sources_sha256": {
+    "reports/gate_G6.json": "27e1066a4baf5e3e89c5d3c66bfb626d6dab2398101a138202eae4e447c4abcf",
+    "reports/independent_metrics_audit.json": "75419173c3c4cbd6e840e0e3518faa30e539a89ae566d505a62ac6f09002f7d1"
+  },
+  "results": {
+    "registered": 144,
+    "successful": 144,
+    "collisions": 0,
+    "missing": 0,
+    "rejected": 0,
+    "groups": [
+      {"split": "final_clean", "mode": "common_budget", "method": "full", "successes": 6, "registered": 6, "mean_success_work_J": 505.57},
+      {"split": "final_clean", "mode": "common_budget", "method": "uncalibrated", "successes": 6, "registered": 6, "mean_success_work_J": 520.61},
+      {"split": "final_clean", "mode": "method_selected_budget", "method": "full", "successes": 6, "registered": 6, "mean_success_work_J": 520.78},
+      {"split": "final_clean", "mode": "method_selected_budget", "method": "uncalibrated", "successes": 6, "registered": 6, "mean_success_work_J": 524.59},
+      {"split": "final_perturbed", "mode": "common_budget", "method": "full", "successes": 30, "registered": 30, "mean_success_work_J": 510.70},
+      {"split": "final_perturbed", "mode": "common_budget", "method": "uncalibrated", "successes": 30, "registered": 30, "mean_success_work_J": 503.50},
+      {"split": "final_perturbed", "mode": "method_selected_budget", "method": "full", "successes": 30, "registered": 30, "mean_success_work_J": 517.93},
+      {"split": "final_perturbed", "mode": "method_selected_budget", "method": "uncalibrated", "successes": 30, "registered": 30, "mean_success_work_J": 511.74}
+    ]
+  },
+  "historical_findings": {
+    "G3": "PASS",
+    "original_G4": "FAIL_WITH_STABILITY",
+    "updated_G4_pass": "PASS_NOT_ESTABLISHED",
+    "G5": "PASS_NAV045_RESEARCH_RELEASE",
+    "NAV-066": "FAIL_BUDGET_EFFICIENCY",
+    "previous_G6_review": "NOT_PASSED"
+  },
+  "limitations": "Observed results apply to the two fixed policies and registered cases. The previous G6 report retains the prior criteria and detailed findings."
+}

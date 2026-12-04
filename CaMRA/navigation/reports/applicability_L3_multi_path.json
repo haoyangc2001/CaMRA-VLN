@@ -1,0 +1,2021 @@
+{
+  "split": "new",
+  "level": "L3_multi_path",
+  "wallclock_s": 37.4,
+  "n": 12,
+  "episodes": [
+    {
+      "trial_id": "nav-L3_multi_path-clean-9001",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9001,
+      "profile": "clean",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.01017,
+        0.18652,
+        -0.1211
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 424.8467423130814,
+      "energy_offline_rel_diff": 2.943544319368247e-15,
+      "profile_applied": {
+        "env": 0,
+        "profile": "clean",
+        "seed": 9001,
+        "friction": 1.0,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5209999999999999,
+          "vy": 0.0,
+          "wz": 0.042822748635629855
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.2254358600935651
+        },
+        "change_rate_mean": 0.062252946415084026,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.32608695652173914,
+        "hold_max_s": 2.7,
+        "low_speed_share": 0.17333333333333334,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 85.05875835773155,
+          "window_complete": true,
+          "j_nom": 86.17626754278973,
+          "eps_c": -0.012967713930094469,
+          "eps_c_reason": "ok",
+          "eps_d": 0.4036188592215054,
+          "eps_d_along_abs": 0.37780753714074394,
+          "eps_d_cross_abs": 0.14329110604253092
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 164.03582261600525,
+          "window_complete": true,
+          "j_nom": 172.35210242074936,
+          "eps_c": -0.04825168760890567,
+          "eps_c_reason": "ok",
+          "eps_d": 1.0584256291190237,
+          "eps_d_along_abs": 0.8542816101539337,
+          "eps_d_cross_abs": 0.6248741816788428
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 323.68317537639433,
+          "window_complete": true,
+          "j_nom": 344.7317552646795,
+          "eps_c": -0.06105785024685187,
+          "eps_c_reason": "ok",
+          "eps_d": 3.47439400780113,
+          "eps_d_along_abs": 2.6962970568043967,
+          "eps_d_cross_abs": 2.191208776660122
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 424.84674231308264,
+          "window_complete": true,
+          "j_nom": 454.0083263996251,
+          "eps_c": -0.06423138605804772,
+          "eps_c_reason": "ok",
+          "eps_d": 5.564560101266896,
+          "eps_d_along_abs": 5.108407874884198,
+          "eps_d_cross_abs": 2.7900167436129535
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5209999999999999,
+        "mean_path_speed": 0.45994443869888113
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 5.564560101266896,
+        "along_max_abs": 5.108407874884198,
+        "cross_max_abs": 2.7900167436129535,
+        "along_at_max": -5.108407874884198,
+        "cross_at_max": -2.2064673359088203,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-clean-9002",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9002,
+      "profile": "clean",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.01012,
+        0.18679,
+        -0.19614
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 420.3366873210837,
+      "energy_offline_rel_diff": 2.569428248670454e-15,
+      "profile_applied": {
+        "env": 1,
+        "profile": "clean",
+        "seed": 9002,
+        "friction": 1.0,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5239999999999999,
+          "vy": 0.0,
+          "wz": 0.04979184727611237
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.32532124155499575
+        },
+        "change_rate_mean": 0.06058670428753666,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.33333333333333337,
+        "hold_max_s": 2.4000000000000004,
+        "low_speed_share": 0.17333333333333334,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 84.10869188767315,
+          "window_complete": true,
+          "j_nom": 86.23974239224644,
+          "eps_c": -0.024710770759038023,
+          "eps_c_reason": "ok",
+          "eps_d": 0.41651814644800506,
+          "eps_d_along_abs": 0.3933282425629521,
+          "eps_d_cross_abs": 0.13704108844730223
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 162.96971798090178,
+          "window_complete": true,
+          "j_nom": 172.41521708809273,
+          "eps_c": -0.054783442359179535,
+          "eps_c_reason": "ok",
+          "eps_d": 1.0931855869029772,
+          "eps_d_along_abs": 0.8865235710856824,
+          "eps_d_cross_abs": 0.6396332428211465
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 319.65722263005796,
+          "window_complete": true,
+          "j_nom": 344.80799114599523,
+          "eps_c": -0.07294137363912828,
+          "eps_c_reason": "ok",
+          "eps_d": 3.6088438963620058,
+          "eps_d_along_abs": 2.83034315236079,
+          "eps_d_cross_abs": 2.2389533063897717
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 420.3366873210826,
+          "window_complete": true,
+          "j_nom": 455.4054750259727,
+          "eps_c": -0.07700563482002507,
+          "eps_c_reason": "ok",
+          "eps_d": 5.911824427833429,
+          "eps_d_along_abs": 5.644709350853781,
+          "eps_d_cross_abs": 2.7892447926747956
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5239999999999999,
+        "mean_path_speed": 0.4623725760775523
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 5.911824427833429,
+        "along_max_abs": 5.644709350853781,
+        "cross_max_abs": 2.7892447926747956,
+        "along_at_max": -5.644709350853781,
+        "cross_at_max": -1.756964544295627,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-clean-9003",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9003,
+      "profile": "clean",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.01019,
+        0.18372,
+        0.09867
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 417.1800919457684,
+      "energy_offline_rel_diff": 3.4064076856882595e-15,
+      "profile_applied": {
+        "env": 2,
+        "profile": "clean",
+        "seed": 9003,
+        "friction": 1.0,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.52,
+          "vy": 0.0,
+          "wz": 0.03725557023661307
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.2198013038060529
+        },
+        "change_rate_mean": 0.05279877135876611,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.39473684210526316,
+        "hold_max_s": 6.300000000000001,
+        "low_speed_share": 0.17333333333333334,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 83.63875006702321,
+          "window_complete": true,
+          "j_nom": 86.08561950546746,
+          "eps_c": -0.02842367229858696,
+          "eps_c_reason": "ok",
+          "eps_d": 0.44016011152193424,
+          "eps_d_along_abs": 0.3806817888728763,
+          "eps_d_cross_abs": 0.2209576868894776
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 161.6503504914833,
+          "window_complete": true,
+          "j_nom": 172.25269903524202,
+          "eps_c": -0.06155113158249867,
+          "eps_c_reason": "ok",
+          "eps_d": 1.2090876776407857,
+          "eps_d_along_abs": 0.9062457545878886,
+          "eps_d_cross_abs": 0.8003821865297959
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 318.937067425029,
+          "window_complete": true,
+          "j_nom": 344.6358281464496,
+          "eps_c": -0.07456787316523629,
+          "eps_c_reason": "ok",
+          "eps_d": 3.8912130229984085,
+          "eps_d_along_abs": 2.9624555643220774,
+          "eps_d_cross_abs": 2.5229736066335637
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 417.18009194576695,
+          "window_complete": true,
+          "j_nom": 453.4991778261028,
+          "eps_c": -0.08008633235992914,
+          "eps_c_reason": "ok",
+          "eps_d": 6.144625220529911,
+          "eps_d_along_abs": 5.691691753660637,
+          "eps_d_cross_abs": 3.0198741006234116
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.52,
+        "mean_path_speed": 0.46053162546231535
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 6.144625220529911,
+        "along_max_abs": 5.691691753660637,
+        "cross_max_abs": 3.0198741006234116,
+        "along_at_max": -5.691691753660637,
+        "cross_at_max": -2.3153971758823086,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-clean-9004",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9004,
+      "profile": "clean",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.01022,
+        0.18413,
+        0.07928
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 419.05117446219975,
+      "energy_offline_rel_diff": 2.712958336592637e-16,
+      "profile_applied": {
+        "env": 3,
+        "profile": "clean",
+        "seed": 9004,
+        "friction": 1.0,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5209999999999999,
+          "vy": 0.0,
+          "wz": 0.03739461801587609
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.23241192819335477
+        },
+        "change_rate_mean": 0.05354121165005078,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.38961038961038963,
+        "hold_max_s": 5.4,
+        "low_speed_share": 0.17666666666666667,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 82.47533565708684,
+          "window_complete": true,
+          "j_nom": 86.08561950546746,
+          "eps_c": -0.041938292006498505,
+          "eps_c_reason": "ok",
+          "eps_d": 0.4525256245820362,
+          "eps_d_along_abs": 0.3877725306496611,
+          "eps_d_cross_abs": 0.23326359633881932
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 160.83124609282117,
+          "window_complete": true,
+          "j_nom": 172.2720053923019,
+          "eps_c": -0.06641101828139495,
+          "eps_c_reason": "ok",
+          "eps_d": 1.2392460343068148,
+          "eps_d_along_abs": 0.9333423495700823,
+          "eps_d_cross_abs": 0.8152317413129629
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 319.57394730534605,
+          "window_complete": true,
+          "j_nom": 344.64642120250596,
+          "eps_c": -0.07274839474519866,
+          "eps_c_reason": "ok",
+          "eps_d": 3.9306194841274826,
+          "eps_d_along_abs": 2.9622211471825834,
+          "eps_d_cross_abs": 2.583605117696375
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 419.0511744621999,
+          "window_complete": true,
+          "j_nom": 453.3613972336156,
+          "eps_c": -0.07567962993932573,
+          "eps_c_reason": "ok",
+          "eps_d": 6.200566017798347,
+          "eps_d_along_abs": 5.720618682330646,
+          "eps_d_cross_abs": 3.1272957296737576
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5209999999999999,
+        "mean_path_speed": 0.46139133328787674
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 6.200566017798347,
+        "along_max_abs": 5.720618682330646,
+        "cross_max_abs": 3.1272957296737576,
+        "along_at_max": -5.720618682330646,
+        "cross_at_max": -2.3919742541351123,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-friction_only-9101",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9101,
+      "profile": "friction_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.01032,
+        0.18544,
+        -0.04652
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 422.1876537626475,
+      "energy_offline_rel_diff": 2.9620838122396498e-15,
+      "profile_applied": {
+        "env": 4,
+        "profile": "friction_only",
+        "seed": 9101,
+        "friction": 0.9726011834143888,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5229999999999999,
+          "vy": 0.0,
+          "wz": 0.04269358558642332
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.21847153123544616
+        },
+        "change_rate_mean": 0.05956671045875204,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.3488372093023256,
+        "hold_max_s": 2.4000000000000004,
+        "low_speed_share": 0.17666666666666667,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 83.4730365172831,
+          "window_complete": true,
+          "j_nom": 86.15646587345623,
+          "eps_c": -0.031146000813385893,
+          "eps_c_reason": "ok",
+          "eps_d": 0.43776538588767405,
+          "eps_d_along_abs": 0.39648084738171574,
+          "eps_d_cross_abs": 0.1858584646803758
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 163.4283625210303,
+          "window_complete": true,
+          "j_nom": 172.32223947768557,
+          "eps_c": -0.05161189283294433,
+          "eps_c_reason": "ok",
+          "eps_d": 1.1429127782938309,
+          "eps_d_along_abs": 0.882452052135777,
+          "eps_d_cross_abs": 0.726311224248035
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 320.3144084270164,
+          "window_complete": true,
+          "j_nom": 344.7127825911807,
+          "eps_c": -0.07077884951281327,
+          "eps_c_reason": "ok",
+          "eps_d": 3.720778655857772,
+          "eps_d_along_abs": 2.8630692765965304,
+          "eps_d_cross_abs": 2.376347643611049
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 422.18765376264633,
+          "window_complete": true,
+          "j_nom": 454.28763038007355,
+          "eps_c": -0.07066002785629714,
+          "eps_c_reason": "ok",
+          "eps_d": 6.043096956549315,
+          "eps_d_along_abs": 5.632828822451498,
+          "eps_d_cross_abs": 2.859513041077912
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5229999999999999,
+        "mean_path_speed": 0.46306590685199656
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 6.043096956549315,
+        "along_max_abs": 5.632828822451498,
+        "cross_max_abs": 2.859513041077912,
+        "along_at_max": -5.632828822451498,
+        "cross_at_max": -2.188666325234449,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-friction_only-9102",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9102,
+      "profile": "friction_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.01021,
+        0.18392,
+        0.09525
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 417.4138926552433,
+      "energy_offline_rel_diff": 1.6341598550795812e-15,
+      "profile_applied": {
+        "env": 5,
+        "profile": "friction_only",
+        "seed": 9102,
+        "friction": 0.8208507632882447,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.52,
+          "vy": 0.0,
+          "wz": 0.03749147331876813
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.23473526323386174
+        },
+        "change_rate_mean": 0.047455196827362676,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.43478260869565216,
+        "hold_max_s": 7.0,
+        "low_speed_share": 0.18,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 83.92246252461236,
+          "window_complete": true,
+          "j_nom": 86.08561950546746,
+          "eps_c": -0.02512797135319123,
+          "eps_c_reason": "ok",
+          "eps_d": 0.425597961950661,
+          "eps_d_along_abs": 0.3705531124328126,
+          "eps_d_cross_abs": 0.20934186414310846
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 163.01784547573726,
+          "window_complete": true,
+          "j_nom": 172.23230884606198,
+          "eps_c": -0.05350020232592038,
+          "eps_c_reason": "ok",
+          "eps_d": 1.1270128577887826,
+          "eps_d_along_abs": 0.8411987585415824,
+          "eps_d_cross_abs": 0.750028419627776
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 319.9563734422626,
+          "window_complete": true,
+          "j_nom": 344.6356373909259,
+          "eps_c": -0.07160972711788721,
+          "eps_c_reason": "ok",
+          "eps_d": 3.688729472847409,
+          "eps_d_along_abs": 2.8475810522691756,
+          "eps_d_cross_abs": 2.4019198158312176
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 417.41389265524265,
+          "window_complete": true,
+          "j_nom": 452.3709141598363,
+          "eps_c": -0.0772751306735036,
+          "eps_c_reason": "ok",
+          "eps_d": 5.901759880026756,
+          "eps_d_along_abs": 5.526532907951301,
+          "eps_d_cross_abs": 2.8986136431024083
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.52,
+        "mean_path_speed": 0.4608697613421502
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 5.901759880026756,
+        "along_max_abs": 5.526532907951301,
+        "cross_max_abs": 2.8986136431024083,
+        "along_at_max": -5.526532907951301,
+        "cross_at_max": -2.070797841129055,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-friction_only-9103",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9103,
+      "profile": "friction_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.0103,
+        0.18594,
+        -0.10187
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 415.4052481781179,
+      "energy_offline_rel_diff": 1.778900118454089e-15,
+      "profile_applied": {
+        "env": 6,
+        "profile": "friction_only",
+        "seed": 9103,
+        "friction": 0.6114338109464175,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5129999999999999,
+          "vy": 0.0,
+          "wz": 0.04415821336176864
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.229288484777316
+        },
+        "change_rate_mean": 0.05976474525610296,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.34090909090909094,
+        "hold_max_s": 3.2,
+        "low_speed_share": 0.18333333333333332,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 84.51948890804482,
+          "window_complete": true,
+          "j_nom": 86.16533322422818,
+          "eps_c": -0.019101003322303346,
+          "eps_c_reason": "ok",
+          "eps_d": 0.39213107951568105,
+          "eps_d_along_abs": 0.35502093857001643,
+          "eps_d_cross_abs": 0.16651401352137904
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 164.00902816335685,
+          "window_complete": true,
+          "j_nom": 172.35055069563487,
+          "eps_c": -0.048398583576381264,
+          "eps_c_reason": "ok",
+          "eps_d": 1.0502001397461405,
+          "eps_d_along_abs": 0.8190929466575709,
+          "eps_d_cross_abs": 0.6572724535979203
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 321.8184295866996,
+          "window_complete": true,
+          "j_nom": 344.7340954921449,
+          "eps_c": -0.0664734536127931,
+          "eps_c_reason": "ok",
+          "eps_d": 3.5340898416526256,
+          "eps_d_along_abs": 2.6683828621972365,
+          "eps_d_cross_abs": 2.317223318889304
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 415.40524817811723,
+          "window_complete": true,
+          "j_nom": 448.9198738588052,
+          "eps_c": -0.07465614162412651,
+          "eps_c_reason": "ok",
+          "eps_d": 5.554189700560148,
+          "eps_d_along_abs": 5.122268689894864,
+          "eps_d_cross_abs": 2.881786413718614
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5129999999999999,
+        "mean_path_speed": 0.46147097717959357
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 5.554189700560148,
+        "along_max_abs": 5.122268689894864,
+        "cross_max_abs": 2.881786413718614,
+        "along_at_max": -5.120713874204326,
+        "cross_at_max": -2.1511189293806474,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-friction_only-9104",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9104,
+      "profile": "friction_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.0103,
+        0.18503,
+        0.00088
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 421.9494054291129,
+      "energy_offline_rel_diff": 1.8860267458891044e-15,
+      "profile_applied": {
+        "env": 7,
+        "profile": "friction_only",
+        "seed": 9104,
+        "friction": 1.1434568341685873,
+        "added_mass_kg": 0.0,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5259999999999999,
+          "vy": 0.0,
+          "wz": 0.04121366238658677
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.2218768096834398
+        },
+        "change_rate_mean": 0.05663790642768603,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.3658536585365854,
+        "hold_max_s": 3.9000000000000004,
+        "low_speed_share": 0.17,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 83.5406000455913,
+          "window_complete": true,
+          "j_nom": 86.11578969625683,
+          "eps_c": -0.02990380346912683,
+          "eps_c_reason": "ok",
+          "eps_d": 0.44470104871841726,
+          "eps_d_along_abs": 0.4076059600621627,
+          "eps_d_cross_abs": 0.1778100223639339
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 162.8297514627172,
+          "window_complete": true,
+          "j_nom": 172.28276149772816,
+          "eps_c": -0.0548691578474356,
+          "eps_c_reason": "ok",
+          "eps_d": 1.1219463237278218,
+          "eps_d_along_abs": 0.8890925945883029,
+          "eps_d_cross_abs": 0.6843083453930793
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 318.912629878586,
+          "window_complete": true,
+          "j_nom": 344.6740939237045,
+          "eps_c": -0.0747415152437332,
+          "eps_c_reason": "ok",
+          "eps_d": 3.579252108815928,
+          "eps_d_along_abs": 2.8001486100031605,
+          "eps_d_cross_abs": 2.2293975465045794
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 421.9494054291121,
+          "window_complete": true,
+          "j_nom": 456.6764584831066,
+          "eps_c": -0.07604301121486234,
+          "eps_c_reason": "ok",
+          "eps_d": 5.868218190621168,
+          "eps_d_along_abs": 5.541218021941717,
+          "eps_d_cross_abs": 2.744013956380561
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5259999999999999,
+        "mean_path_speed": 0.4602020518517722
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 5.868218190621168,
+        "along_max_abs": 5.541218021941717,
+        "cross_max_abs": 2.744013956380561,
+        "along_at_max": -5.540800702597476,
+        "cross_at_max": -1.932747346869863,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-mass_only-9201",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9201,
+      "profile": "mass_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.00784,
+        0.18429,
+        -0.08144
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 543.6065383256545,
+      "energy_offline_rel_diff": 1.882209773719819e-15,
+      "profile_applied": {
+        "env": 8,
+        "profile": "mass_only",
+        "seed": 9201,
+        "friction": 1.0,
+        "added_mass_kg": 2.7297744804121797,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5159999999999999,
+          "vy": 0.0,
+          "wz": 0.030157225787843564
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.22226713098251705
+        },
+        "change_rate_mean": 0.04954883891737011,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.41666666666666674,
+        "hold_max_s": 2.9000000000000004,
+        "low_speed_share": 0.18333333333333332,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 107.65631583039487,
+          "window_complete": true,
+          "j_nom": 86.11511556067991,
+          "eps_c": 0.25014424157088,
+          "eps_c_reason": "ok",
+          "eps_d": 0.3685604067416107,
+          "eps_d_along_abs": 0.3621191077616458,
+          "eps_d_cross_abs": 0.06860411949330111
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 209.98259756048353,
+          "window_complete": true,
+          "j_nom": 172.2602999203127,
+          "eps_c": 0.21898427935874432,
+          "eps_c_reason": "ok",
+          "eps_d": 0.7700802647467003,
+          "eps_d_along_abs": 0.7108229112003224,
+          "eps_d_cross_abs": 0.301762407536299
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 416.2645474559365,
+          "window_complete": true,
+          "j_nom": 344.5709036066014,
+          "eps_c": 0.20806644756978132,
+          "eps_c_reason": "ok",
+          "eps_d": 2.0141197249810925,
+          "eps_d_along_abs": 1.676940541579829,
+          "eps_d_cross_abs": 1.1155934235033216
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 543.6065383256555,
+          "window_complete": true,
+          "j_nom": 449.9853148426105,
+          "eps_c": 0.20805395286241846,
+          "eps_c_reason": "ok",
+          "eps_d": 3.1068734203254684,
+          "eps_d_along_abs": 2.8925924265862615,
+          "eps_d_cross_abs": 1.4703499423703539
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5159999999999999,
+        "mean_path_speed": 0.4605631812657286
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 3.1068734203254684,
+        "along_max_abs": 2.8925924265862615,
+        "cross_max_abs": 1.4703499423703539,
+        "along_at_max": -2.8925924265862615,
+        "cross_at_max": -1.1338304562767212,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-mass_only-9202",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9202,
+      "profile": "mass_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.01016,
+        0.18654,
+        -0.14922
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 425.0095161356901,
+      "energy_offline_rel_diff": 1.4712084876453914e-15,
+      "profile_applied": {
+        "env": 9,
+        "profile": "mass_only",
+        "seed": 9202,
+        "friction": 1.0,
+        "added_mass_kg": 0.12972847296665968,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5239999999999999,
+          "vy": 0.0,
+          "wz": 0.04634170632107615
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.25496884149839505
+        },
+        "change_rate_mean": 0.05766295371774514,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.3488372093023256,
+        "hold_max_s": 2.4000000000000004,
+        "low_speed_share": 0.17333333333333334,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 84.88078598220726,
+          "window_complete": true,
+          "j_nom": 86.19356556472447,
+          "eps_c": -0.015230598408548447,
+          "eps_c_reason": "ok",
+          "eps_d": 0.41303889930185467,
+          "eps_d_along_abs": 0.39035262437691315,
+          "eps_d_cross_abs": 0.13500355913287684
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 164.14584522214125,
+          "window_complete": true,
+          "j_nom": 172.3689137864702,
+          "eps_c": -0.04770621560286468,
+          "eps_c_reason": "ok",
+          "eps_d": 1.081614450885843,
+          "eps_d_along_abs": 0.8762495570658935,
+          "eps_d_cross_abs": 0.6340950513187349
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 322.95559594215354,
+          "window_complete": true,
+          "j_nom": 344.76300791718626,
+          "eps_c": -0.06325334062600756,
+          "eps_c_reason": "ok",
+          "eps_d": 3.5757043137556934,
+          "eps_d_along_abs": 2.7935563640195067,
+          "eps_d_cross_abs": 2.2319731585431732
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 425.0095161356907,
+          "window_complete": true,
+          "j_nom": 455.33887574715783,
+          "eps_c": -0.06660832454004763,
+          "eps_c_reason": "ok",
+          "eps_d": 5.833531367648919,
+          "eps_d_along_abs": 5.4902767421835845,
+          "eps_d_cross_abs": 2.825630755512459
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5239999999999999,
+        "mean_path_speed": 0.46273510318438754
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 5.833531367648919,
+        "along_max_abs": 5.4902767421835845,
+        "cross_max_abs": 2.825630755512459,
+        "along_at_max": -5.4902767421835845,
+        "cross_at_max": -1.9715348111514246,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-mass_only-9203",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9203,
+      "profile": "mass_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.00811,
+        0.18324,
+        0.0913
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 495.65032483215685,
+      "energy_offline_rel_diff": 9.174761482108504e-16,
+      "profile_applied": {
+        "env": 10,
+        "profile": "mass_only",
+        "seed": 9203,
+        "friction": 1.0,
+        "added_mass_kg": 1.912394654131929,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5179999999999999,
+          "vy": 0.0,
+          "wz": 0.02608232059285958
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.21723808221762075
+        },
+        "change_rate_mean": 0.036605923020503424,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.5660377358490566,
+        "hold_max_s": 10.700000000000001,
+        "low_speed_share": 0.18,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 98.34781054782476,
+          "window_complete": true,
+          "j_nom": 86.08561950546746,
+          "eps_c": 0.14244180517953414,
+          "eps_c_reason": "ok",
+          "eps_d": 0.39090294952867105,
+          "eps_d_along_abs": 0.3726359789847618,
+          "eps_d_cross_abs": 0.1180997168340506
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 192.18620040842674,
+          "window_complete": true,
+          "j_nom": 172.17123901093495,
+          "eps_c": 0.11625031865061154,
+          "eps_c_reason": "ok",
+          "eps_d": 0.8829442328574281,
+          "eps_d_along_abs": 0.7304105205118874,
+          "eps_d_cross_abs": 0.49607558885894193
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 378.0607626182566,
+          "window_complete": true,
+          "j_nom": 344.5138986727385,
+          "eps_c": 0.09737448641334796,
+          "eps_c_reason": "ok",
+          "eps_d": 2.5607247618913744,
+          "eps_d_along_abs": 2.003429751540361,
+          "eps_d_cross_abs": 1.5948606637592397
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 495.6503248321573,
+          "window_complete": true,
+          "j_nom": 451.3445672597819,
+          "eps_c": 0.09816393236184492,
+          "eps_c_reason": "ok",
+          "eps_d": 4.016356517247872,
+          "eps_d_along_abs": 3.6232477691965213,
+          "eps_d_cross_abs": 2.0856101092987256
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5179999999999999,
+        "mean_path_speed": 0.4591843904654522
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 4.016356517247872,
+        "along_max_abs": 3.6232477691965213,
+        "cross_max_abs": 2.0856101092987256,
+        "along_at_max": -3.6232477691965213,
+        "cross_at_max": -1.7329729590076952,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    },
+    {
+      "trial_id": "nav-L3_multi_path-mass_only-9204",
+      "kind": "new",
+      "level": "L3_multi_path",
+      "family": "nav_feedback_L3_multi_path",
+      "seed": 9204,
+      "profile": "mass_only",
+      "outcome": "goal_reached",
+      "fell": false,
+      "fall_at_s": null,
+      "init_pose": [
+        -7.00901,
+        0.18556,
+        -0.13029
+      ],
+      "substeps_recorded": 6000,
+      "total_j": 464.8191540563023,
+      "energy_offline_rel_diff": 3.424161233919023e-15,
+      "profile_applied": {
+        "env": 11,
+        "profile": "mass_only",
+        "seed": 9204,
+        "friction": 1.0,
+        "added_mass_kg": 1.2429482463536434,
+        "friction_readback_ok": true,
+        "mass_readback_ok": true,
+        "friction_readback": {
+          "checked_envs": 1,
+          "shapes_per_env": 27,
+          "readback_max_abs_diff": 0.0,
+          "static_match": true,
+          "dynamic_match": true,
+          "restitution_match": true,
+          "ok": true
+        },
+        "mass_readback": {
+          "body": "base",
+          "expected_mass_kg": null,
+          "readback_mass_max_abs_diff": 0.0,
+          "mass_match": true
+        }
+      },
+      "obs_cmd_mismatch_steps": 0,
+      "command_stats": {
+        "n_points": 300,
+        "mean_abs": {
+          "vx": 0.5209999999999999,
+          "vy": 0.0,
+          "wz": 0.04063091365078217
+        },
+        "max_abs": {
+          "vx": 0.6,
+          "vy": 0.0,
+          "wz": 0.22960341268207562
+        },
+        "change_rate_mean": 0.05471344942037329,
+        "change_rate_max": 0.3,
+        "switch_per_s": {
+          "vx": 0.0,
+          "vy": 0.0,
+          "wz": 0.0
+        },
+        "switch_count": {
+          "vx": 0,
+          "vy": 0,
+          "wz": 0
+        },
+        "hold_mean_s": 0.3703703703703704,
+        "hold_max_s": 2.6,
+        "low_speed_share": 0.17666666666666667,
+        "domain_ok": true
+      },
+      "prefixes": {
+        "5": {
+          "t_s": 5,
+          "substeps_available": 1000,
+          "j_exec": 92.15833123516317,
+          "window_complete": true,
+          "j_nom": 86.17723021073972,
+          "eps_c": 0.06940465607675177,
+          "eps_c_reason": "ok",
+          "eps_d": 0.39471884346605,
+          "eps_d_along_abs": 0.3811309127015516,
+          "eps_d_cross_abs": 0.10267518088836458
+        },
+        "10": {
+          "t_s": 10,
+          "substeps_available": 2000,
+          "j_exec": 178.9273271090645,
+          "window_complete": true,
+          "j_nom": 172.34205018218574,
+          "eps_c": 0.03821050590913441,
+          "eps_c_reason": "ok",
+          "eps_d": 0.9634064150271419,
+          "eps_d_along_abs": 0.8182423062136545,
+          "eps_d_cross_abs": 0.5085582059485518
+        },
+        "20": {
+          "t_s": 20,
+          "substeps_available": 4000,
+          "j_exec": 353.8055517903928,
+          "window_complete": true,
+          "j_nom": 344.7034412960275,
+          "eps_c": 0.026405626993867254,
+          "eps_c_reason": "ok",
+          "eps_d": 3.119127259024604,
+          "eps_d_along_abs": 2.4139280786432997,
+          "eps_d_cross_abs": 1.9971696173205407
+        },
+        "30": {
+          "t_s": 30,
+          "substeps_available": 6000,
+          "j_exec": 464.8191540563039,
+          "window_complete": true,
+          "j_nom": 453.40613543730717,
+          "eps_c": 0.02517173396427231,
+          "eps_c_reason": "ok",
+          "eps_d": 5.033582764108669,
+          "eps_d_along_abs": 4.607303097475427,
+          "eps_d_cross_abs": 2.5489290711242996
+        }
+      },
+      "in_domain": [
+        true,
+        {}
+      ],
+      "speed": {
+        "mean_cmd_vx": 0.5209999999999999,
+        "mean_path_speed": 0.4597318187668018
+      },
+      "tracking_decomposition": {
+        "n_grid_points": 300,
+        "eps_d_max": 5.033582764108669,
+        "along_max_abs": 4.607303097475427,
+        "cross_max_abs": 2.5489290711242996,
+        "along_at_max": -4.607303097475427,
+        "cross_at_max": -2.027242859433768,
+        "note": "along = 沿名义航向的滞后（正=落后于名义），cross = 横向偏移；诊断用，不参与门禁判定"
+      }
+    }
+  ],
+  "latency": {
+    "nav_period_s": 0.1,
+    "ctrl_dt_s": 0.02,
+    "changed_command_writes": 263,
+    "first_response_substep": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "first_response_substep_max": 1,
+    "n_no_response": 0,
+    "obs_cmd_mismatch_total": 0
+  },
+  "controller": {
+    "kind": "heading_p_feedback",
+    "nav_period_s": 0.1,
+    "vx_cruise": 0.6,
+    "vx_near_goal": 0.3,
+    "k_wz": 1.5,
+    "wz_limit": 0.8,
+    "wz_deadband_rad_s": 0.2
+  },
+  "recorder_problems": [],
+  "env_origins": [
+    [
+      0.0,
+      -145.75
+    ],
+    [
+      0.0,
+      -119.25
+    ],
+    [
+      0.0,
+      -92.75
+    ],
+    [
+      0.0,
+      -66.25
+    ],
+    [
+      0.0,
+      -39.75
+    ],
+    [
+      0.0,
+      -13.25
+    ],
+    [
+      0.0,
+      13.25
+    ],
+    [
+      0.0,
+      39.75
+    ],
+    [
+      0.0,
+      66.25
+    ],
+    [
+      0.0,
+      92.75
+    ],
+    [
+      0.0,
+      119.25
+    ],
+    [
+      0.0,
+      145.75
+    ]
+  ]
+}

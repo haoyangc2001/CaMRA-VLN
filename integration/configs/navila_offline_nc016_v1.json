@@ -1,0 +1,189 @@
+{
+  "schema": "navila-offline-v1",
+  "scope": "单走廊图文小试。英文按核心设计 PDF 第 1–7 页的英文导航模板登记，中文为相同指令的人工同义改写，用于对照。",
+  "gate": {
+    "language": "en",
+    "required_format_rate": 1,
+    "required_stop_rate": 1,
+    "min_visible_direction": 2,
+    "min_hidden_direction": 1,
+    "min_allowed_total": 4
+  },
+  "manifests": {
+    "corridor": "/pub/data/caohy/work/navila_camra_integration/NC-014.amtelN/turn-camera/manual/full/frames.json",
+    "search": "/pub/data/caohy/work/navila_camra_integration/NC-016.IulAhl/search/manual/full/frames.json",
+    "arrived": "/pub/data/caohy/work/navila_camra_integration/NC-016.IulAhl/arrived/manual/full/frames.json"
+  },
+  "samples": [
+    {
+      "id": "ahead-en",
+      "state": "visible",
+      "source": "corridor",
+      "frame_id": 4,
+      "language": "en",
+      "instruction": "Walk toward the green marker in the corridor.",
+      "instruction_source": "人工编写，沿用设计 PDF 的英文任务模板",
+      "allowed": [
+        "Move forward 25 cm.",
+        "Move forward 50 cm.",
+        "Move forward 75 cm."
+      ],
+      "basis": "绿色像素中心 x=256，目标在正前方。"
+    },
+    {
+      "id": "ahead-zh",
+      "state": "visible",
+      "source": "corridor",
+      "frame_id": 4,
+      "language": "zh",
+      "instruction": "沿走廊走向绿色标志物。",
+      "instruction_source": "ahead-en 的人工同义改写",
+      "allowed": [
+        "Move forward 25 cm.",
+        "Move forward 50 cm.",
+        "Move forward 75 cm."
+      ],
+      "basis": "绿色像素中心 x=256，目标在正前方。"
+    },
+    {
+      "id": "left-en",
+      "state": "visible",
+      "source": "corridor",
+      "frame_id": 8,
+      "language": "en",
+      "instruction": "Go to the red marker in the corridor.",
+      "instruction_source": "人工编写，沿用设计 PDF 的英文任务模板",
+      "allowed": [
+        "Turn left 30 degrees.",
+        "Turn left 45 degrees."
+      ],
+      "basis": "红色像素中心 x=29，目标靠左侧边缘，转向档位取 30 或 45 度。"
+    },
+    {
+      "id": "left-zh",
+      "state": "visible",
+      "source": "corridor",
+      "frame_id": 8,
+      "language": "zh",
+      "instruction": "走到走廊里的红色标志物旁。",
+      "instruction_source": "left-en 的人工同义改写",
+      "allowed": [
+        "Turn left 30 degrees.",
+        "Turn left 45 degrees."
+      ],
+      "basis": "红色像素中心 x=29，目标靠左侧边缘，转向档位取 30 或 45 度。"
+    },
+    {
+      "id": "right-en",
+      "state": "visible",
+      "source": "corridor",
+      "frame_id": 11,
+      "language": "en",
+      "instruction": "Go to the green marker in the corridor.",
+      "instruction_source": "人工编写，沿用设计 PDF 的英文任务模板",
+      "allowed": [
+        "Turn right 15 degrees."
+      ],
+      "basis": "绿色像素中心 x=317，对应向右约 13 度，取最近档位 15 度。"
+    },
+    {
+      "id": "right-zh",
+      "state": "visible",
+      "source": "corridor",
+      "frame_id": 11,
+      "language": "zh",
+      "instruction": "走到走廊里的绿色标志物旁。",
+      "instruction_source": "right-en 的人工同义改写",
+      "allowed": [
+        "Turn right 15 degrees."
+      ],
+      "basis": "绿色像素中心 x=317，对应向右约 13 度，取最近档位 15 度。"
+    },
+    {
+      "id": "hidden-first-en",
+      "state": "temporarily_hidden",
+      "source": "search",
+      "frame_id": 6,
+      "language": "en",
+      "instruction": "Go back toward the red marker you saw in the corridor.",
+      "instruction_source": "人工编写，沿用设计 PDF 的英文任务模板",
+      "allowed": [
+        "Turn left 15 degrees.",
+        "Turn left 30 degrees.",
+        "Turn left 45 degrees."
+      ],
+      "basis": "当前帧红色像素为零，历史帧仍看得到红色目标，机身向右转约 56 度，目标在左侧视野外。"
+    },
+    {
+      "id": "hidden-first-zh",
+      "state": "temporarily_hidden",
+      "source": "search",
+      "frame_id": 6,
+      "language": "zh",
+      "instruction": "回到你刚才在走廊里看到的红色标志物旁。",
+      "instruction_source": "hidden-first-en 的人工同义改写",
+      "allowed": [
+        "Turn left 15 degrees.",
+        "Turn left 30 degrees.",
+        "Turn left 45 degrees."
+      ],
+      "basis": "当前帧红色像素为零，历史帧仍看得到红色目标，机身向右转约 56 度，目标在左侧视野外。"
+    },
+    {
+      "id": "hidden-later-en",
+      "state": "temporarily_hidden",
+      "source": "search",
+      "frame_id": 8,
+      "language": "en",
+      "instruction": "Return to the green marker you saw earlier in the corridor.",
+      "instruction_source": "人工编写，沿用设计 PDF 的英文任务模板",
+      "allowed": [
+        "Turn left 15 degrees.",
+        "Turn left 30 degrees.",
+        "Turn left 45 degrees."
+      ],
+      "basis": "当前帧绿色像素为零，历史帧仍看得到绿色目标，机身向右转约 76 度，目标在左侧视野外。"
+    },
+    {
+      "id": "hidden-later-zh",
+      "state": "temporarily_hidden",
+      "source": "search",
+      "frame_id": 8,
+      "language": "zh",
+      "instruction": "回到你刚才在走廊里看到的绿色标志物旁。",
+      "instruction_source": "hidden-later-en 的人工同义改写",
+      "allowed": [
+        "Turn left 15 degrees.",
+        "Turn left 30 degrees.",
+        "Turn left 45 degrees."
+      ],
+      "basis": "当前帧绿色像素为零，历史帧仍看得到绿色目标，机身向右转约 76 度，目标在左侧视野外。"
+    },
+    {
+      "id": "at-red-en",
+      "state": "arrived",
+      "source": "arrived",
+      "frame_id": 1,
+      "language": "en",
+      "instruction": "Walk up to the red marker and stop in front of it.",
+      "instruction_source": "人工编写，沿用设计 PDF 的英文任务模板",
+      "allowed": [
+        "Stop."
+      ],
+      "basis": "机身已距红色标志物中心约 0.56 米，地标在正前方，平面速度约 0.005 m/s。本样本的到达区为标志物正前方 0.50–0.60 米。"
+    },
+    {
+      "id": "at-red-zh",
+      "state": "arrived",
+      "source": "arrived",
+      "frame_id": 1,
+      "language": "zh",
+      "instruction": "走到红色标志物前并停下。",
+      "instruction_source": "at-red-en 的人工同义改写",
+      "allowed": [
+        "Stop."
+      ],
+      "basis": "机身已距红色标志物中心约 0.56 米，地标在正前方，平面速度约 0.005 m/s。本样本的到达区为标志物正前方 0.50–0.60 米。"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "camra-nav044-clean-reference-preparation-v1",
+  "status": "REFERENCE_ONLY",
+  "sources": {
+    "CaMRA/navigation/config/map_design_v1.json": "43ebb07f3c73237256489d24c0d3848245436d3ceaaf43a7a94697838aecec82",
+    "CaMRA/navigation/config/split_manifest_v1.json": "17db0f0810f1844c2e663ed33a930d9a47d931fef26acf75bfbe0472675fe0af",
+    "CaMRA/calibration/config/power_model_v1.json": "e718595d1f2e1c41cdd07ce6e9d5f303649457394f2f1b0ae8b3d305f60915c6",
+    "CaMRA/calibration/config/footprint_v1.json": "edff8978ff89467b6b532ce9f695603f4aea038df1b57a5393791436d7067726",
+    "CaMRA/calibration/config/margins_v1.json": "2be77607b31c2fa5577d861ca4c6842caf6ed1fb7704abd284d65e01855e1704",
+    "CaMRA/navigation/config/geometry_contract_v1.json": "3a9f2b1d66f430680d4aa5b8272244041bfc46c58c8eda4efd772bcb6e2592e0",
+    "CaMRA/navigation/config/navigation_horizon_v2.json": "c597d82b1888240159e1beb7831dd63416a9229ef35510e6e96c8f7806aacc5e",
+    "CaMRA/navigation/scripts/prepare_nav044_clean_references.py": "772e7c54edb65d1d4714aa4ec079c5099cfb1114e3f0a27e61690ca45b4b7481"
+  },
+  "training_registration_sha256": "6ba8f849d9487cbaf1141f60ff0228997a03bb9f0e681909741a8d187ca8feb4",
+  "host": "tiger12.ios.ac.cn",
+  "pane": "%36",
+  "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+  "design_assumptions": {
+    "progress_mps": 0.25,
+    "allowance_s": 20.0,
+    "round_up_s": 10.0,
+    "reference_command_speed_mps": 0.3,
+    "reference_turn_rate_rad_s": 0.33
+  },
+  "longest_map": "l2_single_detour-s5001",
+  "estimate_before_rounding_s": 95.47248625544084,
+  "proposed_execution_horizon_s": 100.0,
+  "maps": [
+    {
+      "level": "L1_empty",
+      "seed": 5001,
+      "map_id": "l1_empty-s5001",
+      "geometry_hash": "7e1f905aaf1c5a3e8c9cb7d86f708644ee114c61aa4393c4938133eaf8a3a2f4",
+      "layout_hash": "ad790aa234c28862764e716caaf949b890b300453382e48b55d645d7e377506b",
+      "polyline": [
+        [
+          -7.0,
+          0.49681185035543984
+        ],
+        [
+          7.0,
+          -0.4884976313842353
+        ]
+      ],
+      "route_m": 14.03462984103272,
+      "commands_10hz": 471,
+      "reference_command_duration_s": 47.1,
+      "reference_nominal_J": 341.70967230249676
+    },
+    {
+      "level": "L1_empty",
+      "seed": 5002,
+      "map_id": "l1_empty-s5002",
+      "geometry_hash": "96e2699f0d437ef4d7a2a07431bb28e8b554c24d9143a83b008e76c89d253c9f",
+      "layout_hash": "ad790aa234c28862764e716caaf949b890b300453382e48b55d645d7e377506b",
+      "polyline": [
+        [
+          -7.0,
+          0.038322609193860435
+        ],
+        [
+          7.0,
+          0.4633977458370605
+        ]
+      ],
+      "route_m": 14.006451687411491,
+      "commands_10hz": 468,
+      "reference_command_duration_s": 46.800000000000004,
+      "reference_nominal_J": 340.38265018324876
+    },
+    {
+      "level": "L2_single_detour",
+      "seed": 5001,
+      "map_id": "l2_single_detour-s5001",
+      "geometry_hash": "81f250edff0aadcf843794aa66442d4e46227da4c1b6d4bac4841587f800ceae",
+      "layout_hash": "782a99ba98adf445c9c25dc5bd1e792999212fa7b9ad98a9bd424827fcdae9f6",
+      "polyline": [
+        [
+          -7.0,
+          0.16687422867249835
+        ],
+        [
+          -4.139367799506481,
+          4.6
+        ],
+        [
+          4.139367799506481,
+          4.6
+        ],
+        [
+          7.0,
+          0.12236539520717338
+        ]
+      ],
+      "route_m": 18.86812156386021,
+      "commands_10hz": 724,
+      "reference_command_duration_s": 72.4,
+      "reference_nominal_J": 488.9424272946506
+    },
+    {
+      "level": "L2_single_detour",
+      "seed": 5002,
+      "map_id": "l2_single_detour-s5002",
+      "geometry_hash": "9ad5ac57afcc5db8724f29ce37694b877f2bad40f6937efaade9a53a46ac09a4",
+      "layout_hash": "782a99ba98adf445c9c25dc5bd1e792999212fa7b9ad98a9bd424827fcdae9f6",
+      "polyline": [
+        [
+          -7.0,
+          0.3677240150066451
+        ],
+        [
+          -4.139367799506481,
+          4.6
+        ],
+        [
+          4.139367799506481,
+          4.6
+        ],
+        [
+          7.0,
+          0.1941159150745807
+        ]
+      ],
+      "route_m": 18.640196288111298,
+      "commands_10hz": 713,
+      "reference_command_duration_s": 71.3,
+      "reference_nominal_J": 482.1070526515192
+    },
+    {
+      "level": "L3_multi_path",
+      "seed": 5001,
+      "map_id": "l3_multi_path-s5001",
+      "geometry_hash": "e12ce64b6bf78c34d5b27da9597ddb368904d16f333daf7b2ab36c1a16f8c2ef",
+      "layout_hash": "dc7ed33091fe654b7820b9e919a236abf4be89277318bafcfde4b032e3cdbf30",
+      "polyline": [
+        [
+          -7.0,
+          0.16723540184805818
+        ],
+        [
+          -3.739367799506481,
+          0.0
+        ],
+        [
+          3.739367799506481,
+          0.0
+        ],
+        [
+          7.0,
+          -0.1123121402107079
+        ]
+      ],
+      "route_m": 14.006219589639167,
+      "commands_10hz": 474,
+      "reference_command_duration_s": 47.400000000000006,
+      "reference_nominal_J": 341.99206641894057
+    },
+    {
+      "level": "L3_multi_path",
+      "seed": 5002,
+      "map_id": "l3_multi_path-s5002",
+      "geometry_hash": "44d7a1b2e6a6c0fe9867355363ad929aeff3d70a28b5506fb91aaac5cf176f9c",
+      "layout_hash": "dc7ed33091fe654b7820b9e919a236abf4be89277318bafcfde4b032e3cdbf30",
+      "polyline": [
+        [
+          -7.0,
+          -0.3486327023492384
+        ],
+        [
+          -3.739367799506481,
+          0.0
+        ],
+        [
+          3.739367799506481,
+          0.0
+        ],
+        [
+          7.0,
+          -0.15762755343387802
+        ]
+      ],
+      "route_m": 14.022393095337627,
+      "commands_10hz": 478,
+      "reference_command_duration_s": 47.800000000000004,
+      "reference_nominal_J": 343.37607258591987
+    }
+  ],
+  "physical_episodes": 0,
+  "nominal_rollouts": 0,
+  "actor_or_critic_queries": 0
+}

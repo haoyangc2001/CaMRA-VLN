@@ -1,0 +1,119 @@
+{
+  "schema": "camra-nav044-g5-preflight-v1",
+  "status": "HELD_PROTOCOL_DECISION",
+  "G5_passed": false,
+  "formal_evaluation_released": false,
+  "at": "2026-11-21T15:51:17.554427+08:00",
+  "execution": {
+    "host": "tiger12.ios.ac.cn",
+    "tmux_pane": "%33",
+    "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python"
+  },
+  "plan_version": "1.5.2",
+  "upstream_evidence": {
+    "NAV-040": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/budget_selection_rule_check.json",
+      "sha256": "749bc5254e8b7babb3b05b163e3eff9db82bd96ec39ebb2cc22bc1e9ad9840d6"
+    },
+    "NAV-041": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/budget_selection.json",
+      "sha256": "922a0826afd58f78ee2de4e819a4e0555865c6ce6713f1a2485a227f53146399"
+    },
+    "NAV-042": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav042_report_amendment_nav067_v1.json",
+      "sha256": "e56894d1e3319fb3943fc18c9941d6538fbf364b58644419237152cddd0721ae"
+    },
+    "NAV-043": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav043_tiger12_measured90_review_v1.json",
+      "sha256": "bb9f3c75d431abe52431eb4553a5f34bfad30d12868b8a80742f082b2356cb95"
+    },
+    "NAV-061": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/gate_G3_alignment_v2.json",
+      "sha256": "71b449b3316a90c90a8b589095a2d699794d87e76da9f29e6fd0fd40ab2c0961"
+    },
+    "NAV-062": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/gate_feedback_v1_attempt4.json",
+      "sha256": "0bd119d6a25c52617f6bb78e19662db7a7ce79c36a0355c1b6ad3ddd2370ffb5"
+    },
+    "NAV-063": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/gate_feedback_v1_attempt4.json",
+      "sha256": "0bd119d6a25c52617f6bb78e19662db7a7ce79c36a0355c1b6ad3ddd2370ffb5"
+    },
+    "NAV-064": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav064_terminal_tail_acceptance_v1.json",
+      "sha256": "783af5c02e6b306876972d77cd1eac1e1be5cfb74166b7a179de35e17622cfef"
+    },
+    "NAV-065": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav065_budget_decision_readiness_v2.json",
+      "sha256": "0c0143927c1aa42c368adc039aab3c531023ac064ab40f4b78bd14171f5c7526"
+    },
+    "NAV-066": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav066_efficiency_limitation_acceptance_v1.json",
+      "sha256": "c87d263eacb94741638d29e56fcd0679d0910dacdfacb373cb76776f77382505"
+    },
+    "NAV-067": {
+      "closed_in_plan": true,
+      "path": "CaMRA/navigation/reports/nav067_engineering_acceptance_v1.json",
+      "sha256": "54da0a72821f31dffe8dd5c6c4f314430ece66fb048a6adcde3a7a570d46a530"
+    }
+  },
+  "old_G4": "FAIL_WITH_STABILITY",
+  "NAV_065_readiness": "PROVISIONAL_RESEARCH_READY",
+  "NAV_066_research_disposition": "ACCEPTED_WITH_LIMITATION",
+  "NAV_066_scientific_verdict": "FAIL_BUDGET_EFFICIENCY",
+  "NAV_067_engineering_verdict": "PASS_ENGINEERING_INTEGRATION_NOT_NAVIGATION_PERFORMANCE",
+  "protected_sources_checked": 295,
+  "decision_sha256": "6e783599f76e68cc483bfc9f4d3e7649e4b312f48335a5c7c578f974ab9d126c",
+  "training_registration_sha256": "6ba8f849d9487cbaf1141f60ff0228997a03bb9f0e681909741a8d187ca8feb4",
+  "checkpoint_roles_verified_on_cpu": [
+    "policy",
+    "critic_cost",
+    "critic_reach"
+  ],
+  "models": {
+    "uncalibrated": "nav064_terminal_tail_v1_uncalibrated_s2",
+    "full": "nav064_terminal_tail_v1_full_s0"
+  },
+  "actor_horizon_s": 45,
+  "pilot_artifact_hashes_checked": 27,
+  "manifest_map_count": 54,
+  "manifest_map_counts_by_split": {
+    "integration_pilot": 3,
+    "train": 18,
+    "development": 6,
+    "budget_selection": 9,
+    "final_nominal": 6,
+    "final_clean": 6,
+    "final_perturbed": 6
+  },
+  "scope_of_split_check": "registered task-instance metadata only; layouts may repeat",
+  "source_pins": {
+    "CaMRA/navigation/config/split_manifest_v1.json": "17db0f0810f1844c2e663ed33a930d9a47d931fef26acf75bfbe0472675fe0af",
+    "CaMRA/navigation/config/experiment_prereg_v1.json": "2ab864a45277d853102124024a5817ad95f2fa85b27be424fe8c035310f28d78",
+    "CaMRA/navigation/config/budget_comparison_contract_v1.json": "a258e3e946a727b6f6fb23e7208a5a4af6d941e327ac80c9b1f2b08374fa36f9",
+    "CaMRA/navigation/scripts/audit_nav044_preflight.py": "775291bb646f93657fedda1482be45ffaf89b4f5a22e3ca15b1e2aabab4b0731"
+  },
+  "registered_clean_quota": {
+    "maps": 6,
+    "attempts_per_map_method": 1,
+    "episodes_total": 12,
+    "note": "Isaac Lab，扰动关闭；GPU 预算按 32 并行 ≈ 3 批次 ≈ 25 分钟"
+  },
+  "new_evaluation_episodes": 0,
+  "new_budget_queries": 0,
+  "remaining": [
+    "formal execution horizon and online debit protocol",
+    "quota per comparison mode, including exact-only reuse",
+    "formal lock and guarded evaluation entry with resume verification"
+  ]
+}

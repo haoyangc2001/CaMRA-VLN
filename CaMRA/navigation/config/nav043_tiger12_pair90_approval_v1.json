@@ -1,0 +1,25 @@
+{
+  "schema": "camra-nav043-tiger12-pair90-approval-v1",
+  "task": "NAV-043",
+  "status": "APPROVED",
+  "confirmed_by": "用户确认按要求推进任务43并继续",
+  "registered_at": "2026-11-21T11:11:26+08:00",
+  "proposal_sha256": "cbf58da2b4198e5ee2f96dae13ee203a2b7bd4f34544aeb1a01e1533e18ad0f5",
+  "map_manifest_sha256": "6940949b38819a40eac886466bb0a57fdc3bf10620a616acc68a0d19f6ead865",
+  "execution_sources": {
+    "CaMRA/navigation/scripts/prepare_nav043_tiger12_pair.py": "8fa362e7843456fbc688082f1e51a237cedd274941e552583beb15ef2df15e2c",
+    "CaMRA/navigation/scripts/run_nav043_tiger12_pair.py": "797209ab7245d3a558dfeb1f6524d796061f48eaf3d561dc99bffe1719b9dde3",
+    "CaMRA/navigation/scripts/nav043_tiger12_pair_simulation.py": "6c33ea1835f73f6990fbf80c5d2f3cc0a4a3be4c0eb4f8804ed5f65ba8fd7502",
+    "CaMRA/navigation/scripts/audit_nav043_tiger12_pair.py": "025ccb73300739e48f622c0d5e86bf61f8982b8469ef872036bddc037ee4eabe",
+    "CaMRA/navigation/scripts/nav043_budget.py": "baaed3ecd6fdaca79a8c2b01e818bba566ad942729f712f730a50db1bae92634",
+    "CaMRA/navigation/scripts/nav043_timeout.py": "899a4cddaded1e06ca1af739e532be0199a853fc0657172f5ffa49fabde290e1",
+    "CaMRA/navigation/scripts/nav043_process_cleanup_v2.py": "d82b709886a46c7d0db180e245885733afd452a355a84dbbae37061a5dd4933c",
+    "CaMRA/navigation/scripts/nav067_sources.py": "384dd00528b635dd9a0af501a1222860fa617f35484f7bf39d85e3114d37fe1b",
+    "CaMRA/navigation/scripts/nav067_runtime.py": "f0719aa15e46879c221633ccec292d3eae4ba86f11348c65944227546e54791c",
+    "CaMRA/navigation/scripts/nav067_remaining_audit.py": "e3d643ad774ed2935cccfc6232c7efa729e16bacfbfbdf5ec48a7bbe8bae95ed",
+    "CaMRA/navigation/scripts/evaluate_navigation_v2.py": "f9224ab092901cb9a0d013650cc0d2308a4d3a4d0e936bb9741abfdd0c5dc472",
+    "CaMRA/navigation/scripts/audit_nav043_exploration.py": "afa95544117bad1cf45919717a82e28c1fbf7c464c2ae8c0156ab1748f0c1d4c",
+    "CaMRA/navigation/scripts/audit_nav043_saved_applicability.py": "33db4519865a3d4c5869239465855b01c6a213d80927bd37e7823ff00bc0e6c0",
+    "CaMRA/navigation/config/geometry_margin_closedloop_v1.json": "683ff2d0ff45487156b15e6f087d5e1897e9f5b8c0abec939842663ed53fbe47"
+  }
+}

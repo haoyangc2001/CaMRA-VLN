@@ -1,0 +1,125 @@
+{
+  "schema": "camra-navigation-reproduction-v1",
+  "sources": {
+    "clean": {
+      "path": "CaMRA/navigation/config/navigation_evaluation_lock_v1.json",
+      "sha256": "a669802c06b97695056fb1aa33056b00bae94a44f1488344fbaf169134284622"
+    },
+    "candidates_and_search": {
+      "path": "CaMRA/navigation/config/nav066_decision_prereg_v2.json",
+      "sha256": "6e783599f76e68cc483bfc9f4d3e7649e4b312f48335a5c7c578f974ab9d126c"
+    },
+    "training": {
+      "path": "CaMRA/navigation/config/training_loop_prereg_terminal_tail_v1.json",
+      "sha256": "6ba8f849d9487cbaf1141f60ff0228997a03bb9f0e681909741a8d187ca8feb4"
+    },
+    "closed_loop_gate": {
+      "path": "CaMRA/navigation/reports/gate_G6_closed_loop_v2.json",
+      "sha256": "098151dffb12c5583acff2fea4290285a0f093d29eef40d2b4dd1105e7bb833b"
+    },
+    "offline_metrics": {
+      "path": "CaMRA/navigation/reports/independent_metrics_audit.json",
+      "sha256": "75419173c3c4cbd6e840e0e3518faa30e539a89ae566d505a62ac6f09002f7d1"
+    },
+    "runner": {
+      "path": "CaMRA/navigation/scripts/reproduce_navigation.py",
+      "sha256": "8b6f5009e4b8cf31c9e6b152ef3907d8268368653399a4174e7dc741096c90a7"
+    },
+    "navigation_contract": {
+      "path": "CaMRA/navigation/config/navigation_contract_terminal_tail_v1.json",
+      "sha256": "a6f96a7e56f567ffa963b670fc7ab124fd15e868f8d1351714b5952f17b42285"
+    }
+  },
+  "runtime": {
+    "python": "/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python",
+    "host": "tiger12.ios.ac.cn",
+    "asset_root": "/pub/data/caohy/unitree_model",
+    "controller": {
+      "id": "camra_go2_velocity_it2999_v2",
+      "bundle": "/pub/data/caohy/camra_bundles/frozen/camra_go2_velocity_it2999_v2",
+      "bundle_tree_sha256": "d0f0ec3cf0dc56bf7943ff0f7853483123eb82497476b9a5786d5f17a1954d1f",
+      "checkpoint_sha256": "1c8f5aad38c2b763c7bceeda66d9a8f9e95eb463a358d768001868430f95efc9",
+      "policy_entry": "exported/policy.pt (RecursiveScriptModule, 45 -> 12)"
+    },
+    "clean_seed": 100,
+    "execution_s": 100.0,
+    "observation_s": 45.0,
+    "rates_hz": [
+      200,
+      50,
+      10
+    ],
+    "output": "CaMRA/navigation/delivery/nav051_reproduction_v1",
+    "map_id": "l1_empty-s5001",
+    "geometry_hash": "7e1f905aaf1c5a3e8c9cb7d86f708644ee114c61aa4393c4938133eaf8a3a2f4",
+    "method": "full",
+    "mode": "method_selected_budget",
+    "baseline": "/pub/data/caohy/work/camra_navigation/nav045_tiger12_clean_v1/l1_empty-s5001/method_selected_budget/full",
+    "baseline_result_sha256": "fb12e052a3c0b758717871d948464dee777706266b42de203b6f74fc51a1e02c"
+  },
+  "candidates": [
+    {
+      "variant": "uncalibrated",
+      "seed": 2,
+      "run_id": "nav064_terminal_tail_v1_uncalibrated_s2",
+      "checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_guarded_refit_v4/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "checkpoint_sha256": "da13e365ac06f7638657d89e95cece3df93ebc010888df60d4a87e1e9891e24b",
+      "update_idx": 299,
+      "state_dict_sha256": {
+        "policy": "830b2dfcbcf70c1ff6731c4d42d8aac4c93762eccc6acdc84a672ccf94e41606",
+        "critic_cost": "3772a4a69e83ea186bd598c5de4262cec8650eb8e869471d4cbf4000b4e7a499",
+        "critic_reach": "30bd324b0eb73c4acfdcbb25c8e411b90c523b45a0f6c055963e30cccd2838d0"
+      },
+      "action_replay": {
+        "count": 6770,
+        "max_abs_error": 8.940696716308594e-08
+      },
+      "source_checkpoint": "/pub/data/caohy/work/camra_navigation/nav064_terminal_tail_v1_uncalibrated_s2/state.pt",
+      "source_checkpoint_sha256": "d6142c8d97f89a880223bb28318dd35329b14c116e83c20cb1dd2af4e4887785",
+      "refit_updates": 90,
+      "refit_pin": "c971caacec4ce84280028d3256258fb284bb54bddd7a49ebf1824bdf1241cc25",
+      "parent_refit_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_refit_v1/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_refit_checkpoint_sha256": "f5b0b4e6aaa0792eacd649bd99231060549e300ab01189d060728f2fe13f59a3",
+      "additional_refit_updates": 10,
+      "saved_refit_pin": "a6fe42eb12e94fa857af86702a8b617d2a93d02561e763620d887178afc4705f",
+      "parent_boundary_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_saved_refit_v2/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_boundary_checkpoint_sha256": "9ffc0696736737ba582a9be892f27d4804401cfdcecc67e5a24280a596b6e5ba",
+      "boundary_refit_pin": "1071c5699879005e22ba82226d45db45fe8e4c7f18ecee7c685164b425f643f6",
+      "boundary_refit_updates": 0,
+      "parent_guarded_checkpoint": "/pub/data/caohy/work/camra_navigation/nav065_boundary_refit_v3/nav064_terminal_tail_v1_uncalibrated_s2.pt",
+      "parent_guarded_checkpoint_sha256": "34b8bfad74b5c1cf19d3bf575fcf91731a7e1e7bd487c9dc742445ec337782ab",
+      "guarded_refit_updates": 0,
+      "guarded_refit_pin": "0c25e6a3bcabf5cae14a428b4786147521130ced657d2b6220ff065e9fcb2d5c"
+    },
+    {
+      "variant": "full",
+      "seed": 0,
+      "run_id": "nav064_terminal_tail_v1_full_s0",
+      "checkpoint": "/pub/data/caohy/work/camra_navigation/nav064_terminal_tail_v1_full_s0/state.pt",
+      "checkpoint_sha256": "f668111574ac03bb1f39e3e5cef79af645daf30c1fab6ffeda39c5832f204dfa",
+      "update_idx": 299,
+      "state_dict_sha256": {
+        "policy": "f43a4589faef70a34b4511f1eaa0ea7ea64f7e4408c6ad2119f72e0503f83298",
+        "critic_cost": "aeb2bf082df37d3162df96c7440c7478e533d86f5e2784444a18bb6e899b7dd5",
+        "critic_reach": "48e3e2348e4d468cbe5a6942e3fea7dd6b57ef9ba40d221113eec63a7fba2bd6"
+      },
+      "action_replay": {
+        "count": 6793,
+        "max_abs_error": 8.940696716308594e-08
+      }
+    }
+  ],
+  "comparison": {
+    "exact_fields": [
+      "goal_reached",
+      "collision",
+      "fall",
+      "out_of_bounds",
+      "label",
+      "budget_J",
+      "W_queries"
+    ],
+    "offline_energy_abs_J": 1e-09,
+    "physical_energy_and_time": "report_differences"
+  }
+}
