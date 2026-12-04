@@ -80,17 +80,20 @@ def _position_path(spec, geometry, origin, target):
 
     if clear(origin, target):
         return [origin, target]
-    grid = grid_path(build_free_space(spec, geometry), origin, target)
-    if grid is None:
-        return None
-    path = [origin]
-    for point in [*grid, target]:
-        if math.dist(point, path[-1]) > 1e-9:
-            path.append(point)
-    route = shortcut(path, spec, geometry)
-    if not all(clear(a, b) for a, b in zip(route, route[1:])):
-        return None
-    return route
+    # The sampled grid can clip a corner of the conservative polygons.
+    # Retry with more search clearance and validate against the same polygons.
+    for search_geometry in (geometry, replace(geometry, delta_m=geometry.delta_m + 0.025)):
+        grid = grid_path(build_free_space(spec, search_geometry), origin, target)
+        if grid is None:
+            continue
+        path = [origin]
+        for point in [*grid, target]:
+            if math.dist(point, path[-1]) > 1e-9:
+                path.append(point)
+        route = shortcut(path, spec, search_geometry)
+        if all(clear(a, b) for a, b in zip(route, route[1:])):
+            return route
+    return None
 
 
 def check_candidate(

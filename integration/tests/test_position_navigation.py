@@ -93,6 +93,20 @@ def test_safety_failure_takes_precedence_over_arrival(inputs):
     assert monitor.budgets[0].spent_J == pytest.approx(0.025)
 
 
+def test_simulator_contact_terminates_even_when_the_navigation_map_is_empty(inputs):
+    monitor = PositionNavigation(
+        *inputs, task_id="test", deadline_ticks=60, read_work=lambda tick: 0.025,
+        read_collision=lambda: True,
+    )
+    monitor.accept_position(goal(1, 0, 0.25))
+    report = monitor.advance([replace(inputs[3], x=0.25)], physics_tick=1)
+    assert report["ended"] == [0]
+    assert monitor.labels == ["collision"]
+    assert monitor.feedback[-1].reason == "collision"
+    assert monitor.rows[-1]["events"]["collision"]
+    assert monitor.budgets[0].spent_J == pytest.approx(0.025)
+
+
 def test_finish_requires_measured_settling_after_moving_through_goal(inputs):
     monitor = PositionNavigation(
         *inputs, task_id="test", deadline_ticks=200, read_work=lambda tick: 0.025,

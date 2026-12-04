@@ -139,13 +139,15 @@ def configure_scene(cfg, config, spec):
 
 
 class InferenceProcess:
-    def __init__(self, directory, python, weights, gpu):
+    def __init__(self, directory, python, weights, gpu, *, lora=None):
         self.directory = directory
         devices = tuple(item.strip() for item in gpu.split(","))
         if not all(devices) or len(set(devices)) != len(devices):
             raise ValueError("NaVILA GPU identifiers must be nonempty and distinct")
         self.command = [str(python), "-B", "-u", "-m", "NaVILA_CaMRA.integration.navila_worker",
                         str(weights), str(directory), "--gpu-count", str(len(devices))]
+        if lora is not None:
+            self.command.extend(("--lora", str(lora)))
         repo = Path(__file__).resolve().parents[2]
         system = repo / "NaVILA_CaMRA"
         self.cwd = repo
@@ -156,6 +158,10 @@ class InferenceProcess:
         }
         self.process = None
         self.sent = self.received = 0
+
+    @property
+    def idle(self):
+        return self.sent == self.received
 
     def __enter__(self):
         self.directory.mkdir()
@@ -184,7 +190,7 @@ class InferenceProcess:
             raise RuntimeError(f"NaVILA worker exited with status {code}; see inference/worker.log")
 
     def submit(self, request, frames):
-        if self.sent != self.received:
+        if not self.idle:
             raise RuntimeError("a NaVILA request is already in flight")
         sequence = self.sent + 1
         manifest = self.directory / f"{sequence:04d}-frames.json"
@@ -195,7 +201,7 @@ class InferenceProcess:
 
     def poll(self):
         self.check_running()
-        if self.sent == self.received:
+        if self.idle:
             return ()
         path = self.directory / f"{self.received + 1:04d}-reply.json"
         if not path.is_file():

@@ -11,6 +11,7 @@ from camra_navigation import observation as observations
 from camra_navigation.envs.nominal import wall_polygons
 from camra_navigation.envs.physical_v2 import DT
 from camra_navigation.frames import body_to_world_point, world_to_body_point, wrap_angle
+from camra_navigation.observation import TIME_REF_S_BY_VERSION
 from camra_navigation.maps.geometry import boundary_margin, segment_intersects_polygon
 from evaluate_navigation_v2 import next_command
 from nav043_measured_budget import MeasuredNavigation, recorder_work
@@ -72,7 +73,7 @@ class PositionFinish:
         origin = (state.x, state.y)
         target = m.spec.goal
         distance = math.dist(origin, target)
-        if self.started_tick is None and distance > self.HANDOFF_M:
+        if self.started_tick is None and distance > m.finish_handoff_m:
             return None
         clear = (
             min(boundary_margin(p, m.map_spec.extent, m.geom) for p in (origin, target))
@@ -208,7 +209,8 @@ class PositionNavigation(MeasuredNavigation):
 
     def __init__(self, spec, geometry, cost_model, initial, budget, prereg, *,
                  task_id, deadline_ticks, read_work, endpoint: TaskEndpoint | None = None,
-                 finish_position: bool = False):
+                 finish_position: bool = False, finish_stop: bool = False, read_collision=None,
+                 finish_handoff_m: float = PositionFinish.HANDOFF_M):
         super().__init__(spec, geometry, cost_model, initial, budget, prereg, read_work)
         if not isinstance(task_id, str) or not task_id.strip():
             raise ValueError("task_id must be a nonempty string")
@@ -235,14 +237,17 @@ class PositionNavigation(MeasuredNavigation):
         self.stop_confirmed_tick: int | None = None
         self._settled_ticks = 0
         self.finish_position = finish_position
+        self.finish_stop = finish_stop
         self.position_finish = None
+        self.read_collision = read_collision
+        self.finish_handoff_m = finish_handoff_m
 
     def task_state(self) -> dict:
         """Snapshot the signed budget, time and outcome of the entire task."""
         budget = self.budgets[0]
         label = self.labels[0]
         status = {
-            None: "running", "task_completed": "succeeded", "timeout": "timed_out",
+            None: "running", "task_completed": "succeeded", "timeout": "timed_out", "stop_settled": "stopped",
         }.get(label, "failed")
         return {
             "task_id": self.task_id,
@@ -265,6 +270,22 @@ class PositionNavigation(MeasuredNavigation):
 
     def heading_error(self):
         return wrap_angle(self.goal.yaw_rad - self.states[0].yaw)
+
+    def observation(self, i):
+        # Keep the model's registered time encoding within its training domain.
+        time_limit = TIME_REF_S_BY_VERSION[self.obs_version]
+        if self.horizon - self.times[i] <= time_limit:
+            return super().observation(i)
+        if not self.active[i]:
+            raise ValueError("cannot query a terminated episode")
+        state = self.states[i]
+        return observations.encode_observation(
+            observations.EgoState(state.x, state.y, state.yaw, state.vx, state.vy, state.wz),
+            self._obs_obstacles, self._extent,
+            observations.TaskState(*self.spec.goal, self.y[i], self.budgets[i].z_J,
+                                   time_limit),
+            version=self.obs_version, inflation_radius_m=self.geom.inflation_radius_m,
+        )
 
     def _record_feedback(self, status, reason, goal=None):
         goal = self.goal if goal is None else goal
@@ -323,6 +344,12 @@ class PositionNavigation(MeasuredNavigation):
         self.execution_seq += 1
         self._accepted_goal_ids.add(goal.goal_id)
         self._accepted_request_ids.add(goal.request_id)
+
+    def pause_goal(self, reason):
+        if self.goal is not None:
+            self._record_feedback("superseded", reason)
+            self.goal = None
+            self.position_finish = None
 
     def accept_stop(self, goal: LocalGoal, *, reason: str = "stop_requested") -> PositionFeedback:
         if goal.kind != "stop":
@@ -463,6 +490,8 @@ class PositionNavigation(MeasuredNavigation):
             position_active and events["stagnation"]
             and (self.tick - goal.pose_tick) * DT >= self.prereg["stagnation"]["window_s"]
         )
+        if self.read_collision is not None and self.read_collision():
+            events["collision"] = True
         failure = next((name for name in SAFETY_FAILURES if events[name]), None)
         local_status = None
         if self.budget_exhausted_tick is None and self.budgets[0].exhausted:
@@ -517,7 +546,8 @@ class PositionNavigation(MeasuredNavigation):
             position_status=local_status.status if position_active and local_status else None,
         )
         events["task_completed"] = not failure and self._at_task_endpoint(self.states[0])
-        label = failure or ("task_completed" if events["task_completed"]
+        settled = self.finish_stop and self.stop_confirmed_tick is not None
+        label = failure or ("task_completed" if events["task_completed"] else "stop_settled" if settled
                             else "timeout" if events["timeout"] else None)
         self.active[0] = label is None
         self.labels[0] = label
@@ -532,7 +562,8 @@ class PositionSession:
 
     def __init__(self, low, net, recorder, spec, geometry, cost_model, budget, prereg, *,
                  task_id, deadline_ticks, endpoint: TaskEndpoint | None = None, finish_position: bool = False,
-                 read_scene_map=None):
+                 read_scene_map=None, finish_stop: bool = False, before_motion=None, read_collision=None,
+                 finish_handoff_m: float = PositionFinish.HANDOFF_M):
         self.low = low
         self.net = net
         self.recorder = recorder
@@ -540,11 +571,13 @@ class PositionSession:
             spec, geometry, cost_model, low.states()[0], budget, prereg,
             task_id=task_id, deadline_ticks=deadline_ticks,
             read_work=lambda tick: recorder_work(recorder, tick),
-            endpoint=endpoint, finish_position=finish_position,
+            endpoint=endpoint, finish_position=finish_position, finish_stop=finish_stop, read_collision=read_collision,
+            finish_handoff_m=finish_handoff_m,
         )
         self.navigation_rows = []
         self.terminal_zero_tick: int | None = None
         self.read_scene_map = read_scene_map
+        self.before_motion = before_motion
         self.adapter_tick_at_start = low.tick if read_scene_map is not None else None
         recorder.begin_window()
 
@@ -646,6 +679,8 @@ class PositionSession:
             **({"finish_phase": monitor.position_finish.phase}
                if monitor.position_finish is not None else {}),
         })
+        if self.before_motion is not None:
+            self.before_motion(self.navigation_rows[-1])
         for _ in range(POLICY_STEPS_PER_CYCLE):
             if monitor.goal is None:
                 command = ZERO_COMMAND

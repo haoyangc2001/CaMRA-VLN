@@ -9,10 +9,10 @@ from camra_navigation.frames import quat_rotate
 from .position_navigation import TaskEndpoint
 
 
-def _color_points(mask, depth, intrinsics, camera_xyz, orientation):
+def _color_points(mask, depth, intrinsics, camera_xyz, orientation, *, minimum=200):
     mask &= np.isfinite(depth) & (depth > 0.05) & (depth < 50)
     rows, cols = np.nonzero(mask)
-    if len(rows) < 200:
+    if len(rows) < minimum:
         return np.empty((0, 3))
     # Isaac's world camera convention has +X forward and +Z up.
     samples = depth[rows, cols]
@@ -25,11 +25,34 @@ def _color_points(mask, depth, intrinsics, camera_xyz, orientation):
     return body @ rotation + camera_xyz
 
 
+def _red_mask(rgb):
+    r, g, b = np.moveaxis(rgb, -1, 0)
+    return (r > 80) & (r > 1.7 * g) & (r > 1.7 * b)
+
+
+def _sparse_red_cloud(rgb, depth, intrinsics, camera_xyz, orientation):
+    cloud = _color_points(_red_mask(rgb), depth, intrinsics, camera_xyz, orientation, minimum=24)
+    cloud = cloud[(0.34 < cloud[:, 2]) & (cloud[:, 2] < 0.76)]
+    if len(cloud) < 24:
+        return None
+    low, high = np.quantile(cloud[:, :2], [0.05, 0.95], axis=0)
+    if np.any(high - low > 0.50):
+        return None
+    return cloud
+
+
+def red_marker_bearing(rgb, depth, intrinsics, camera_xyz, orientation, state):
+    """Read the visible landmark heading from the request frame, in map radians."""
+    cloud = _sparse_red_cloud(rgb, depth, intrinsics, camera_xyz, orientation)
+    if cloud is None:
+        return None
+    x, y = np.median(cloud[:, :2], axis=0)
+    return math.atan2(y - state.y, x - state.x)
+
+
 def red_marker_endpoint(rgb, depth, intrinsics, camera_xyz, orientation):
     """Estimate the near face of the registered upright red cuboid from RGB-D."""
-    r, g, b = np.moveaxis(rgb, -1, 0)
-    mask = (r > 80) & (r > 1.7 * g) & (r > 1.7 * b)
-    cloud = _color_points(mask, depth, intrinsics, camera_xyz, orientation)
+    cloud = _color_points(_red_mask(rgb), depth, intrinsics, camera_xyz, orientation)
     # Use the registered marker height band to exclude warm-colored ground pixels.
     cloud = cloud[(0.34 < cloud[:, 2]) & (cloud[:, 2] < 0.76)]
     if len(cloud) < 200:
@@ -43,6 +66,18 @@ def red_marker_endpoint(rgb, depth, intrinsics, camera_xyz, orientation):
         return None
     y = float((left + right) / 2)
     return TaskEndpoint(face_x - 0.50, y, 0.0)
+
+
+def distant_red_marker_endpoint(rgb, depth, intrinsics, camera_xyz, orientation):
+    """Estimate the near face of a sparse, upright red marker in the shared scene."""
+    cloud = _sparse_red_cloud(rgb, depth, intrinsics, camera_xyz, orientation)
+    if cloud is None:
+        return None
+    face_x = float(np.quantile(cloud[:, 0], 0.10))
+    face = cloud[np.abs(cloud[:, 0] - face_x) < 0.03]
+    if len(face) < 24:
+        return None
+    return TaskEndpoint(face_x - 0.50, float(np.median(face[:, 1])), 0.0)
 
 
 def blue_barrier_endpoint(rgb, depth, intrinsics, camera_xyz, orientation, *, setback_m, center_y_m):
@@ -66,8 +101,9 @@ def blue_barrier_endpoint(rgb, depth, intrinsics, camera_xyz, orientation, *, se
 class VisualParking:
     """Confirm two consecutive estimates before handing off a fixed target."""
 
-    def __init__(self):
+    def __init__(self, *, range_m=1.0):
         self.previous = None
+        self.range_m = range_m
 
     def update(self, endpoint, state):
         previous, self.previous = self.previous, endpoint
@@ -75,6 +111,6 @@ class VisualParking:
             return None
         if math.dist((previous.x_m, previous.y_m), (endpoint.x_m, endpoint.y_m)) > 0.04:
             return None
-        if math.dist((state.x, state.y), (endpoint.x_m, endpoint.y_m)) > 1.0:
+        if math.dist((state.x, state.y), (endpoint.x_m, endpoint.y_m)) > self.range_m:
             return None
         return endpoint

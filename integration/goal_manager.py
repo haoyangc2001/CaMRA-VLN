@@ -156,6 +156,15 @@ class GoalManager:
             return "frame_expired"
         return None
 
+    def _guard_action(self, intent, request, pose, details):
+        return False
+
+    def _candidate(self, intent, request, pose, details):
+        return target_from_action(intent, pose, goal_id=request.request_id)
+
+    def _accepted(self, candidate):
+        pass
+
     def _consume(self, reply: SemanticReply, pose: PoseSample):
         monitor = self.session.monitor
         request = self.pending
@@ -194,7 +203,9 @@ class GoalManager:
             self._log(pose, "rejected", error.reason, **details)
             self._stop(pose, "invalid_model_output")
             return
-        candidate = target_from_action(intent, pose, goal_id=reply.request_id)
+        if self._guard_action(intent, request, pose, details):
+            return
+        candidate = self._candidate(intent, request, pose, details)
         details["candidate"] = asdict(candidate)
         if candidate.kind != "stop":
             change, hold = self._change(previous, candidate, pose)
@@ -208,6 +219,7 @@ class GoalManager:
             self._log(pose, "rejected", reason, check=asdict(check), **details)
             return
         self._active_geometry = check.geometry_sha256
+        self._accepted(candidate)
         self._log(pose, "accepted", feedback.reason, check=asdict(check), **details)
 
     def _issue(self, pose: PoseSample, frame: RGBFrame | None):
