@@ -26,11 +26,11 @@
 
 ## 复算入口
 
-在 tiger12 的 tmux %7，从仓库的 `NaVILA_CaMRA` 目录使用冻结环境 Python 3.11.18 和已有导航、校准模块路径执行：
+在 tiger12 的 tmux %7，从仓库的 `CaMRA_VLN` 目录使用冻结环境 Python 3.11.18 和已有导航、校准模块路径执行：
 
 ```bash
 /pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python -B \
-  -m NaVILA_CaMRA.integration.recompute_formal \
+  -m CaMRA_VLN.integration.recompute_formal \
   integration/configs/formal_sim_nc024_v1.json /新输出目录/recomputed.json
 ```
 

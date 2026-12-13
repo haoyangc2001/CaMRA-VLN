@@ -21,7 +21,7 @@
 
 两轮中途停令都在第二条图文请求发出后、回复生成前发布专用 WAV。第 220 步接收停令，取消该请求并忽略回复。第 221 步读回三轴零速，第 361 步达到连续 100 个合格样本。停令确认到停稳为 0.705 仿真秒。WAV 发布至仿真观察到文件为 1.708 和 1.722 墙钟秒。停车录音在收尾后分别用 0.355 和 0.364 秒转写为 `Stop!`。本轮验证的是专用文件入口和控制停车，不包含麦克风采集或语音关键词触发延迟。 [语音启动停车](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/stop-voice/attempt-001/semantic/full) · [文字启动停车](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/stop-text/attempt-001/semantic/full)
 
-仿真在 tiger12.ios.ac.cn 的 tmux `%4` 从仓库 `NaVILA_CaMRA` 目录运行。复核在 `%7` 从仓库根目录执行。两处使用冻结环境 Python 3.11.18。原始数据保存在独立批次目录，每个槽位仅运行一次。 [启动脚本](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/run.sh) · [场景和回合脚本](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/run.py) · [复核脚本](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/audit.py)
+仿真在 tiger12.ios.ac.cn 的 tmux `%4` 从仓库 `CaMRA_VLN` 目录运行。复核在 `%7` 从仓库根目录执行。两处使用冻结环境 Python 3.11.18。原始数据保存在独立批次目录，每个槽位仅运行一次。 [启动脚本](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/run.sh) · [场景和回合脚本](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/run.py) · [复核脚本](/pub/data/caohy/work/navila_camra_integration/NC-028.VOOSdH/audit.py)
 
 ## 加提示后的转写复测
 

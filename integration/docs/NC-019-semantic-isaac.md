@@ -1,6 +1,6 @@
 # NC-019 Isaac 图文导航入口
 
-从 `Paper/NaVILA_CaMRA` 在 tiger12 的 tmux 启动。固定样例沿用 NC-014 的相机和走廊，以及 NC-016 接近实验的起点和目标位置。推理使用 NC-015 的官方权重、图像处理和解码。 [固定样例](../configs/semantic_isaac_nc019_v1.json) · [模型环境](NC-015-navila-inference.md)
+从 `Paper/CaMRA_VLN` 在 tiger12 的 tmux 启动。固定样例沿用 NC-014 的相机和走廊，以及 NC-016 接近实验的起点和目标位置。推理使用 NC-015 的官方权重、图像处理和解码。 [固定样例](../configs/semantic_isaac_nc019_v1.json) · [模型环境](NC-015-navila-inference.md)
 
 ```bash
 export PYTHONPATH="$PWD/..:$PWD/CaMRA/navigation/src:$PWD/CaMRA/navigation/scripts:$PWD/CaMRA/calibration/src"
@@ -11,7 +11,7 @@ export LD_LIBRARY_PATH="/pub/data/caohy/run/camra-tiger12-navigation/os-librarie
 nc15=/pub/data/caohy/work/navila_camra_integration/NC-015.Y1ozK6
 nc19_run=$(mktemp -d /pub/data/caohy/work/navila_camra_integration/NC-019.XXXXXX)
 /pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python -B -u \
-  -m NaVILA_CaMRA.integration.semantic_isaac integration/configs/semantic_isaac_nc019_v1.json \
+  -m CaMRA_VLN.integration.semantic_isaac integration/configs/semantic_isaac_nc019_v1.json \
   "$nc19_run/corridor" --device cpu --model-python "$nc15/venv/bin/python" \
   --weights "$nc15/snapshot/b2294e96581454468d6b94f38201f4f965ef48b7" \
   --model-gpu "$CUDA_VISIBLE_DEVICES" >"$nc19_run/corridor.log" 2>&1

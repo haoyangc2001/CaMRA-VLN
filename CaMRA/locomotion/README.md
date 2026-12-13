@@ -115,7 +115,7 @@ python scripts/check_repro_readiness.py --level eval-now   # 先预检，别用�
 以下保留训练与完整复现入口，并非当前导航工作的前置步骤；未经用户明确授权不重训、替换或覆盖冻结 v2。
 
 ```bash
-cd NaVILA_CaMRA/CaMRA/locomotion
+cd CaMRA_VLN/CaMRA/locomotion
 
 # 训练（默认 seed 0、3000 迭代；输出到 $CAMRA_LOG_ROOT/repro/train/）
 scripts/repro/train.sh 0 3000 formal_s0_3000it_r4
@@ -138,7 +138,7 @@ python scripts/verify_frozen_bundle.py --bundle <冻结包> --samples 512
 
 # 纯 CPU、随时可跑
 python -m pytest tests/ -q
-cd /tmp && python <仓库>/NaVILA_CaMRA/CaMRA/locomotion/scripts/verify_export_consistency.py --bundle <冻结包>
+cd /tmp && python <仓库>/CaMRA_VLN/CaMRA/locomotion/scripts/verify_export_consistency.py --bundle <冻结包>
 ```
 
 `scripts/repro/*.sh` 的每个脚本都会把命令行、主机、git 提交、脏文件清单、GPU 写进 `*.start.txt`；

@@ -9,8 +9,8 @@ from camra_navigation.maps.generator import MapSpec
 from camra_navigation.maps.geometry import footprint_at
 from nav067_sources import E
 
-from NaVILA_CaMRA.integration.actions import LocalGoal, PoseSample
-from NaVILA_CaMRA.integration.candidate_safety import check_candidate
+from CaMRA_VLN.integration.actions import LocalGoal, PoseSample
+from CaMRA_VLN.integration.candidate_safety import check_candidate
 
 
 @pytest.fixture(scope="module")

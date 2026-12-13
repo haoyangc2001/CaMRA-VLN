@@ -7,7 +7,7 @@
 在 `tiger12.ios.ac.cn` 的 tmux 服务 `camra-tiger12`、会话 `nav-device-setup` 中执行。清单固定解释器、资产、权重、训练及导航契约、预算规则、评估配置和原回合身份。
 
 ```bash
-cd /pub/data/caohy/repositories/Paper/NaVILA_CaMRA
+cd /pub/data/caohy/repositories/Paper/CaMRA_VLN
 export PYTHONPATH="$PWD/CaMRA/navigation/src:$PWD/CaMRA/calibration/src"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 navpy=/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python
@@ -27,7 +27,7 @@ Git 跟踪各尝试目录的 `REVIEW.json`。Isaac 缓存、运行状态和原�
 
 按用户确认的交付口径，固定回合复跑须无碰撞到达，用时和实耗须接近原回合，并报告两者差值。步数用于记录轨迹，预算差额单列。同一条轨迹的在线实耗与离线复算仍沿用任务 45 的 1e-9 J 绝对容差。
 
-目录迁移后从 `Paper/NaVILA_CaMRA` 启动。旧冻结清单中的仓库绝对路径按相同相对路径映射到这个目录，逐文件比对原散列。仓库外的注册解释器、权重、资产和旧轨迹仍用原登记位置。历史任务的原始工作目录和命令可在 Git 提交 `13686cf` 中查阅。
+目录迁移后从 `Paper/CaMRA_VLN` 启动。旧冻结清单中的仓库绝对路径按相同相对路径映射到这个目录，逐文件比对原散列。仓库外的注册解释器、权重、资产和旧轨迹仍用原登记位置。历史任务的原始工作目录和命令可在 Git 提交 `13686cf` 中查阅。
 
 ## 2026-11-23 首次复跑
 

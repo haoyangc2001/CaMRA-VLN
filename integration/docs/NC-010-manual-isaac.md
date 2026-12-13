@@ -1,6 +1,6 @@
 # NC-010 手工动作仿真入口
 
-在 tiger12 的 tmux 中从 `Paper/NaVILA_CaMRA` 启动。示例固定使用走廊中线 `(-7, 0)`，依次前进 25 厘米、右转 30 度和停车。
+在 tiger12 的 tmux 中从 `Paper/CaMRA_VLN` 启动。示例固定使用走廊中线 `(-7, 0)`，依次前进 25 厘米、右转 30 度和停车。
 
 ```bash
 export PYTHONPATH="$PWD/..:$PWD/CaMRA/navigation/src:$PWD/CaMRA/navigation/scripts:$PWD/CaMRA/calibration/src"
@@ -9,7 +9,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OMNI_KIT_ACCEP
 export LD_LIBRARY_PATH="/pub/data/caohy/run/camra-tiger12-navigation/os-libraries/root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 run_dir=$(mktemp -d /pub/data/caohy/work/navila_camra_integration/NC-010.XXXXXX) &&
   /pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python -B -u \
-    -m NaVILA_CaMRA.integration.manual_isaac \
+    -m CaMRA_VLN.integration.manual_isaac \
     integration/configs/manual_isaac_corridor_v1.json "$run_dir/corridor" --device cpu \
     >"$run_dir/corridor.log" 2>&1
 ```

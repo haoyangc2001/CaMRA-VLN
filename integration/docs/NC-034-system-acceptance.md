@@ -55,14 +55,14 @@ NC-038 固定和搜索组各有 2/3 预算内安全成功。两对都成功的�
 | NaVILA | `a8cheng/navila-llama3-8b-8f` 修订 `b2294e96581454468d6b94f38201f4f965ef48b7`，上游源码 `76b98f233dd0fff05dfcd69435eec6740febff9d`。独立 Python 3.10.22 和 PyTorch 2.3.0。RGB 历史 8 帧，Llama 3 模板，贪心生成最多 32 token。 [推理环境](NC-015-navila-inference.md) |
 | 语音 | 本地 `openai/whisper-tiny.en` 修订 `87c7102498dcde7456f24cfd30239ca606ed9063`，Isaac 环境 Transformers 5.22.1，CPU 解码。输入为单声道 16 kHz、16 位 PCM WAV。 [语音接口](NC-027-speech-input.md) |
 
-本次工作区基线为 `1f462d5`，含 NC-028 已验收的语音入口修改。新的手工与预算仿真在 tmux `%115`，正式两批和冻结包检查在 `%116`，挡板、语音和旧手工障碍证据复算在 `%117`。工作目录为 `Paper/NaVILA_CaMRA`，解释器见下。 [环境记录](/pub/data/caohy/work/navila_camra_integration/NC-034.HbPmg2/environment.log) · [实跑脚本](/pub/data/caohy/work/navila_camra_integration/NC-034.HbPmg2/run-live.sh)
+本次工作区基线为 `1f462d5`，含 NC-028 已验收的语音入口修改。新的手工与预算仿真在 tmux `%115`，正式两批和冻结包检查在 `%116`，挡板、语音和旧手工障碍证据复算在 `%117`。工作目录为 `Paper/CaMRA_VLN`，解释器见下。 [环境记录](/pub/data/caohy/work/navila_camra_integration/NC-034.HbPmg2/environment.log) · [实跑脚本](/pub/data/caohy/work/navila_camra_integration/NC-034.HbPmg2/run-live.sh)
 
 ## 运行命令
 
 在 tiger12 的 tmux 中设置环境。每次运行使用新建的父目录，传给程序的回合目录由程序创建。
 
 ```bash
-cd /pub/data/caohy/repositories/Paper/NaVILA_CaMRA
+cd /pub/data/caohy/repositories/Paper/CaMRA_VLN
 work=/pub/data/caohy/work/navila_camra_integration
 runtime=/pub/data/caohy/run/camra-tiger12-navigation
 isaac="$runtime/venv/bin/python"
@@ -75,11 +75,11 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export LD_LIBRARY_PATH="$runtime/os-libraries/root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 out=$(mktemp -d "$work/NC-034-reproduction.XXXXXX")
 
-CUDA_VISIBLE_DEVICES= "$isaac" -B -u -m NaVILA_CaMRA.integration.manual_isaac \
+CUDA_VISIBLE_DEVICES= "$isaac" -B -u -m CaMRA_VLN.integration.manual_isaac \
   integration/configs/manual_isaac_nc012_v1.json "$out/manual" --device cpu \
   >"$out/manual.log" 2>&1
 
-CUDA_VISIBLE_DEVICES= "$isaac" -B -u -m NaVILA_CaMRA.integration.budget_validation \
+CUDA_VISIBLE_DEVICES= "$isaac" -B -u -m CaMRA_VLN.integration.budget_validation \
   --search "$out/budget" >"$out/budget.log" 2>&1
 ```
 
@@ -93,11 +93,11 @@ common=(--device cpu --model-python "$model/venv/bin/python" --weights "$weights
 scene=integration/configs/semantic_isaac_nc037_visible_v1.json
 
 CUDA_VISIBLE_DEVICES="$render" timeout --kill-after=15s 1800s "$isaac" -B -u \
-  -m NaVILA_CaMRA.integration.semantic_isaac "$scene" "$out/text" \
+  -m CaMRA_VLN.integration.semantic_isaac "$scene" "$out/text" \
   "${common[@]}" --budget-policy fixed >"$out/text.log" 2>&1
 
 CUDA_VISIBLE_DEVICES="$render" timeout --kill-after=15s 1800s "$isaac" -B -u \
-  -m NaVILA_CaMRA.integration.semantic_isaac "$scene" "$out/voice" \
+  -m CaMRA_VLN.integration.semantic_isaac "$scene" "$out/voice" \
   "${common[@]}" --budget-policy fixed --speech-weights "$work/NC-027.qpLjHL/weights" \
   --voice-instruction "$work/NC-028.VOOSdH/audio/normal.wav" >"$out/voice.log" 2>&1
 ```
@@ -111,9 +111,9 @@ CUDA_VISIBLE_DEVICES="$render" timeout --kill-after=15s 1800s "$isaac" -B -u \
 失败后先查回合顶层的 `REQUEST.json`、`REJECTED.json`、`ERROR.json`、`FINISHED.json` 和终止原因。Isaac 清理可能返回 0，业务结果以 `result.json` 为准。遇到启动或存储异常保留原目录和日志，修正路径或设备后从新目录运行。原版两轮语音长句超时和旧挡板回合失败可从以下复算入口回查。
 
 ```bash
-"$isaac" -B -m NaVILA_CaMRA.integration.recompute_formal \
+"$isaac" -B -m CaMRA_VLN.integration.recompute_formal \
   integration/configs/formal_sim_nc024_v1.json "$out/formal-baseline.json"
-"$isaac" -B -m NaVILA_CaMRA.integration.recompute_formal \
+"$isaac" -B -m CaMRA_VLN.integration.recompute_formal \
   "$work/NC-038-formal.ORVvwl/formal.json" "$out/formal-parking.json" \
   --baseline "$out/formal-baseline.json"
 "$isaac" -B "$work/NC-028-retest.eKw81V/audit_retest.py" >"$out/speech-audit.json"

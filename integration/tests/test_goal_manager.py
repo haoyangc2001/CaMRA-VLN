@@ -15,11 +15,11 @@ from camra_navigation.frames import quat_from_yaw
 from camra_navigation.maps.generator import MapSpec
 from nav067_sources import E, NAV, REGISTRATION, load
 
-from NaVILA_CaMRA.integration.goal_manager import GoalManager, GoalTiming, SemanticReply
-from NaVILA_CaMRA.integration.position_navigation import (
+from CaMRA_VLN.integration.goal_manager import GoalManager, GoalTiming, SemanticReply
+from CaMRA_VLN.integration.position_navigation import (
     NAVIGATION_TICKS, STOP_TICKS, ZERO_COMMAND, PositionSession, TaskEndpoint,
 )
-from NaVILA_CaMRA.integration.rgb_camera import RGBFrame
+from CaMRA_VLN.integration.rgb_camera import RGBFrame
 
 
 class SampledRobot:

@@ -1,6 +1,6 @@
 # NC-002 集成运行环境和资源
 
-2026-11-25 在 `tiger12.ios.ac.cn` 核对 Paper `98be022`。环境及模型元数据探测使用 tmux `%4`，检查源自 `/pub/data/caohy/repositories/Paper`。固定回合验证使用 tmux `%2`，工作目录为 `/pub/data/caohy/repositories/Paper/NaVILA_CaMRA`。
+2026-11-25 在 `tiger12.ios.ac.cn` 核对 Paper `98be022`。环境及模型元数据探测使用 tmux `%4`，检查源自 `/pub/data/caohy/repositories/Paper`。固定回合验证使用 tmux `%2`，工作目录为 `/pub/data/caohy/repositories/Paper/CaMRA_VLN`。
 
 | 资源 | 位置与版本 |
 | --- | --- |

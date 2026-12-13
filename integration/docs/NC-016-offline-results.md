@@ -59,7 +59,7 @@
 | 新采走廊的十个工况，共 20 帧 | 10/10 符合预登记的方位或状态。红、绿目标能区分左右，接近时仍识别为正前方。红色地贴和立柱在可见的工况中被高度筛除，两个同色同尺寸方块同时出现时报告歧义。六个可见工况的 12 帧对照相机位姿和布景坐标，最大方位误差 0.62°，单帧离线处理用时中位数 8.7 毫秒。 |
 | 新走廊两段连续转身，共 12 帧 | 左侧出画后的 4 帧、右侧出画后的 3 帧都给出正确搜索方向。两次手工转身均停稳且无碰撞、跌倒或越界。分位姿回放中，清除或过期记忆后均报告未确认。 |
 
-新画面在 tiger12 的 tmux `%119` 从 `Paper/NaVILA_CaMRA` 采集，Isaac Python 3.11.18，控制运行于 CPU，渲染使用物理 GPU 4。连续转身由预设手工动作驱动，搜索方向从保存帧离线复算。颜色、尺寸与距离限制来自本次仿真地标样例。下一阶段可用原动作接口和安全检查做闭环小试，检验搜索方向能否使地标重新入画。任务 16 的原始 NaVILA 动作验收仍未通过。 [场景与预期](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/scenes.json) · [方位逐帧记录](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/bearing-audit.json) · [角度与旧录像复核](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/verification.json) · [连续转身复核](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/continuous-verification.json) · [运行环境](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/environment.log)
+新画面在 tiger12 的 tmux `%119` 从 `Paper/CaMRA_VLN` 采集，Isaac Python 3.11.18，控制运行于 CPU，渲染使用物理 GPU 4。连续转身由预设手工动作驱动，搜索方向从保存帧离线复算。颜色、尺寸与距离限制来自本次仿真地标样例。下一阶段可用原动作接口和安全检查做闭环小试，检验搜索方向能否使地标重新入画。任务 16 的原始 NaVILA 动作验收仍未通过。 [场景与预期](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/scenes.json) · [方位逐帧记录](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/bearing-audit.json) · [角度与旧录像复核](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/verification.json) · [连续转身复核](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/continuous-verification.json) · [运行环境](/pub/data/caohy/work/navila_camra_integration/NC-016-bearing.8ZNcYU/environment.log)
 
 ## 出画搜索与停车闭环
 
@@ -75,7 +75,7 @@
 
 向右组用独立脚本开启现有短距离收尾后复跑，沿用原场景、30 仿真秒时限和判分。仍在第 800 步找回地标。50 cm 前进目标在第 3117 步完成，误差 2.93 cm，用时约 9 秒，其中 75 个 0.1 秒控制周期处于制动阶段。随后靠近到第 3900 步，即 19.50 秒，视觉停车才接管。停车过程继续缩小距离，30 秒到时终点误差为 8.72 cm、4.45°，未完成停稳确认。退出时桥接指令归零。该轮耗能 157.45 J，无碰撞、跌倒、越界或进入安全缓冲区，整轮判超时。 [复跑脚本](/pub/data/caohy/work/navila_camra_integration/NC-016-closed.MIJjqM/closed_loop_finish_v1.py) · [复跑原始结果](/pub/data/caohy/work/navila_camra_integration/NC-016-closed.MIJjqM/finish-v1/search-right/semantic/full/result.json) · [超时复算](/pub/data/caohy/work/navila_camra_integration/NC-016-closed.MIJjqM/audit-finish-timeout.json)
 
-两侧均能在已知红色地标出画后自主转向找回，向左组完成停车，向右组两次整轮均未通过。该试验用已知颜色的地标原型产生动作，NaVILA 没有参与动作推理。NC-016 原始离线动作验收维持未通过。仿真于 tiger12 的 tmux `%120` 从 `Paper/NaVILA_CaMRA` 运行，采用冻结 Isaac Python 3.11.18、CPU 控制和物理 GPU 4 渲染，复算在同目录和环境的 `%121` 完成。 [首批环境](/pub/data/caohy/work/navila_camra_integration/NC-016-closed.MIJjqM/run.log) · [复跑环境](/pub/data/caohy/work/navila_camra_integration/NC-016-closed.MIJjqM/finish-v1.log)
+两侧均能在已知红色地标出画后自主转向找回，向左组完成停车，向右组两次整轮均未通过。该试验用已知颜色的地标原型产生动作，NaVILA 没有参与动作推理。NC-016 原始离线动作验收维持未通过。仿真于 tiger12 的 tmux `%120` 从 `Paper/CaMRA_VLN` 运行，采用冻结 Isaac Python 3.11.18、CPU 控制和物理 GPU 4 渲染，复算在同目录和环境的 `%121` 完成。 [首批环境](/pub/data/caohy/work/navila_camra_integration/NC-016-closed.MIJjqM/run.log) · [复跑环境](/pub/data/caohy/work/navila_camra_integration/NC-016-closed.MIJjqM/finish-v1.log)
 
 ## 找回地标后直接导航到停车点
 
@@ -92,7 +92,7 @@
 
 45 秒对照只放宽任务时限，接管步数、停稳步数、终点误差和机械功与右转 30 秒组一致。三次单地标试验均在 5 cm、5° 以内完成连续 100 个物理步停稳。四轮均无碰撞、跌倒、越界或进入安全缓冲区，机械功低于 340.38 J 初始预算。复算逐帧核对 RGB-D 与接管目标，逐步核对速度指令，并从关节力矩和速度复算机械功与余额。 [45 秒对照复算](/pub/data/caohy/work/navila_camra_integration/NC-016-direct.psKZdS/right-45.audit.json) · [复算脚本](/pub/data/caohy/work/navila_camra_integration/NC-016-direct.psKZdS/audit_direct.py)
 
-实验在 tiger12 的 tmux `%120` 从 `Paper/NaVILA_CaMRA` 运行，使用冻结 Isaac Python 3.11.18、CPU 控制和物理 GPU 4 渲染，复算在同目录的 `%121` 完成。提前交接仅接入独立实验脚本，本轮覆盖同一走廊的预设红色地标，NaVILA 未参与动作推理。NC-016 原始离线验收维持未通过。 [批次脚本](/pub/data/caohy/work/navila_camra_integration/NC-016-direct.psKZdS/run.sh) · [运行环境与散列](/pub/data/caohy/work/navila_camra_integration/NC-016-direct.psKZdS/run.log)
+实验在 tiger12 的 tmux `%120` 从 `Paper/CaMRA_VLN` 运行，使用冻结 Isaac Python 3.11.18、CPU 控制和物理 GPU 4 渲染，复算在同目录的 `%121` 完成。提前交接仅接入独立实验脚本，本轮覆盖同一走廊的预设红色地标，NaVILA 未参与动作推理。NC-016 原始离线验收维持未通过。 [批次脚本](/pub/data/caohy/work/navila_camra_integration/NC-016-direct.psKZdS/run.sh) · [运行环境与散列](/pub/data/caohy/work/navila_camra_integration/NC-016-direct.psKZdS/run.log)
 
 ## 固定候选动作打分
 
@@ -279,7 +279,7 @@ Isaac 运行于 tiger12 的 tmux `%120`，使用 Python 3.11.18、CPU 控制和�
 
 重试用尽后，从两次连续 RGB-D 估计确认停车点，用比最后一次请求更新的画面提交给现有候选安全检查。CaMRA 获准接管后继续前进，并由视觉停车流程自动收尾。全程 18.8 仿真秒，终点误差 3.72 cm、0.011°，连续 100 个物理步停稳，无碰撞、跌倒、越界或缓冲区进入，正关节机械功 93.94 J，预算 340.38 J。复算核对了原始 RGB-D、请求帧、速度回读及逐步预算。 [逐步复算](/pub/data/caohy/work/navila_camra_integration/NC-016-moving-recovery-rerun.w51X2p/audit.json) · [完整回合结果](/pub/data/caohy/work/navila_camra_integration/NC-016-moving-recovery-rerun.w51X2p/run/semantic/full/result.json)
 
-本轮验证了已知红标场景里的运动中暂停及恢复。初始前进和冲突回复由试验脚本提供，实时 NaVILA 的整趟导航仍待验证。NC-016 的原英文可见方向仍为 1/3，低于 2/3。试验在 tiger12 的 tmux `%120` 从 `Paper/NaVILA_CaMRA` 运行，Isaac Python 3.11.18、CPU 控制、物理 GPU 4 渲染，`%121` 从 Paper 根目录复算。 [运行日志](/pub/data/caohy/work/navila_camra_integration/NC-016-moving-recovery-rerun.w51X2p/isaac.log)
+本轮验证了已知红标场景里的运动中暂停及恢复。初始前进和冲突回复由试验脚本提供，实时 NaVILA 的整趟导航仍待验证。NC-016 的原英文可见方向仍为 1/3，低于 2/3。试验在 tiger12 的 tmux `%120` 从 `Paper/CaMRA_VLN` 运行，Isaac Python 3.11.18、CPU 控制、物理 GPU 4 渲染，`%121` 从 Paper 根目录复算。 [运行日志](/pub/data/caohy/work/navila_camra_integration/NC-016-moving-recovery-rerun.w51X2p/isaac.log)
 
 ## 实时 NaVILA 恢复与到达试验
 
@@ -289,7 +289,7 @@ Isaac 运行于 tiger12 的 tmux `%120`，使用 Python 3.11.18、CPU 控制和�
 
 首轮两组均在运动中撤销模型前进目标，并在下一物理步归零。可见组在 0.347 m/s 时拦下提前停令，出画组完成一次向右搜索，重新看到红标后执行模型的右转和前进，在 0.351 m/s 时拦下错误左转。随后两组重试分别用了 6.66、6.78 秒前的帧。模型计算只用 0.56、0.67 秒，但处理回复时帧已达 8.41、8.55 秒，超过 8 秒门槛。两组触发过期停车，距终点 1.26、1.34 m，均无安全事件。 [首轮复算](/pub/data/caohy/work/navila_camra_integration/NC-016-live-recovery.5n2g1c/audit.json)
 
-重跑只在新帧拍摄的导航周期发出请求，保留 8 秒过期门槛。可见组继续使用物理 GPU 4 渲染、GPU 2 推理。出画组使用同型号的 GPU 3 和 GPU 5 并行试验。均在 tiger12 从 `Paper/NaVILA_CaMRA` 启动，Isaac Python 3.11.18、CPU 控制、NC-015 Python 3.10.22，首轮位于 tmux `%120`，重跑位于 `%124`、`%125`，复算位于 `%121`。 [重跑登记](/pub/data/caohy/work/navila_camra_integration/NC-016-live-fresh-frame.V8JLpX/registration.json) · [可见组启动](/pub/data/caohy/work/navila_camra_integration/NC-016-live-fresh-frame.V8JLpX/batch.log) · [出画组启动](/pub/data/caohy/work/navila_camra_integration/NC-016-live-fresh-frame.V8JLpX/out-of-view-launch.log)
+重跑只在新帧拍摄的导航周期发出请求，保留 8 秒过期门槛。可见组继续使用物理 GPU 4 渲染、GPU 2 推理。出画组使用同型号的 GPU 3 和 GPU 5 并行试验。均在 tiger12 从 `Paper/CaMRA_VLN` 启动，Isaac Python 3.11.18、CPU 控制、NC-015 Python 3.10.22，首轮位于 tmux `%120`，重跑位于 `%124`、`%125`，复算位于 `%121`。 [重跑登记](/pub/data/caohy/work/navila_camra_integration/NC-016-live-fresh-frame.V8JLpX/registration.json) · [可见组启动](/pub/data/caohy/work/navila_camra_integration/NC-016-live-fresh-frame.V8JLpX/batch.log) · [出画组启动](/pub/data/caohy/work/navila_camra_integration/NC-016-live-fresh-frame.V8JLpX/out-of-view-launch.log)
 
 | 重跑工况 | 实时回复与动作 | 仿真耗时 | 终点位置误差 | 终点朝向误差 | 正关节机械功 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -323,7 +323,7 @@ Isaac 运行于 tiger12 的 tmux `%120`，使用 Python 3.11.18、CPU 控制和�
 | 近距左侧 | 拦下首次及两次重试的提前停令，RGB-D 确认停车点后由 CaMRA 接管 | 14.0 s | 1.42 cm | 1.54° | 70.99 J |
 | 近距右侧 | 放行一次右转、两次前进和一次左转，随后拦下与当前方位冲突的左转并撤销旧转向目标，再由 CaMRA 接管 | 19.2 s | 4.14 cm | 3.64° | 93.89 J |
 
-两组均在 5 cm、5° 范围内连续 100 个物理步停稳，无碰撞、跌倒、越界或缓冲区进入，能耗低于 340.38 J。复算核对原始回复、请求新帧、停稳后重试、命令回读、停车点和机械功。运行在 tiger12 的 `Paper/NaVILA_CaMRA`，tmux `%134` 用 Isaac Python 3.11.18 和 GPU 4 采集，用 NaVILA Python 3.10.22 和 GPU 2 离线推理。`%136` 使用 GPU 4 渲染、GPU 2 推理，`%137` 使用 GPU 3 渲染、GPU 5 推理，继续用 CPU 控制。`%135` 和 `%138` 用 Isaac Python 复算。 [实时复算](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-assets.HhzpZ3/live-audit.json) · [左侧运行](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-assets.HhzpZ3/near-left-launch.log) · [右侧运行](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-assets.HhzpZ3/near-right-launch.log)
+两组均在 5 cm、5° 范围内连续 100 个物理步停稳，无碰撞、跌倒、越界或缓冲区进入，能耗低于 340.38 J。复算核对原始回复、请求新帧、停稳后重试、命令回读、停车点和机械功。运行在 tiger12 的 `Paper/CaMRA_VLN`，tmux `%134` 用 Isaac Python 3.11.18 和 GPU 4 采集，用 NaVILA Python 3.10.22 和 GPU 2 离线推理。`%136` 使用 GPU 4 渲染、GPU 2 推理，`%137` 使用 GPU 3 渲染、GPU 5 推理，继续用 CPU 控制。`%135` 和 `%138` 用 Isaac Python 复算。 [实时复算](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-assets.HhzpZ3/live-audit.json) · [左侧运行](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-assets.HhzpZ3/near-left-launch.log) · [右侧运行](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-assets.HhzpZ3/near-right-launch.log)
 
 本批仅覆盖同一走廊、同一红标及一个英文指令。两组到达都使用了试验脚本的 RGB-D 停车接管，出画搜索关闭。原 NC-016 离线验收仍为可见方向 1/3，低于 2/3。后续可优先检验两档正前方和远距右侧，确认目前的拦错与接管在这些首令错误工况下的表现。 [试验入口](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-assets.HhzpZ3/live.py)
 
@@ -333,7 +333,7 @@ Isaac 运行于 tiger12 的 tmux `%120`，使用 Python 3.11.18、CPU 控制和�
 
 试跑用 6 个场景，两组共 12 回合，均有完整证据。开启组 6/6 到达并停稳，关闭组 0/6，全部在到达前按模型停令停稳。开启组共拦下 12 条冲突回复，6 次由 RGB-D 确认停车点后交给 CaMRA，耗时 12.5–19.9 仿真秒，位置误差 0.54–3.90 cm，朝向误差 0.06–4.97°，正关节机械功 57.29–93.59 J。两组均无碰撞、跌倒、越界或进入安全缓冲区。 [试跑复算](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-batch.ZVI5un/pilot-audit.json)
 
-判定到达需要终点位置误差不超过 5 cm、朝向误差不超过 5°、连续 100 个物理步停稳，且全程无上述安全事件。45 仿真秒为回合上限，另记录是否在 340.38 J 预算内完成。所有正式场景均保留在登记分母，逐回合核验开场可见性及结果证据。正式批次于 2026-11-30 16:38 在 tiger12 的 tmux `%140` 启动，从 `Paper/NaVILA_CaMRA` 运行，Isaac Python 3.11.18、NaVILA Python 3.10.22、CPU 控制，GPU 3、4 渲染，GPU 0、1、2、5 各跑一路推理。原 NC-016 的英文可见方向仍为 1/3，低于原验收要求 2/3。 [正式批次日志](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-batch.ZVI5un/formal.log) · [复算脚本](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-batch.ZVI5un/audit_pair.py)
+判定到达需要终点位置误差不超过 5 cm、朝向误差不超过 5°、连续 100 个物理步停稳，且全程无上述安全事件。45 仿真秒为回合上限，另记录是否在 340.38 J 预算内完成。所有正式场景均保留在登记分母，逐回合核验开场可见性及结果证据。正式批次于 2026-11-30 16:38 在 tiger12 的 tmux `%140` 启动，从 `Paper/CaMRA_VLN` 运行，Isaac Python 3.11.18、NaVILA Python 3.10.22、CPU 控制，GPU 3、4 渲染，GPU 0、1、2、5 各跑一路推理。原 NC-016 的英文可见方向仍为 1/3，低于原验收要求 2/3。 [正式批次日志](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-batch.ZVI5un/formal.log) · [复算脚本](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-batch.ZVI5un/audit_pair.py)
 
 正式批次于 2026-11-30 20:57 完成逐回合复算。72 个场景的 144 回合均核验开场可见性和执行证据。开启辅助组 68/72（94.4%）安全到达并停稳，关闭辅助组 0/72。按同场景配对，68 个仅开启组成功，4 个两组均失败。两组共 144 回合无碰撞、跌倒、越界或进入安全缓冲区。 [正式逐回合复算](/pub/data/caohy/work/navila_camra_integration/NC-016-visible-batch.ZVI5un/formal-audit.json)
 
@@ -380,10 +380,10 @@ source "$rerun_dir/env.sh"
 ```bash
 nc16="/pub/data/caohy/work/navila_camra_integration/NC-016.IulAhl"
 nc15="/pub/data/caohy/work/navila_camra_integration/NC-015.Y1ozK6"
-export PYTHONPATH="$PWD/NaVILA_CaMRA/NaVILA:$PWD/NaVILA_CaMRA/CaMRA/navigation/src"
+export PYTHONPATH="$PWD/CaMRA_VLN/NaVILA:$PWD/CaMRA_VLN/CaMRA/navigation/src"
 export CUDA_VISIBLE_DEVICES=GPU-f79c5fa5-9291-c919-9903-8fabff9e949d
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-"$nc15/venv/bin/python" -B -u -m NaVILA_CaMRA.integration.navila_offline \
+"$nc15/venv/bin/python" -B -u -m CaMRA_VLN.integration.navila_offline \
   "$nc16/registry-frozen.json" "$nc15/snapshot/b2294e96581454468d6b94f38201f4f965ef48b7" \
   "$nc16/offline-replay"
 ```

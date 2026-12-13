@@ -25,7 +25,7 @@
 
 ## 复现与原始证据
 
-tiger12.ios.ac.cn 上的物理实验在 tmux `%4` 执行，工作目录为仓库的 `NaVILA_CaMRA`，Python 为 3.11.18。下面的运行脚本会设置环境，并在同一实验根目录中创建名为参数值的新输出目录。
+tiger12.ios.ac.cn 上的物理实验在 tmux `%4` 执行，工作目录为仓库的 `CaMRA_VLN`，Python 为 3.11.18。下面的运行脚本会设置环境，并在同一实验根目录中创建名为参数值的新输出目录。
 
 ```bash
 bash /pub/data/caohy/work/navila_camra_integration/NC-022.pvBNy6/run.sh comparison-reproduction

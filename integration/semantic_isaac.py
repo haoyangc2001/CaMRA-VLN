@@ -144,12 +144,12 @@ class InferenceProcess:
         devices = tuple(item.strip() for item in gpu.split(","))
         if not all(devices) or len(set(devices)) != len(devices):
             raise ValueError("NaVILA GPU identifiers must be nonempty and distinct")
-        self.command = [str(python), "-B", "-u", "-m", "NaVILA_CaMRA.integration.navila_worker",
+        self.command = [str(python), "-B", "-u", "-m", "CaMRA_VLN.integration.navila_worker",
                         str(weights), str(directory), "--gpu-count", str(len(devices))]
         if lora is not None:
             self.command.extend(("--lora", str(lora)))
         repo = Path(__file__).resolve().parents[2]
-        system = repo / "NaVILA_CaMRA"
+        system = repo / "CaMRA_VLN"
         self.cwd = repo
         self.env = os.environ | {
             "PYTHONPATH": os.pathsep.join(map(str, (system / "NaVILA", system / "CaMRA/navigation/src"))),

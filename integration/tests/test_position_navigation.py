@@ -12,8 +12,8 @@ from camra_navigation.maps.geometry import footprint_at, physical_collision
 from nav043_measured_budget import MeasuredNavigation
 from nav067_sources import E, NAV, REGISTRATION, load
 
-from NaVILA_CaMRA.integration.actions import ActionRejection, LocalGoal, PoseSample, parse_action, target_from_action
-from NaVILA_CaMRA.integration.position_navigation import ZERO_COMMAND, PositionNavigation, TaskEndpoint
+from CaMRA_VLN.integration.actions import ActionRejection, LocalGoal, PoseSample, parse_action, target_from_action
+from CaMRA_VLN.integration.position_navigation import ZERO_COMMAND, PositionNavigation, TaskEndpoint
 
 
 @pytest.fixture

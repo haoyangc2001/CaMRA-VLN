@@ -38,7 +38,7 @@
 
 ```bash
 timeout --kill-after=15s 1800s "$isaac_python" -B -u \
-  -m NaVILA_CaMRA.integration.semantic_isaac "integration/configs/$scene_config" \
+  -m CaMRA_VLN.integration.semantic_isaac "integration/configs/$scene_config" \
   "$output_root/$output" --device cpu --model-python "$model_python" \
   --weights "$navila_weights" --model-gpu "$model_gpu" \
   --reply-timeout-s 8 --budget-policy "$budget_policy"

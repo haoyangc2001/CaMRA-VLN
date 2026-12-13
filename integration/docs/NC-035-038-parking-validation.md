@@ -29,11 +29,11 @@ NC-038 使用物理 GPU 1、2、5 承载同一个 NaVILA 模型的 8、12、12 �
 
 独立复算覆盖六轮共 25800 个物理步。由原始位姿、挡板几何、速度读回和关节记录复核安全事件、停车和机械功。四轮红标场从保存的 RGB-D 重算出同一接管目标，收到停令后下一步速度指令归零，再连续 100 个物理步低于停稳阈值。两轮蓝挡板场均未触发保护停令，按安全拒绝后超时记录。 [正式复算](/pub/data/caohy/work/navila_camra_integration/NC-038-audit.O22QaI/recomputed.json) · [NC-026 复算回归](/pub/data/caohy/work/navila_camra_integration/NC-038-audit.O22QaI/baseline-regression.json)
 
-在 tiger12 的 tmux 中，从 `Paper/NaVILA_CaMRA` 使用冻结 Isaac 环境及导航、校准模块路径复算。最后一个输出路径须为新文件。
+在 tiger12 的 tmux 中，从 `Paper/CaMRA_VLN` 使用冻结 Isaac 环境及导航、校准模块路径复算。最后一个输出路径须为新文件。
 
 ```bash
 bash /pub/data/caohy/work/navila_camra_integration/NC-035.YMLX3B/run.sh \
-  -m NaVILA_CaMRA.integration.recompute_formal \
+  -m CaMRA_VLN.integration.recompute_formal \
   /pub/data/caohy/work/navila_camra_integration/NC-038-formal.ORVvwl/formal.json \
   /新输出目录/recomputed.json \
   --baseline /pub/data/caohy/work/navila_camra_integration/NC-026.dUvxGI/recomputed.json

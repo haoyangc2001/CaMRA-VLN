@@ -3,7 +3,7 @@ from dataclasses import FrozenInstanceError, replace
 
 import pytest
 
-from NaVILA_CaMRA.integration.actions import (
+from CaMRA_VLN.integration.actions import (
     ActionIntent,
     ActionRejection,
     LocalGoal,

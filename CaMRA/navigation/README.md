@@ -21,4 +21,4 @@
 
 ## 查结果与复现
 
-在 tiger12 从 `/pub/data/caohy/repositories/Paper/NaVILA_CaMRA` 启动，通过说明里的 `check` 核验冻结模型和原回合，通过 `audit` 复算已保存的单回合。正式批次、权重、资产和旧日志的存放位置见交接。 [复现说明](docs/reproduction.md) · [交接](docs/implementation_handoff.md) · [来源审计](reports/scope_and_provenance_audit.json)
+在 tiger12 从 `/pub/data/caohy/repositories/Paper/CaMRA_VLN` 启动，通过说明里的 `check` 核验冻结模型和原回合，通过 `audit` 复算已保存的单回合。正式批次、权重、资产和旧日志的存放位置见交接。 [复现说明](docs/reproduction.md) · [交接](docs/implementation_handoff.md) · [来源审计](reports/scope_and_provenance_audit.json)

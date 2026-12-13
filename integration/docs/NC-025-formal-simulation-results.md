@@ -15,6 +15,6 @@
 
 ## 原始证据与交接
 
-运行使用提交 `1bcfe784855ecf6fed66071b62556ba46a83e446`，在 tiger12 的 tmux `%4` 从 `/pub/data/caohy/repositories/Paper/NaVILA_CaMRA` 启动，使用登记的 Python 3.11.18 解释器和双 GPU。每轮目录保存命令、场景散列、标准输出、标准错误和进程退出码。`attempt-001/semantic/full` 保存预算决策、帧、请求及回复、目标与反馈、实际位姿、逐步安全事件和关节能耗。六轮进程退出码均为 0，任务结果按各轮 `result.json` 和逐步证据判定。 [启动脚本](/pub/data/caohy/work/navila_camra_integration/NC-025-run-v1.py) · [批次日志](/pub/data/caohy/work/navila_camra_integration/NC-025-run-v1.log)
+运行使用提交 `1bcfe784855ecf6fed66071b62556ba46a83e446`，在 tiger12 的 tmux `%4` 从 `/pub/data/caohy/repositories/Paper/CaMRA_VLN` 启动，使用登记的 Python 3.11.18 解释器和双 GPU。每轮目录保存命令、场景散列、标准输出、标准错误和进程退出码。`attempt-001/semantic/full` 保存预算决策、帧、请求及回复、目标与反馈、实际位姿、逐步安全事件和关节能耗。六轮进程退出码均为 0，任务结果按各轮 `result.json` 和逐步证据判定。 [启动脚本](/pub/data/caohy/work/navila_camra_integration/NC-025-run-v1.py) · [批次日志](/pub/data/caohy/work/navila_camra_integration/NC-025-run-v1.log)
 
 任务 25 的验收检查在 tmux `%7` 核对六槽的模型与场景身份、30220 个连续物理步、终点误差、时限、缓冲区、停稳和原始关节能耗。初版索引把两条系统停车误记成模型停令，已按事件来源校正到 `index-verified.json`，保留旧索引和仿真原件。任务 26 将从原始轨迹和几何等记录独立复算，补齐最小净空和正式汇总。 [验收脚本](/pub/data/caohy/work/navila_camra_integration/NC-025-audit-v1.py) · [验收日志](/pub/data/caohy/work/navila_camra_integration/NC-025-audit-verified.log)

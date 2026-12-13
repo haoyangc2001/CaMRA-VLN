@@ -11,10 +11,10 @@
 ```bash
 nc15="/pub/data/caohy/work/navila_camra_integration/NC-015.Y1ozK6"
 frames="/pub/data/caohy/work/navila_camra_integration/NC-014.amtelN/turn-camera/manual/full/frames.json"
-export PYTHONPATH="$PWD/NaVILA_CaMRA/NaVILA:$PWD/NaVILA_CaMRA/CaMRA/navigation/src"
+export PYTHONPATH="$PWD/CaMRA_VLN/NaVILA:$PWD/CaMRA_VLN/CaMRA/navigation/src"
 export CUDA_VISIBLE_DEVICES=GPU-1d7d27bd-886f-125b-83d8-607339dcb9d4
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-"$nc15/venv/bin/python" -B -u -m NaVILA_CaMRA.integration.navila_inference \
+"$nc15/venv/bin/python" -B -u -m CaMRA_VLN.integration.navila_inference \
   --weights "$nc15/snapshot/b2294e96581454468d6b94f38201f4f965ef48b7" \
   --frames "$frames" --frame-id 12 --task-id NC-015 --request-id corridor-replay \
   --instruction 'Walk along the corridor toward the red marker.' \

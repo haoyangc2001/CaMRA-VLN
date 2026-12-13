@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from NaVILA_CaMRA.integration.budget_search import choose_local_budget
+from CaMRA_VLN.integration.budget_search import choose_local_budget
 
 
 def test_monotonic_boundary_returns_the_probed_feasible_endpoint():

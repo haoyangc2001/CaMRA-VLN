@@ -14,4 +14,4 @@
 
 Isaac 在同一条冻结走廊移动 0.20 × 7.60 × 0.50 米挡板，用同一地图目标测试。物理步 0、20、40、60 的结果依次为放行、无连通路径、再次放行、起点不安全。挡板移入后的观测出现了障碍，移开后消失。靠近 Go2 的挡板在物理步 61 触发缓冲区记录，无碰撞。停稳确认在第 180 步，机械功在线与复算均为 0.11775467064706018 J。
 
-运行证据位于 `/pub/data/caohy/work/navila_camra_integration/NC-017.7AS1eW/`。最终 Isaac 探针用 `-B -u -m NaVILA_CaMRA.integration.tests.probe_candidate_isaac <新目录> --device cpu` 运行。部署环境沿用 NC-014，主机 tiger12，tmux %13，cwd 为系统根目录，解释器为 `/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python`（3.11.18）。逐阶段证据见 `isaac-2/candidate/full/candidate_audit.json`，CPU 回归见 `pytest-3.log`。 [探针源码](../tests/probe_candidate_isaac.py)
+运行证据位于 `/pub/data/caohy/work/navila_camra_integration/NC-017.7AS1eW/`。最终 Isaac 探针用 `-B -u -m CaMRA_VLN.integration.tests.probe_candidate_isaac <新目录> --device cpu` 运行。部署环境沿用 NC-014，主机 tiger12，tmux %13，cwd 为系统根目录，解释器为 `/pub/data/caohy/run/camra-tiger12-navigation/venv/bin/python`（3.11.18）。逐阶段证据见 `isaac-2/candidate/full/candidate_audit.json`，CPU 回归见 `pytest-3.log`。 [探针源码](../tests/probe_candidate_isaac.py)

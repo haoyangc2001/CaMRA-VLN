@@ -12,9 +12,9 @@ from camra_navigation.maps.feasibility import build_free_space
 from camra_navigation.maps.generator import MapSpec
 from nav067_sources import E
 
-from NaVILA_CaMRA.integration.actions import parse_action
-from NaVILA_CaMRA.integration.manual_isaac import load_config, main, position_rejection, run_actions
-from NaVILA_CaMRA.integration.position_navigation import PositionFeedback
+from CaMRA_VLN.integration.actions import parse_action
+from CaMRA_VLN.integration.manual_isaac import load_config, main, position_rejection, run_actions
+from CaMRA_VLN.integration.position_navigation import PositionFeedback
 
 
 CONFIG = Path(__file__).resolve().parents[1] / "configs/manual_isaac_corridor_v1.json"

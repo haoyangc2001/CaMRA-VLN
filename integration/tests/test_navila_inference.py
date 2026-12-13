@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from NaVILA_CaMRA.integration.navila_inference import assess_reply, load_window, verify_weights
+from CaMRA_VLN.integration.navila_inference import assess_reply, load_window, verify_weights
 
 
 def test_replay_uses_recorded_window_and_keeps_current_frame_last(tmp_path):

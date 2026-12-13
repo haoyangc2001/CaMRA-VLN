@@ -6,7 +6,7 @@
 
 ## 输入和停车
 
-使用原图文入口 `NaVILA_CaMRA.integration.semantic_isaac`，保留场景与模型参数。语音模式另加 `--speech-weights <本地模型目录>`。录音采用单声道、16 kHz、16 位 PCM WAV。
+使用原图文入口 `CaMRA_VLN.integration.semantic_isaac`，保留场景与模型参数。语音模式另加 `--speech-weights <本地模型目录>`。录音采用单声道、16 kHz、16 位 PCM WAV。
 
 - `--voice-instruction <录音>` 在首个图文请求前转写。空白、缺失、损坏或低分的录音走零速停车流程。判定阈值采用平均 token 对数概率 ≥ −1.0，并要求完整结束、文本非空。该分数仅用于筛查，实测仍有误识别。
 - `--voice-navigation-vocabulary` 给原 Whisper 提醒走廊、地标和停车相关词汇。场景启用视觉停车且参考指令为本次登记的直走红标半米停车表达时，自动启用提示并检查实际转写。匹配失败时记录 `unclear_red_marker_parking`，按 `voice_input_invalid` 停车。通过检查后，NaVILA 接收 Whisper 的实际转写。
@@ -23,4 +23,4 @@
 
 139 项集成测试通过。离线检查中 `Stop.` 和 `Please stop.` 均正确转写，`Stop now.` 被听成 `Stop down.`，`Go to the red marker.` 被听成 `Go to the landmark.`。保留这两条误识别并按录音来源核对。专用停车录音到达时先停，转写用于记录。当前证据来自合成 WAV 和 Isaac 开发走廊，覆盖语音接入、失败处理和停车优先级。 [语音回合](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/live-normal/semantic/full) · [人工文字回合](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/live-text/semantic/full) · [静音回合](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/live-silence/semantic/full) · [离线样本结果](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/clips.log) · [停车样本结果](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/stop-variants.log) · [集成测试](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/pytest.log)
 
-Isaac 在 tiger12 的 tmux `%4` 从仓库的 `NaVILA_CaMRA` 目录执行。资源核对、离线样本和集成测试在 `%7` 执行。任务 28 将按登记场景进行语音和文字配对，覆盖同义改述、转写错误和运行中停令，分别记录识别、动作和执行结果。 [语音运行命令](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/live.sh) · [文字运行命令](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/text.sh)
+Isaac 在 tiger12 的 tmux `%4` 从仓库的 `CaMRA_VLN` 目录执行。资源核对、离线样本和集成测试在 `%7` 执行。任务 28 将按登记场景进行语音和文字配对，覆盖同义改述、转写错误和运行中停令，分别记录识别、动作和执行结果。 [语音运行命令](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/live.sh) · [文字运行命令](/pub/data/caohy/work/navila_camra_integration/NC-027.qpLjHL/text.sh)

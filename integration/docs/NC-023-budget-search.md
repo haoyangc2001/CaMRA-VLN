@@ -18,7 +18,7 @@
 
 ## 复现
 
-tiger12.ios.ac.cn 上使用 Python 3.11.18。Isaac 在 tmux `%4` 从仓库 `NaVILA_CaMRA` 运行。回归和复算在 `%7` 从仓库根目录运行。首次回归收集因同名测试文件中断，改名后通过。
+tiger12.ios.ac.cn 上使用 Python 3.11.18。Isaac 在 tmux `%4` 从仓库 `CaMRA_VLN` 运行。回归和复算在 `%7` 从仓库根目录运行。首次回归收集因同名测试文件中断，改名后通过。
 
 ```bash
 bash /pub/data/caohy/work/navila_camra_integration/NC-023.VGuJlE/run.sh isaac-reproduction

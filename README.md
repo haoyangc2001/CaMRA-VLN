@@ -1,10 +1,10 @@
-# NaVILA-CaMRA
+# CaMRA-VLN
 
-NaVILA-CaMRA is a research implementation of language-guided navigation for the Unitree Go2 quadruped. It combines NaVILA, a vision-language navigation model, with calibrated minimum-cost reach-avoid (CaMRA) control. The integration has been evaluated in Isaac Sim and Isaac Lab.
+CaMRA-VLN is a research implementation of language-guided navigation for the Unitree Go2 quadruped. It combines NaVILA, a vision-language navigation model, with calibrated minimum-cost reach-avoid (CaMRA) control. The integration has been evaluated in Isaac Sim and Isaac Lab.
 
 ## System Overview
 
-NaVILA takes camera observations and a navigation instruction and proposes the next action. The integration layer converts movement commands into local goals using the robot's current pose. CaMRA then selects velocity commands to reach each goal while accounting for obstacles and a mechanical work budget. A fixed Go2 controller tracks the velocity commands. The integration layer handles turns and stop commands and carries the remaining budget and time across successive goals.
+The Vision-Language Planner (VLP) uses NaVILA to process camera observations and a navigation instruction and proposes the next action. The integration layer converts movement commands into local goals using the robot's current pose. The CaMRA Navigator then selects velocity commands to reach each goal while accounting for obstacles and a mechanical work budget. The Locomotion Controller (frozen Go2 v2) tracks the velocity commands. The integration layer handles turns and stop commands and carries the remaining budget and time across successive goals.
 
 The simulation entry points support manual actions, navigation from text or transcribed speech, and fixed or searched initial budgets. The documented experiments measure energy use as positive joint mechanical work in joules.
 
@@ -20,11 +20,11 @@ The simulation entry points support manual actions, navigation from text or tran
 
 ## Reproducing the Simulation Experiments
 
-Clone the repository to a directory named `NaVILA_CaMRA` to match the Python module paths used in the run commands.
+Clone the repository to a directory named `CaMRA_VLN` to match the Python module paths used in the run commands.
 
 ```bash
-git clone https://github.com/haoyangc2001/NaVILA_CaMRA.git
-cd NaVILA_CaMRA
+git clone https://github.com/haoyangc2001/NaVILA_CaMRA.git CaMRA_VLN
+cd CaMRA_VLN
 ```
 
 The [simulation and reproduction guide](integration/docs/NC-034-system-acceptance.md) describes the validated configurations, commands, and evaluation criteria. The commands use paths from the original experiment environment. Set them to the locations of your Isaac environment, model weights, robot assets, and frozen controller and navigation bundles before running. The [runtime inventory](integration/docs/NC-002-runtime-inventory.md) identifies these dependencies, and the [CaMRA reproduction guide](CaMRA/navigation/docs/reproduction.md) covers the local navigation experiments.
